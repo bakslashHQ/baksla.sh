@@ -5,6 +5,7 @@
       "!_site/*",
       "!assets/vendor/*",
       "!assets/controllers.json",
+      "!config/schema.json",
       "!public/build/*",
       "!public/bundles/*",
       "!data/*",
