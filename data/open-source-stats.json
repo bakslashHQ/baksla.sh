@@ -2,17 +2,17 @@
     "symfony": {
         "reviews": 4152,
         "pullRequests": 1180,
-        "bugFixes": 308
+        "bugFixes": 315
     },
     "symfony-ux": {
-        "reviews": 797,
-        "pullRequests": 867,
-        "bugFixes": 178
+        "reviews": 841,
+        "pullRequests": 911,
+        "bugFixes": 199
     },
     "symfony-reprise": {
         "reviews": 4,
-        "pullRequests": 102,
-        "bugFixes": 16
+        "pullRequests": 106,
+        "bugFixes": 17
     },
     "webpack-encore": {
         "reviews": 83,
@@ -40,7 +40,7 @@
         "bugFixes": 18
     },
     "oauth2-server-bundle": {
-        "reviews": 100,
+        "reviews": 104,
         "pullRequests": 33,
         "bugFixes": 0
     },
