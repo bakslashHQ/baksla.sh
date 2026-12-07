@@ -2,21 +2,21 @@
     "symfony": {
         "reviews": 4152,
         "pullRequests": 1180,
-        "bugFixes": 315
+        "bugFixes": 328
     },
     "symfony-ux": {
-        "reviews": 841,
-        "pullRequests": 911,
+        "reviews": 849,
+        "pullRequests": 918,
         "bugFixes": 199
     },
     "symfony-reprise": {
-        "reviews": 4,
-        "pullRequests": 106,
-        "bugFixes": 17
+        "reviews": 6,
+        "pullRequests": 110,
+        "bugFixes": 18
     },
     "webpack-encore": {
         "reviews": 83,
-        "pullRequests": 158,
+        "pullRequests": 159,
         "bugFixes": 5
     },
     "twig": {
