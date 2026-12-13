@@ -17,28 +17,73 @@
 
 {% block content %}
     {% set total_entries = articles|length + (latest ? 1 : 0) %}
+    {% set container = css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) %}
+    {% set toolbar = css({
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        px: '5',
+        py: '3',
+        fontFamily: 'mono',
+        fontSize: 'xs',
+        lineHeight: 'xs',
+        color: 'muted',
+        borderColor: 'ink/10',
+    }) %}
 
-    <section class="relative overflow-hidden">
-        <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 pt-12 sm:pt-16 lg:pt-24 relative">
-            <header class="pb-16 sm:pb-20 lg:pb-28">
-                <div aria-hidden="true" class="font-mono text-xs uppercase tracking-widest text-accent mb-3">{{ 'blog.caption'|trans }}</div>
-                <h1 class="m-0 font-sans font-bold leading-[0.92] tracking-tighter text-5xl sm:text-6xl lg:text-8xl text-ink text-balance">
+    <section class="{{ css({position: 'relative', overflow: 'hidden'}) }}">
+        <div aria-hidden="true" class="dot-grid {{ css({position: 'absolute', inset: '0', pointerEvents: 'none'}) }}"></div>
+        <div class="{{ container }} {{ css({position: 'relative', pt: {base: '12', sm: '16', lg: '24'}}) }}">
+            <header class="{{ css({pb: {base: '16', sm: '20', lg: '28'}}) }}">
+                <div aria-hidden="true" class="{{ css({
+                    mb: '3',
+                    fontFamily: 'mono',
+                    fontSize: 'xs',
+                    lineHeight: 'xs',
+                    textTransform: 'uppercase',
+                    letterSpacing: 'widest',
+                    color: 'accent',
+                }) }}">{{ 'blog.caption'|trans }}</div>
+                <h1 class="{{ css({
+                    m: '0',
+                    fontFamily: 'sans',
+                    fontSize: {base: '5xl', sm: '6xl', lg: '8xl'},
+                    fontWeight: 'bold',
+                    lineHeight: '[0.92]',
+                    letterSpacing: 'tighter',
+                    textWrap: 'balance',
+                    color: 'ink',
+                }) }}">
                     {{- 'blog.title'|trans|replace({
-                        '<0>': '<span class="text-accent">',
+                        '<0>': '<span class="' ~ css({color: 'accent'}) ~ '">',
                         '</0>': '</span>',
                     })|raw -}}
                 </h1>
-                <p class="mt-6 sm:mt-8 max-w-2xl text-lg sm:text-xl text-ink-soft italic leading-snug text-pretty">
+                <p class="{{ css({
+                    maxW: '2xl',
+                    mt: {base: '6', sm: '8'},
+                    fontSize: {base: 'lg', sm: 'xl'},
+                    fontStyle: 'italic',
+                    lineHeight: 'snug',
+                    textWrap: '[pretty]',
+                    color: 'ink.soft',
+                }) }}">
                     {{ 'blog.subtitle'|trans }}
                 </p>
             </header>
         </div>
     </section>
 
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div class="{{ container }}">
         {% if total_entries == 0 %}
-            <p class="text-center text-base sm:text-lg text-muted py-20">
+            <p class="{{ css({
+                py: '20',
+                fontSize: {base: 'md', sm: 'lg'},
+                lineHeight: {base: 'md', sm: 'lg'},
+                textAlign: 'center',
+                color: 'muted',
+            }) }}">
                 {{- 'blog.no_article_yet'|trans -}}
             </p>
         {% else %}
@@ -52,42 +97,71 @@
                     data-article-search-empty-value="{{ 'blog.search.results.empty'|trans }}"
                     data-article-search-singular-value="{{ 'blog.search.results.singular'|trans }}"
                     data-article-search-many-template-value="{{ 'blog.search.results.plural'|trans }}"
-                    class="bg-paper border border-ink/15 rounded-2xl overflow-hidden shadow-lg"
+                    class="{{ css({overflow: 'hidden', bgColor: 'paper', borderWidth: '1px', borderColor: 'ink/15', rounded: '2xl', shadow: 'lg'}) }}"
                 >
-                    <h2 class="sr-only">{{ 'blog.list_label'|trans }}</h2>
-                    <div role="status" aria-live="polite" data-article-search-target="status" class="sr-only"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3 border-b border-ink/10 font-mono text-xs text-muted">
-                        <span aria-hidden="true" class="inline-flex items-center gap-2">
-                            <twig:ux:icon name="mdi:circle" class="size-2 text-accent" />
-                            <span class="text-accent font-bold">{{ 'blog.branch'|trans }}</span>
-                            <span data-article-search-target="totalLabel" class="hidden md:inline">· {{ 'blog.articles_count'|trans({count: articles|length}) }}</span>
-                            <span data-article-search-target="matchesLabel" class="!hidden md:inline">· <span data-article-search-target="matchesCount">{{ articles|length }}</span>/{{ articles|length }}</span>
+                    <h2 class="{{ css({srOnly: true}) }}">{{ 'blog.list_label'|trans }}</h2>
+                    <div role="status" aria-live="polite" data-article-search-target="status" class="{{ css({srOnly: true}) }}"></div>
+                    <div class="{{ toolbar }} {{ css({columnGap: '3', rowGap: '2', borderBottomWidth: '1px'}) }}">
+                        <span aria-hidden="true" class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '2'}) }}">
+                            <twig:ux:icon name="mdi:circle" class="{{ css({boxSize: '2', color: 'accent'}) }}" />
+                            <span class="{{ css({fontWeight: 'bold', color: 'accent'}) }}">{{ 'blog.branch'|trans }}</span>
+                            <span data-article-search-target="totalLabel" class="{{ css({display: {base: 'none', md: 'inline'}}) }}">· {{ 'blog.articles_count'|trans({count: articles|length}) }}</span>
+                            <span data-article-search-target="matchesLabel" hidden class="{{ css({display: {base: 'none', md: 'inline'}}) }}">· <span data-article-search-target="matchesCount">{{ articles|length }}</span>/{{ articles|length }}</span>
                         </span>
-                        <label class="inline-flex items-center gap-2 px-2.5 py-1 -my-1 rounded-md bg-ink/[0.04] focus-within:bg-ink/[0.08] focus-within:ring-1 focus-within:ring-accent transition-colors">
-                            <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="size-3.5 text-muted" />
-                            <span class="sr-only">{{ 'blog.search.label'|trans }}</span>
+                        <label class="{{ css({
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '2',
+                            px: '2.5',
+                            py: '1',
+                            my: '-1',
+                            bgColor: 'ink/4',
+                            rounded: 'md',
+                            transition: 'colors',
+                            _focusWithin: {bgColor: 'ink/8', shadow: '[0 0 0 1px token(colors.accent)]'},
+                        }) }}">
+                            <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="{{ css({boxSize: '3.5', color: 'muted'}) }}" />
+                            <span class="{{ css({srOnly: true}) }}">{{ 'blog.search.label'|trans }}</span>
                             <input
                                 type="search"
                                 data-article-search-target="input"
                                 data-action="input->article-search#filter keydown.esc->article-search#clear"
                                 placeholder="{{ 'blog.search.placeholder'|trans }}"
-                                class="bg-transparent border-0 outline-none font-mono text-xs text-ink placeholder:text-muted w-32 sm:w-40"
+                                class="{{ css({
+                                    w: {base: '32', sm: '40'},
+                                    fontFamily: 'mono',
+                                    fontSize: 'xs',
+                                    lineHeight: 'xs',
+                                    color: 'ink',
+                                    bgColor: 'transparent',
+                                    borderWidth: '0',
+                                    outline: 'none',
+                                    _placeholder: {color: 'muted'},
+                                }) }}"
                             >
                         </label>
                     </div>
 
-                    <ol role="list" class="list-none m-0 p-0 font-mono text-sm leading-relaxed">
+                    <ol role="list" class="{{ css({listStyle: 'none', m: '0', p: '0', fontFamily: 'mono', fontSize: 'sm', lineHeight: 'relaxed'}) }}">
                         {% for article in articles %}
                             <twig:Blog:ArticleListEntry :article="article" />
                         {% endfor %}
-                        <li hidden data-article-search-target="empty" class="px-6 sm:px-8 py-10 text-center text-muted font-mono text-sm">
+                        <li hidden data-article-search-target="empty" class="{{ css({
+                            px: {base: '6', sm: '8'},
+                            py: '10',
+                            fontFamily: 'mono',
+                            fontSize: 'sm',
+                            lineHeight: 'sm',
+                            textAlign: 'center',
+                            color: 'muted',
+                        }) }}">
                             {{ 'blog.search.results.empty'|trans }}
                         </li>
                     </ol>
 
-                    <div aria-hidden="true" class="px-5 py-3 border-t border-ink/10 font-mono text-xs text-muted flex flex-wrap items-center justify-between gap-2">
-                        <span>$ <span class="text-ink">{{ 'blog.git_command'|trans }}</span></span>
-                        <span class="text-accent font-bold">+{{ articles|length }} −0</span>
+                    <div aria-hidden="true" class="{{ toolbar }} {{ css({gap: '2', borderTopWidth: '1px'}) }}">
+                        <span>$ <span class="{{ css({color: 'ink'}) }}">{{ 'blog.git_command'|trans }}</span></span>
+                        <span class="{{ css({fontWeight: 'bold', color: 'accent'}) }}">+{{ articles|length }} −0</span>
                     </div>
                 </div>
             {% endif %}

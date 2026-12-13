@@ -1,19 +1,63 @@
 <li
     data-article-search-target="item"
     data-search-haystack="{{ (article.title ~ ' ' ~ article.description ~ ' ' ~ article.author.fullname)|lower }}"
-    class="border-b border-ink/10 last:border-b-0 odd:bg-ink/[0.035] hover:bg-ink/[0.04] transition-colors"
+    class="{{ css({
+        borderBottomWidth: '1px',
+        borderColor: 'ink/10',
+        transition: 'colors',
+        _last: {borderBottomWidth: '0'},
+        _odd: {bgColor: 'ink/3.5'},
+        _hover: {bgColor: 'ink/4'},
+    }) }}"
 >
     <a
         data-test-article-link
         href="{{ path('app_blog_article', {slug: article.slug}) }}"
-        class="group block px-6 sm:px-8 py-5 sm:py-6 lg:py-8 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+        class="group {{ css({
+            display: 'block',
+            px: {base: '6', sm: '8'},
+            py: {base: '5', sm: '6', lg: '8'},
+            textDecoration: 'none',
+            _focus: {outline: 'none'},
+            _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[-2px]'},
+        }) }}"
     >
-        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3 font-mono text-xs text-muted">
-            <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="text-accent font-bold tabular-nums">{{ article.publishedAt|format_date('medium') }}</time>
+        <div class="{{ css({
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'baseline',
+            columnGap: '3',
+            rowGap: '1',
+            mb: '3',
+            fontFamily: 'mono',
+            fontSize: 'xs',
+            lineHeight: 'xs',
+            color: 'muted',
+        }) }}">
+            <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="{{ css({fontWeight: 'bold', fontVariantNumeric: 'tabular-nums', color: 'accent'}) }}">{{ article.publishedAt|format_date('medium') }}</time>
             <span>{{ 'blog.author'|trans }} {{ article.author.fullname }}</span>
         </div>
-        <h3 class="m-0 font-sans font-medium tracking-tight text-2xl lg:text-3xl text-ink group-focus-visible:text-accent transition-colors">{{ article.title }}</h3>
-        <p class="m-0 mt-2 font-sans text-sm text-ink-soft max-w-3xl leading-snug">
+        <h3 class="{{ css({
+            m: '0',
+            fontFamily: 'sans',
+            fontSize: {base: '2xl', lg: '3xl'},
+            lineHeight: {base: '2xl', lg: '3xl'},
+            fontWeight: 'medium',
+            letterSpacing: 'tight',
+            color: 'ink',
+            transition: 'colors',
+            _groupFocusVisible: {color: 'accent'},
+        }) }}">{{ article.title }}</h3>
+        <p class="{{ css({
+            mt: '2',
+            mx: '0',
+            mb: '0',
+            maxW: '3xl',
+            fontFamily: 'sans',
+            fontSize: 'sm',
+            lineHeight: 'snug',
+            color: 'ink.soft',
+        }) }}">
             {{ article.description }}
         </p>
     </a>

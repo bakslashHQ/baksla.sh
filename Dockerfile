@@ -78,26 +78,8 @@ RUN npm install -g pnpm@12.3.4
 
 CMD [ "frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--watch" ]
 
-# Frontend assets builder
-FROM node_upstream AS assets_builder
-
-WORKDIR /app
-
-RUN npm install -g pnpm@12.3.4
-
-COPY --link package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
-
-# Tailwind scans templates/ and src/ through the @source directives of assets/styles/app.css
-COPY --link vite.config.ts ./
-COPY --link assets assets/
-COPY --link templates templates/
-COPY --link src src/
-
-RUN pnpm build
-
-# Prod FrankenPHP image
-FROM frankenphp_base AS frankenphp_prod
+# Prod FrankenPHP image, before the frontend assets are built
+FROM frankenphp_base AS frankenphp_prod_base
 
 ENV APP_ENV=prod
 ENV FRANKENPHP_CONFIG="import worker.Caddyfile"
@@ -114,7 +96,6 @@ RUN set -eux; \
 
 # copy sources
 COPY --link . ./
-COPY --from=assets_builder --link /app/public/build public/build/
 RUN rm -Rf frankenphp/
 
 RUN set -eux; \
@@ -124,3 +105,28 @@ RUN set -eux; \
 	composer run-script --no-dev post-install-cmd; \
 	chmod +x bin/console; \
 	bin/console cache:warmup; sync;
+
+# Frontend assets builder
+FROM node_upstream AS assets_builder
+
+WORKDIR /app
+
+RUN npm install -g pnpm@12.3.4
+
+COPY --link package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY --link vite.config.ts ./
+COPY --link assets assets/
+# cache:warmup writes this stylesheet from the css() calls of the templates, and assets/styles/app.css imports it
+COPY --from=frankenphp_prod_base --link /app/var/ux_css/styles.css var/ux_css/styles.css
+
+RUN pnpm build
+
+# Prod FrankenPHP image
+FROM frankenphp_prod_base AS frankenphp_prod
+
+COPY --from=assets_builder --link /app/public/build public/build/
+
+# warms up again so that the entrypoints of this build get cached
+RUN bin/console cache:warmup; sync;

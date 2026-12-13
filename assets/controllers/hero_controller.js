@@ -37,8 +37,8 @@ export default class extends Controller {
     this.badgeTarget.style.setProperty('--tilt', `${tilt.toFixed(2)}deg`);
 
     this.badgeTarget.textContent = this.wordsValue[this.wordIndex];
-    this.badgeTarget.classList.remove('animate-word-in');
+    this.badgeTarget.removeAttribute('data-word-in');
     void this.badgeTarget.offsetWidth; // force reflow so the animation restarts
-    this.badgeTarget.classList.add('animate-word-in');
+    this.badgeTarget.setAttribute('data-word-in', '');
   }
 }

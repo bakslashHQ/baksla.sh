@@ -1,0 +1,62 @@
+---
+author: hugo-alliaume
+title: "Passer baksla.sh de Tailwind CSS à Symfony UX CSS 🎨"
+description: "Ce site tournait sur Tailwind CSS 4. Il tourne maintenant sur Symfony UX CSS, sans aucun changement visible. La migration a révélé deux problèmes dans UX CSS que sa suite de tests n'avait pas vus, tous deux corrigés en amont."
+published_at: 2026-12-17
+slug: passer-baksla-sh-a-symfony-ux-css
+---
+
+Les deux derniers articles, [Symfony UX CSS sous le capot](symfony-ux-css-sous-le-capot) et [Symfony UX CSS, une semaine plus tard](symfony-ux-css-une-semaine-plus-tard), parlaient d'UX CSS lui-même. Celui-ci parle de son usage : le site que vous lisez tournait sur Tailwind CSS 4, et il tourne maintenant sur UX CSS.
+
+Cela représente environ 35 templates et 620 attributs class, avec une seule règle : ne rien changer de visible. La migration a aussi révélé deux problèmes dans UX CSS que sa suite de tests n'avait pas vus. Les deux sont maintenant corrigés en amont.
+
+## Les chiffres d'abord
+
+| | Tailwind CSS 4.2 | UX CSS 3.9 | UX CSS 3.x-dev |
+| --- | --- | --- | --- |
+| `app.css`, minifié | 77,9 kB | 68,3 kB | 60,0 kB |
+| `app.css`, compressé en zstd par Caddy | 15,1 kB | 17,0 kB | 14,6 kB |
+| `pnpm build`, à chaud | environ 650 ms | environ 320 ms | environ 320 ms |
+
+Le build est deux fois plus rapide, puisque Tailwind ne tourne plus dans Vite. PHP écrit la feuille de style pendant `cache:warmup`, qui s'exécute maintenant avant `pnpm build`.
+
+Avec UX CSS 3.9, le fichier est 12 % plus petit. Mais Caddy le sert compressé en zstd, et une fois compressé il était 12 % plus lourd que celui de Tailwind. Ce n'était pas le plan.
+
+## 297 tokens que rien n'utilisait
+
+UX CSS écrit chaque token sous forme de variable CSS. Avec `default_tokens: panda`, cela donne toute la palette de Panda, son échelle d'espacements, ses ombres et le reste : 449 variables sur ce site, utilisées ou non.
+
+[symfony/ux#4476](https://github.com/symfony/ux/pull/4476) a changé cela. Hors du mode debug, `cache:warmup` n'écrit un token que si quelque chose nomme sa variable CSS : la feuille de style, un autre token utilisé, un template, ou un fichier CSS, JavaScript ou TypeScript de `assets/`.
+
+Sur ce site, 297 des 449 variables disparaissent, et le fichier compressé tombe à 14,6 kB, sous celui de Tailwind. Le changement est fusionné, et ce site tourne sur `3.x-dev` pour en profiter.
+
+## Ce que les captures n'ont pas vu
+
+Pour ne rien changer de visible, j'ai pris des captures pleine page de six pages, sur desktop et mobile, avant et après, et je les ai comparées pixel par pixel.
+
+Elles ont repéré le preflight de Panda, qui n'est pas celui de Tailwind : il affine le texte avec `-webkit-font-smoothing: antialiased`, et équilibre chaque titre. Deux règles dans le layer `base` ont rétabli le rendu précédent, et les différences sont tombées à 0,004 % des pixels au maximum.
+
+Elles n'ont pas repéré la modale de l'équipe, où la photo restait dans le coin en haut à gauche. Le `left-1/2` de Tailwind est `left: 50%`. J'ai écrit `left: '1/2'`. UX CSS l'a accepté et a écrit `left: 1/2`, que le navigateur ignore. Une modale ne s'affiche qu'après un clic, donc aucune capture ne la montrait. `left: '[50%]'` a réglé le problème.
+
+## Un plantage sur un template supprimé
+
+Pendant la conversion, j'ai supprimé un template qu'UX CSS avait déjà indexé. Le warmup du cache suivant a planté.
+
+[symfony/ux#4475](https://github.com/symfony/ux/pull/4475) a corrigé cela : UX CSS ignore maintenant un template qu'il ne trouve plus.
+
+## Le reste, en bref
+
+L'essentiel de la conversion est mécanique. `px-4 sm:px-8` devient `px: {base: '4', sm: '8'}`, car les tokens par défaut de Panda suivent la même échelle que Tailwind.
+
+`css()` est une fonction Twig, elle ne fonctionne donc que dans les templates. Deux parties du site écrivaient des classes Tailwind depuis ailleurs :
+
+- Les articles sont en Markdown, convertis en HTML en PHP. Ce HTML est maintenant stylé par du CSS écrit à la main, construit sur les variables des tokens.
+- Sept controllers Stimulus ajoutaient et retiraient des classes. Ils basculent maintenant des attributs, comme `hidden` ou `aria-selected`, et les templates stylent ces états.
+
+Le code source du site est [sur GitHub](https://github.com/bakslashHQ/baksla.sh), si vous voulez les détails.
+
+## Ce que j'en retiens
+
+UX CSS est encore expérimental, et sa suite de tests le compare à Panda sur des milliers de cas. Aucun ne supprime un template, ni ne sert un fichier via Caddy. Un vrai site, si.
+
+Si vous l'essayez sur un projet Tailwind, prenez des captures avant de commencer. Ensuite, cliquez partout. 🚀

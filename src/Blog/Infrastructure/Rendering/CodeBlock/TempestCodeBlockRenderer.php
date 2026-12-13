@@ -14,8 +14,6 @@ use Tempest\Highlight\Themes\CssTheme;
 
 final class TempestCodeBlockRenderer implements NodeRendererInterface
 {
-    private const string PRE_CLASSES = 'notranslate my-6 px-4 py-4 sm:px-6 sm:py-5 rounded-xl bg-ink text-paper font-mono text-[0.8125rem] sm:text-[0.875rem] leading-[1.65] overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
-
     private ?Highlighter $highlighter = null;
 
     public function __construct(
@@ -40,10 +38,9 @@ final class TempestCodeBlockRenderer implements NodeRendererInterface
         ]);
 
         return sprintf(
-            '<pre data-lang="%s" tabindex="0" aria-label="%s" class="%s">%s</pre>',
+            '<pre data-lang="%s" tabindex="0" aria-label="%s" class="notranslate">%s</pre>',
             htmlspecialchars($language, ENT_QUOTES),
             htmlspecialchars($ariaLabel, ENT_QUOTES),
-            self::PRE_CLASSES,
             $parsed,
         );
     }

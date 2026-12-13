@@ -2,7 +2,6 @@ import { Controller } from '@hotwired/stimulus';
 
 const TRIGGER_KEY = '/';
 const TEXT_ENTRY_SELECTOR = 'input, textarea, select, [contenteditable=true]';
-const SELECTED_CLASS = 'bg-ink/10';
 
 /**
  * @property {HTMLDialogElement} dialogTarget
@@ -66,14 +65,14 @@ export default class extends Controller {
     let visible = 0;
     this.itemTargets.forEach((item) => {
       const match = !query || item.textContent.toLowerCase().includes(query);
-      item.classList.toggle('hidden', !match);
+      item.hidden = !match;
       if (match) visible += 1;
     });
     this.sectionTargets.forEach((section) => {
-      const hasVisible = section.querySelector('[data-command-palette-target="item"]:not(.hidden)');
-      section.classList.toggle('hidden', !hasVisible);
+      const hasVisible = section.querySelector('[data-command-palette-target="item"]:not([hidden])');
+      section.hidden = !hasVisible;
     });
-    this.emptyTarget.classList.toggle('hidden', visible > 0);
+    this.emptyTarget.hidden = visible > 0;
     this.selectedIndex = 0;
     this.updateSelection();
   }
@@ -94,12 +93,12 @@ export default class extends Controller {
   reset() {
     this.inputTarget.value = '';
     this.itemTargets.forEach((item) => {
-      item.classList.remove('hidden');
+      item.hidden = false;
     });
     this.sectionTargets.forEach((section) => {
-      section.classList.remove('hidden');
+      section.hidden = false;
     });
-    this.emptyTarget.classList.add('hidden');
+    this.emptyTarget.hidden = true;
     this.selectedIndex = 0;
     this.updateSelection();
   }
@@ -125,12 +124,9 @@ export default class extends Controller {
   updateSelection() {
     const visible = this.visibleItems();
     this.itemTargets.forEach((item) => {
-      item.querySelector('a')?.classList.remove(SELECTED_CLASS);
       item.setAttribute('aria-selected', 'false');
     });
     const activeItem = visible[this.selectedIndex];
-    const activeLink = activeItem?.querySelector('a');
-    if (activeLink) activeLink.classList.add(SELECTED_CLASS);
     if (activeItem) {
       activeItem.setAttribute('aria-selected', 'true');
       this.inputTarget.setAttribute('aria-activedescendant', activeItem.id);
@@ -140,6 +136,6 @@ export default class extends Controller {
   }
 
   visibleItems() {
-    return this.itemTargets.filter((item) => !item.classList.contains('hidden'));
+    return this.itemTargets.filter((item) => !item.hidden);
   }
 }

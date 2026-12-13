@@ -81,8 +81,9 @@ ssg:
 		-e GA_MEASUREMENT_ID \
 		php sh -c " \
 			rm -rf public/static-pages && \
-			pnpm build && \
 			bin/console cache:clear && \
+			pnpm build && \
+			bin/console cache:warmup && \
 			bin/console static-site:generate -v && \
 			bin/console blog:generate-og-images; \
 			status=\$$?; \
@@ -101,6 +102,7 @@ serve.static:
 
 ## Assets 🎨 - Build the frontend assets
 assets.build:
+	@$(SYMFONY) cache:warmup
 	@$(PNPM) build
 
 ## Assets 🎨 - Run the Vite dev server, with hot module replacement

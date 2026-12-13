@@ -1,12 +1,63 @@
+{% set kbd = css({
+    display: {base: 'none', sm: 'inline-block'},
+    px: '1.5',
+    py: '0.5',
+    fontFamily: 'mono',
+    fontSize: 'xs',
+    lineHeight: 'xs',
+    color: 'muted',
+    bgColor: 'ink/5',
+    borderWidth: '1px',
+    borderColor: 'ink/15',
+    rounded: 'sm',
+}) %}
+{% set section_title = css({
+    px: '3',
+    pb: '1',
+    fontFamily: 'mono',
+    fontSize: 'xs',
+    lineHeight: 'xs',
+    textTransform: 'uppercase',
+    letterSpacing: 'widest',
+    color: 'muted/80',
+}) %}
+{% set list = css({listStyle: 'none', m: '0', p: '0'}) %}
 <dialog
     data-command-palette-target="dialog"
     data-action="click->command-palette#closeOnBackdrop"
     aria-label="{{ 'header.cmd.title'|trans }}"
-    class="m-auto p-0 max-w-full bg-transparent border-0 rounded-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm"
+    class="{{ css({
+        m: 'auto',
+        p: '0',
+        maxW: 'full',
+        bgColor: 'transparent',
+        borderWidth: '0',
+        rounded: '2xl',
+        _backdrop: {bgColor: 'ink/40', backdropFilter: '[blur(token(blurs.sm))]'},
+    }) }}"
 >
-    <div class="w-[min(32rem,92vw)] bg-paper border border-ink/15 rounded-2xl overflow-hidden shadow-2xl">
-        <div class="flex items-center gap-3 px-4 py-3 border-b border-ink/10 font-mono text-sm">
-            <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="size-4 text-accent shrink-0" />
+    <div class="{{ css({
+        w: '[min(32rem,92vw)]',
+        overflow: 'hidden',
+        bgColor: 'paper',
+        borderWidth: '1px',
+        borderColor: 'ink/15',
+        rounded: '2xl',
+        shadow: '2xl',
+    }) }}">
+        <div class="{{ css({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '3',
+            px: '4',
+            py: '3',
+            fontFamily: 'mono',
+            fontSize: 'sm',
+            lineHeight: 'sm',
+            borderBottomWidth: '1px',
+            borderColor: 'ink/10',
+        }) }}">
+            <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="{{ css({flexShrink: '0', boxSize: '4', color: 'accent'}) }}" />
             <input
                 type="text"
                 role="combobox"
@@ -18,26 +69,46 @@
                 placeholder="{{ 'header.cmd.placeholder'|trans }}"
                 aria-label="{{ 'header.cmd.placeholder'|trans }}"
                 autocomplete="off"
-                class="flex-1 bg-transparent border-0 focus:outline-none font-mono text-sm text-ink placeholder:text-muted"
+                class="{{ css({
+                    flex: '1',
+                    fontFamily: 'mono',
+                    fontSize: 'sm',
+                    lineHeight: 'sm',
+                    color: 'ink',
+                    bgColor: 'transparent',
+                    borderWidth: '0',
+                    _placeholder: {color: 'muted'},
+                    _focus: {outline: 'none'},
+                }) }}"
             >
-            <kbd aria-hidden="true" class="hidden sm:inline-block font-mono text-xs bg-ink/5 border border-ink/15 rounded px-1.5 py-0.5 text-muted">enter</kbd>
-            <kbd aria-hidden="true" class="hidden sm:inline-block font-mono text-xs bg-ink/5 border border-ink/15 rounded px-1.5 py-0.5 text-muted">esc</kbd>
+            <kbd aria-hidden="true" class="{{ kbd }}">enter</kbd>
+            <kbd aria-hidden="true" class="{{ kbd }}">esc</kbd>
             <button
                 type="button"
                 data-action="command-palette#close"
                 aria-label="{{ 'header.cmd.close'|trans }}"
-                class="sm:hidden inline-flex items-center justify-center size-9 text-muted hover:text-ink bg-transparent border-0 cursor-pointer leading-none"
+                class="{{ css({
+                    display: {base: 'inline-flex', sm: 'none'},
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxSize: '9',
+                    lineHeight: 'none',
+                    color: {base: 'muted', _hover: 'ink'},
+                    bgColor: 'transparent',
+                    borderWidth: '0',
+                    cursor: 'pointer',
+                }) }}"
             >
-                <twig:ux:icon name="mdi:close" aria-hidden="true" class="size-5" />
+                <twig:ux:icon name="mdi:close" aria-hidden="true" class="{{ css({boxSize: '5'}) }}" />
             </button>
         </div>
 
-        <div id="cmd-palette-listbox" role="listbox" class="p-2">
+        <div id="cmd-palette-listbox" role="listbox" class="{{ css({p: '2'}) }}">
             <section role="group" aria-labelledby="cmd-palette-section-pages" data-command-palette-target="section">
-                <div id="cmd-palette-section-pages" class="px-3 pt-1 pb-1 font-mono text-xs uppercase tracking-widest text-muted/80">
+                <div id="cmd-palette-section-pages" class="{{ section_title }} {{ css({pt: '1'}) }}">
                     {{ 'header.cmd.section.pages'|trans }}
                 </div>
-                <ul role="presentation" class="list-none m-0 p-0">
+                <ul role="presentation" class="{{ list }}">
                     {% if app.current_route != 'app_home' %}
                         <twig:website:CommandPaletteItem :href="path('app_home')" icon="mdi:arrow-right" :label="'header.cmd.home'|trans" />
                     {% endif %}
@@ -59,19 +130,19 @@
             </section>
 
             <section role="group" aria-labelledby="cmd-palette-section-actions" data-command-palette-target="section">
-                <div id="cmd-palette-section-actions" class="px-3 pt-3 pb-1 font-mono text-xs uppercase tracking-widest text-muted/80">
+                <div id="cmd-palette-section-actions" class="{{ section_title }} {{ css({pt: '3'}) }}">
                     {{ 'header.cmd.section.actions'|trans }}
                 </div>
-                <ul role="presentation" class="list-none m-0 p-0">
+                <ul role="presentation" class="{{ list }}">
                     <twig:website:CommandPaletteItem href="mailto:hello@baksla.sh" icon="mdi:email-outline" :label="'header.cmd.mail'|trans" />
                 </ul>
             </section>
 
             <section role="group" aria-labelledby="cmd-palette-section-external" data-command-palette-target="section">
-                <div id="cmd-palette-section-external" class="px-3 pt-3 pb-1 font-mono text-xs uppercase tracking-widest text-muted/80">
+                <div id="cmd-palette-section-external" class="{{ section_title }} {{ css({pt: '3'}) }}">
                     {{ 'header.cmd.section.external'|trans }}
                 </div>
-                <ul role="presentation" class="list-none m-0 p-0">
+                <ul role="presentation" class="{{ list }}">
                     <twig:website:CommandPaletteItem href="https://x.com/BakslashHQ" icon="mdi:open-in-new" :label="'header.cmd.x'|trans" />
                     <twig:website:CommandPaletteItem href="https://bsky.app/profile/baksla.sh" icon="mdi:open-in-new" :label="'header.cmd.bluesky'|trans" />
                     <twig:website:CommandPaletteItem href="https://www.linkedin.com/company/bakslashhq" icon="mdi:open-in-new" :label="'header.cmd.linkedin'|trans" />
@@ -84,7 +155,8 @@
         <p
             data-command-palette-target="empty"
             aria-live="polite"
-            class="hidden m-0 px-5 py-3 font-mono text-sm text-muted"
+            hidden
+            class="{{ css({m: '0', px: '5', py: '3', fontFamily: 'mono', fontSize: 'sm', lineHeight: 'sm', color: 'muted'}) }}"
         >
             {{ 'header.cmd.no_match'|trans }}
         </p>

@@ -1,5 +1,4 @@
 import Symfony from '@symfony/reprise/vite';
-import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 const CADDY_CERTIFICATE_DIR = '/data/caddy/certificates/local/localhost';
@@ -23,7 +22,6 @@ export default defineConfig(({ command }) => ({
         }
       : undefined,
   plugins: [
-    tailwindcss(),
     Symfony({
       stimulus: 'assets/controllers.json',
       // The server binds to 0.0.0.0 inside the container, which the browser cannot reach

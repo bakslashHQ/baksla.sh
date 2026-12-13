@@ -1,44 +1,60 @@
 {% set sizeClasses = [
-    'text-4xl sm:text-6xl',
-    'text-3xl sm:text-5xl',
-    'text-2xl sm:text-4xl',
-    'text-xl sm:text-3xl',
-    'text-lg sm:text-2xl',
-    'text-base sm:text-xl',
-    'text-sm sm:text-lg',
-    'text-sm sm:text-base',
-    'text-xs sm:text-sm',
+    css({fontSize: {base: '4xl', sm: '6xl'}}),
+    css({fontSize: {base: '3xl', sm: '5xl'}}),
+    css({fontSize: {base: '2xl', sm: '4xl'}}),
+    css({fontSize: {base: 'xl', sm: '3xl'}}),
+    css({fontSize: {base: 'lg', sm: '2xl'}}),
+    css({fontSize: {base: 'md', sm: 'xl'}}),
+    css({fontSize: {base: 'sm', sm: 'lg'}}),
+    css({fontSize: {base: 'sm', sm: 'md'}}),
+    css({fontSize: {base: 'xs', sm: 'sm'}}),
 ] %}
 
 {% set barOpacityClasses = [
-    'opacity-100',
-    'opacity-95',
-    'opacity-90',
-    'opacity-80',
-    'opacity-75',
-    'opacity-70',
-    'opacity-60',
-    'opacity-50',
-    'opacity-40',
+    css({opacity: '1'}),
+    css({opacity: '0.95'}),
+    css({opacity: '0.9'}),
+    css({opacity: '0.8'}),
+    css({opacity: '0.75'}),
+    css({opacity: '0.7'}),
+    css({opacity: '0.6'}),
+    css({opacity: '0.5'}),
+    css({opacity: '0.4'}),
 ] %}
 
+{% set emphasis = css({color: 'accent', fontWeight: 'medium', fontStyle: 'normal'}) %}
+
 <section id="oss" aria-label="{{ 'home.oss.aria_label'|trans }}">
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
         <twig:Home:Heading
             transKey="home.oss.heading"
             :transParams="{hours: this.hoursPerContribution, years: this.years}"
         />
 
-        <div class="grid lg:grid-cols-[auto_minmax(0,1fr)] gap-x-8 gap-y-4 items-end">
-            <div class="font-sans font-bold text-6xl sm:text-7xl lg:text-8xl tracking-tighter leading-none tabular-nums text-ink">
+        <div class="{{ css({
+            display: 'grid',
+            gridTemplateColumns: {lg: '[auto minmax(0,1fr)]'},
+            columnGap: '8',
+            rowGap: '4',
+            alignItems: 'end',
+        }) }}">
+            <div class="{{ css({
+                fontFamily: 'sans',
+                fontSize: {base: '6xl', sm: '7xl', lg: '8xl'},
+                fontWeight: 'bold',
+                lineHeight: 'none',
+                letterSpacing: 'tighter',
+                fontVariantNumeric: 'tabular-nums',
+                color: 'ink',
+            }) }}">
                 {{- this.total|number_format -}}
             </div>
-            <div class="flex flex-col gap-3">
-                <p class="m-0 text-base sm:text-lg text-ink-soft leading-snug max-w-prose">
+            <div class="{{ css({display: 'flex', flexDirection: 'column', gap: '3'}) }}">
+                <p class="{{ css({maxW: 'prose', m: '0', fontSize: {base: 'md', sm: 'lg'}, lineHeight: 'snug', color: 'ink.soft'}) }}">
                     {{- 'home.oss.totals_tagline'|trans({
                         count: this.projects|length,
                     })|replace({
-                        '<0>': '<em class="text-accent font-medium not-italic">',
+                        '<0>': '<em class="' ~ emphasis ~ '">',
                         '</0>': '</em>',
                     })|raw -}}
                 </p>
@@ -46,34 +62,79 @@
                 <div
                     role="img"
                     aria-label="{{ 'home.oss.bar_aria_label'|trans({total: this.total, count: this.projects|length}) }}"
-                    class="relative w-full h-3 sm:h-4 flex"
+                    class="{{ css({position: 'relative', display: 'flex', w: 'full', h: {base: '3', sm: '4'}}) }}"
                 >
                     {% for project in this.projects %}
                         <div
                             style="width: {{ (project.sum / this.total * 100)|number_format(4, '.', '') }}%;"
-                            class="group relative h-full bg-accent transition-opacity duration-200 hover:opacity-100 {{ barOpacityClasses[loop.index0] ?? barOpacityClasses|last }} {% if loop.first %}rounded-l-full{% endif %} {% if loop.last %}rounded-r-full{% endif %} {% if not loop.last %}border-r-2 border-paper{% endif %}"
+                            class="group {{ css({
+                                position: 'relative',
+                                h: 'full',
+                                bgColor: 'accent',
+                                transition: 'opacity',
+                                transitionDuration: 'normal',
+                                _hover: {opacity: '1'},
+                            }) }} {{ barOpacityClasses[loop.index0] ?? barOpacityClasses|last }} {% if loop.first %}{{ css({borderLeftRadius: 'full'}) }}{% endif %} {% if loop.last %}{{ css({borderRightRadius: 'full'}) }}{% endif %} {% if not loop.last %}{{ css({borderRightWidth: '2px', borderColor: 'paper'}) }}{% endif %}"
                         >
                             <span
                                 aria-hidden="true"
-                                class="hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 pointer-events-none whitespace-nowrap font-mono text-xs leading-none text-paper bg-ink px-2.5 py-1.5 rounded-md shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-[opacity,transform] duration-150 z-10"
+                                class="{{ css({
+                                    position: 'absolute',
+                                    display: {base: 'none', sm: 'block'},
+                                    bottom: '[100%]',
+                                    left: '[50%]',
+                                    zIndex: '10',
+                                    mb: '2',
+                                    px: '2.5',
+                                    py: '1.5',
+                                    fontFamily: 'mono',
+                                    fontSize: 'xs',
+                                    lineHeight: 'none',
+                                    whiteSpace: 'nowrap',
+                                    color: 'paper',
+                                    bgColor: 'ink',
+                                    rounded: 'md',
+                                    shadow: 'lg',
+                                    opacity: '0',
+                                    translate: '[-50% 0.25rem]',
+                                    pointerEvents: 'none',
+                                    transitionProperty: '[opacity, translate]',
+                                    transitionTimingFunction: 'default',
+                                    transitionDuration: 'fast',
+                                    _groupHover: {opacity: '1', translate: '[-50% 0]'},
+                                }) }}"
                             >
-                                <span class="font-semibold">{{ project.label }}</span>
-                                <span class="opacity-60">· {{ project.sum|number_format }}</span>
-                                <span aria-hidden="true" class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 rotate-45 bg-ink"></span>
+                                <span class="{{ css({fontWeight: 'semibold'}) }}">{{ project.label }}</span>
+                                <span class="{{ css({opacity: '0.6'}) }}">· {{ project.sum|number_format }}</span>
+                                <span aria-hidden="true" class="{{ css({position: 'absolute', top: '[100%]', left: '[50%]', mt: '-1', w: '2', h: '2', bgColor: 'ink', translate: '[-50% 0]', rotate: '[45deg]'}) }}"></span>
                             </span>
                         </div>
                     {% endfor %}
                 </div>
 
-                <ul role="list" class="list-none m-0 p-0 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-wider text-muted">
-                    <li><span class="text-ink font-semibold text-sm tabular-nums">{{ this.totalReviews|number_format }}</span> {{ 'home.oss.stats.reviews'|trans }}</li>
-                    <li><span class="text-ink font-semibold text-sm tabular-nums">{{ this.totalPullRequests|number_format }}</span> {{ 'home.oss.stats.prs'|trans }}</li>
+                <ul role="list" class="{{ css({
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    columnGap: '5',
+                    rowGap: '1',
+                    m: '0',
+                    p: '0',
+                    listStyle: 'none',
+                    fontFamily: 'mono',
+                    fontSize: 'xs',
+                    lineHeight: 'xs',
+                    letterSpacing: 'wider',
+                    textTransform: 'uppercase',
+                    color: 'muted',
+                }) }}">
+                    <li><span class="{{ css({fontSize: 'sm', fontWeight: 'semibold', lineHeight: 'sm', fontVariantNumeric: 'tabular-nums', color: 'ink'}) }}">{{ this.totalReviews|number_format }}</span> {{ 'home.oss.stats.reviews'|trans }}</li>
+                    <li><span class="{{ css({fontSize: 'sm', fontWeight: 'semibold', lineHeight: 'sm', fontVariantNumeric: 'tabular-nums', color: 'ink'}) }}">{{ this.totalPullRequests|number_format }}</span> {{ 'home.oss.stats.prs'|trans }}</li>
                 </ul>
             </div>
         </div>
 
-        <div class="mt-10 lg:mt-14 pt-8 lg:pt-10 border-t border-ink/10">
-            <ul role="list" class="list-none m-0 p-0 flex flex-col gap-3">
+        <div class="{{ css({mt: {base: '10', lg: '14'}, pt: {base: '8', lg: '10'}, borderTopWidth: '1px', borderColor: 'ink/10'}) }}">
+            <ul role="list" class="{{ css({display: 'flex', flexDirection: 'column', gap: '3', m: '0', p: '0', listStyle: 'none'}) }}">
                 {% for project in this.projects %}
                     <li>
                         <a
@@ -81,26 +142,49 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="{{ 'home.oss.project_aria_label'|trans({sum: project.sum, label: project.label, reviews: project.reviews, prs: project.prs}) }} {{ 'common.opens_new_tab'|trans }}"
-                            class="group flex items-baseline flex-wrap gap-x-3 gap-y-1 no-underline transition-transform duration-200 hover:translate-x-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                            class="group {{ css({
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                alignItems: 'baseline',
+                                columnGap: '3',
+                                rowGap: '1',
+                                textDecoration: 'none',
+                                rounded: 'md',
+                                transitionProperty: '[translate]',
+                                transitionTimingFunction: 'default',
+                                transitionDuration: 'normal',
+                                _hover: {translate: '[0.25rem 0]'},
+                                _focus: {outline: 'none'},
+                                _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+                            }) }}"
                         >
-                            <span class="font-sans font-medium tracking-tighter leading-none tabular-nums text-ink group-hover:text-accent transition-colors {{ sizeClasses[loop.index0] ?? sizeClasses|last }}">
+                            <span class="{{ css({
+                                fontFamily: 'sans',
+                                fontWeight: 'medium',
+                                lineHeight: 'none',
+                                letterSpacing: 'tighter',
+                                fontVariantNumeric: 'tabular-nums',
+                                color: 'ink',
+                                transition: 'colors',
+                                _groupHover: {color: 'accent'},
+                            }) }} {{ sizeClasses[loop.index0] ?? sizeClasses|last }}">
                                 {{- project.sum|number_format -}}
                             </span>
-                            <span class="text-sm sm:text-base text-ink-soft leading-snug">
-                                {{ 'home.oss.line.on'|trans }} <span class="text-ink font-medium">{{ project.label }}</span>
+                            <span class="{{ css({fontSize: {base: 'sm', sm: 'md'}, lineHeight: 'snug', color: 'ink.soft'}) }}">
+                                {{ 'home.oss.line.on'|trans }} <span class="{{ css({fontWeight: 'medium', color: 'ink'}) }}">{{ project.label }}</span>
                             </span>
-                            <span class="ml-auto font-mono text-xs text-muted">
+                            <span class="{{ css({ml: 'auto', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', color: 'muted'}) }}">
                                 {{ project.reviews }}r · {{ project.prs }}p
                             </span>
                         </a>
                     </li>
                 {% endfor %}
             </ul>
-            <p class="mt-4 m-0 font-mono text-xs text-right text-muted">
+            <p class="{{ css({mt: '4', mx: '0', mb: '0', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', textAlign: 'right', color: 'muted'}) }}">
                 {{ 'home.oss.source_hint'|trans }}
             </p>
-            <p aria-hidden="true" class="mt-1 m-0 font-mono text-xs text-right text-muted">
-                * <span class="text-ink-soft">r:</span> {{ 'home.oss.stats.reviews'|trans }} · <span class="text-ink-soft">p:</span> {{ 'home.oss.stats.prs'|trans }}
+            <p aria-hidden="true" class="{{ css({mt: '1', mx: '0', mb: '0', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', textAlign: 'right', color: 'muted'}) }}">
+                * <span class="{{ css({color: 'ink.soft'}) }}">r:</span> {{ 'home.oss.stats.reviews'|trans }} · <span class="{{ css({color: 'ink.soft'}) }}">p:</span> {{ 'home.oss.stats.prs'|trans }}
             </p>
         </div>
     </div>

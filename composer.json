@@ -39,6 +39,7 @@
         "symfony/string": "8.2.*",
         "symfony/translation": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
+        "symfony/ux-css": "^3.9",
         "symfony/ux-icons": "^3.8.1",
         "symfony/ux-twig-component": "^3.8",
         "symfony/validator": "8.2.*",

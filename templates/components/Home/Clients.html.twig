@@ -13,33 +13,80 @@
     {name: 'Synapsun', file: 'images/clients/synapsun.svg', width: 3140, height: 705},
     {name: 'Global-Exam', file: 'images/clients/global-exam.png', width: 380, height: 56},
     {name: 'Bluspark', file: 'images/clients/bluspark.png', width: 905, height: 234},
-    {name: 'GL Events', file: 'images/clients/gl-events.png', width: 480, height: 480, imgClass: 'max-h-9 sm:max-h-11'},
+    {name: 'GL Events', file: 'images/clients/gl-events.png', width: 480, height: 480, imgClass: css({maxH: {base: '9', sm: '11'}})},
 ] %}
 
+{% set defaultImgClass = css({maxH: {base: '8', sm: '10'}}) %}
+
 <section id="clients" aria-label="{{ 'home.clients.aria_label'|trans }}">
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
         <twig:Home:Heading transKey="home.clients.heading" />
 
-        <ul role="list" class="list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-px bg-ink/10 border-y border-ink/10">
+        <ul role="list" class="{{ css({
+            display: 'grid',
+            gridTemplateColumns: {
+                base: 'repeat(2, minmax(0, 1fr))',
+                sm: 'repeat(4, minmax(0, 1fr))',
+                lg: 'repeat(8, minmax(0, 1fr))',
+            },
+            gap: '[1px]',
+            m: '0',
+            p: '0',
+            listStyle: 'none',
+            bgColor: 'ink/10',
+            borderTopWidth: '1px',
+            borderBottomWidth: '1px',
+            borderColor: 'ink/10',
+        }) }}">
             {% for client in clients %}
-                <li class="group grid place-items-center py-8 px-4 sm:py-10 sm:px-6 bg-paper">
+                <li class="group {{ css({display: 'grid', placeItems: 'center', py: {base: '8', sm: '10'}, px: {base: '4', sm: '6'}, bgColor: 'paper'}) }}">
                     <img
                         src="{{ asset(client.file) }}"
                         alt="{{ client.name }}"
                         width="{{ client.width }}"
                         height="{{ client.height }}"
                         loading="lazy"
-                        class="{{ client.imgClass|default('max-h-8 sm:max-h-10') }} max-w-[80%] w-auto h-auto object-contain grayscale opacity-75 group-hover:grayscale-0 group-active:grayscale-0 group-hover:opacity-100 group-active:opacity-100 transition duration-200"
+                        class="{{ client.imgClass|default(defaultImgClass) }} {{ css({
+                            maxW: '[80%]',
+                            w: 'auto',
+                            h: 'auto',
+                            objectFit: 'contain',
+                            filter: '[grayscale(100%)]',
+                            opacity: '0.75',
+                            transition: 'common',
+                            transitionDuration: 'normal',
+                            _groupHover: {filter: '[grayscale(0)]', opacity: '1'},
+                            _groupActive: {filter: '[grayscale(0)]', opacity: '1'},
+                        }) }}"
                     >
                 </li>
             {% endfor %}
-            <li class="group grid bg-paper">
+            <li class="group {{ css({display: 'grid', bgColor: 'paper'}) }}">
                 <a
                     href="mailto:hello@baksla.sh"
                     aria-label="{{ 'home.clients.cta_aria_label'|trans }}"
-                    class="grid place-items-center py-8 px-2 sm:py-10 sm:px-3 text-ink no-underline transition-colors duration-200 hover:bg-accent hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                    class="{{ css({
+                        display: 'grid',
+                        placeItems: 'center',
+                        py: {base: '8', sm: '10'},
+                        px: {base: '2', sm: '3'},
+                        textDecoration: 'none',
+                        color: 'ink',
+                        transition: 'colors',
+                        transitionDuration: 'normal',
+                        _hover: {color: 'paper', bgColor: 'accent'},
+                        _focus: {outline: 'none'},
+                        _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[-2px]'},
+                    }) }}"
                 >
-                    <span class="font-sans italic font-medium text-xs sm:text-sm whitespace-nowrap">
+                    <span class="{{ css({
+                        fontFamily: 'sans',
+                        fontSize: {base: 'xs', sm: 'sm'},
+                        fontWeight: 'medium',
+                        fontStyle: 'italic',
+                        lineHeight: {base: 'xs', sm: 'sm'},
+                        whiteSpace: 'nowrap',
+                    }) }}">
                         {{ 'home.clients.cta'|trans }}
                     </span>
                 </a>

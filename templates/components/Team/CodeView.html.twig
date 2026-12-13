@@ -1,75 +1,119 @@
 {% set codeOpen = '<code class="inline-code">' %}
 {% set codeClose = '</code>' %}
 
-{% set anchorOpen = '<a href="%href%" target="_blank" class="text-accent underline underline-offset-4">' %}
-{% set anchorClose = '<span class="sr-only"> (' ~ ('common.opens_new_tab'|trans) ~ ')</span></a>' %}
+{% set anchorOpen = '<a href="%href%" target="_blank" class="' ~ css({color: 'accent', textDecoration: 'underline', textUnderlineOffset: '[4px]'}) ~ '">' %}
+{% set anchorClose = '<span class="' ~ css({srOnly: true}) ~ '"> (' ~ ('common.opens_new_tab'|trans) ~ ')</span></a>' %}
+{% set strongText = css({color: 'ink', fontWeight: 'semibold'}) %}
 
 {% set mergeSummary -%}
     {{- 'team.pr.merge_summary'|trans|replace({
-        '<0>': '<span class="text-ink font-semibold">',
+        '<0>': '<span class="' ~ strongText ~ '">',
         '</0>': '</span>',
-        '<1>': '<span class="text-ink font-semibold">',
+        '<1>': '<span class="' ~ strongText ~ '">',
         '</1>': '</span>',
-        '<2>': '<span class="px-1.5 py-0.5 rounded bg-ink/[0.06] text-ink">',
+        '<2>': '<span class="' ~ css({px: '1.5', py: '0.5', rounded: 'sm', bgColor: 'ink/6', color: 'ink'}) ~ '">',
         '</2>': '</span>',
-        '<3>': '<span class="px-1.5 py-0.5 rounded bg-accent/10 text-accent font-semibold">',
+        '<3>': '<span class="' ~ css({px: '1.5', py: '0.5', rounded: 'sm', bgColor: 'accent/10', color: 'accent', fontWeight: 'semibold'}) ~ '">',
         '</3>': '</span>',
     })|raw -}}
 {%- endset %}
 
-<article data-test-review aria-labelledby="pr-title" class="bg-paper border border-ink/15 rounded-2xl overflow-hidden shadow-lg">
-    <div class="px-5 sm:px-6 pb-4 sm:pb-5 pt-6 border-b border-ink/10 bg-paper-shade/40">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10 text-accent font-bold uppercase tracking-widest">
-                <twig:ux:icon name="mdi:circle" aria-hidden="true" class="size-3" />
+<article data-test-review aria-labelledby="pr-title" class="{{ css({
+    overflow: 'hidden',
+    bgColor: 'paper',
+    borderWidth: '1px',
+    borderColor: 'ink/15',
+    rounded: '2xl',
+    shadow: 'lg',
+}) }}">
+    <div class="{{ css({
+        px: {base: '5', sm: '6'},
+        pt: '6',
+        pb: {base: '4', sm: '5'},
+        bgColor: 'paper.shade/40',
+        borderBottomWidth: '1px',
+        borderColor: 'ink/10',
+    }) }}">
+        <div class="{{ css({display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '3', rowGap: '2', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs'}) }}">
+            <span class="{{ css({
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '1.5',
+                px: '2.5',
+                py: '1',
+                fontWeight: 'bold',
+                letterSpacing: 'widest',
+                textTransform: 'uppercase',
+                color: 'accent',
+                bgColor: 'accent/10',
+                rounded: 'full',
+            }) }}">
+                <twig:ux:icon name="mdi:circle" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />
                 {{ 'team.pr.status_open'|trans }}
             </span>
-            <span class="hidden sm:inline text-muted">{{ mergeSummary }}</span>
+            <span class="{{ css({display: {base: 'none', sm: 'inline'}, color: 'muted'}) }}">{{ mergeSummary }}</span>
         </div>
 
-        <h2 id="pr-title" class="mt-3 font-sans font-semibold tracking-tight text-2xl sm:text-3xl text-ink leading-tight">
+        <h2 id="pr-title" class="{{ css({
+            mt: '3',
+            fontFamily: 'sans',
+            fontSize: {base: '2xl', sm: '3xl'},
+            fontWeight: 'semibold',
+            lineHeight: 'tight',
+            letterSpacing: 'tight',
+            color: 'ink',
+        }) }}">
             {{- 'team.pr.title'|trans|replace({
-                '<0>': '<span class="px-1.5 py-0.5 rounded bg-ink/[0.06] text-ink font-mono text-[0.85em]">',
+                '<0>': '<span class="' ~ css({px: '1.5', py: '0.5', fontFamily: 'mono', fontSize: '[0.85em]', color: 'ink', bgColor: 'ink/6', rounded: 'sm'}) ~ '">',
                 '</0>': '</span>',
             })|raw -}}
         </h2>
 
-        <div class="rule-dotted mt-4 mb-5 sm:mt-8 sm:mb-5"></div>
+        <div class="rule-dotted {{ css({mt: {base: '4', sm: '8'}, mb: '5'}) }}"></div>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
-            <span class="inline-flex items-center gap-1.5">
-                <twig:ux:icon name="mdi:file-document-outline" aria-hidden="true" class="size-3.5" />
-                <span class="text-ink hidden sm:inline">{{ 'team.pr.file_path_full'|trans }}</span>
-                <span class="text-ink sm:hidden">{{ 'team.pr.file_path_short'|trans }}</span>
+        <div class="{{ css({display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: '6', rowGap: '2', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', color: 'muted'}) }}">
+            <span class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '1.5'}) }}">
+                <twig:ux:icon name="mdi:file-document-outline" aria-hidden="true" class="{{ css({boxSize: '3.5'}) }}" />
+                <span class="{{ css({display: {base: 'none', sm: 'inline'}, color: 'ink'}) }}">{{ 'team.pr.file_path_full'|trans }}</span>
+                <span class="{{ css({display: {sm: 'none'}, color: 'ink'}) }}">{{ 'team.pr.file_path_short'|trans }}</span>
             </span>
-            <span class="ml-auto inline-flex items-center gap-2">
-                <span class="inline-flex items-center gap-1 text-green-700 font-bold">
-                    <twig:ux:icon name="mdi:plus" aria-hidden="true" class="size-3" />12
+            <span class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '2', ml: 'auto'}) }}">
+                <span class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '1', fontWeight: 'bold', color: 'green.700'}) }}">
+                    <twig:ux:icon name="mdi:plus" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />12
                 </span>
-                <span class="inline-flex items-center gap-1 text-red-700 font-bold">
-                    <twig:ux:icon name="mdi:minus" aria-hidden="true" class="size-3" />1
+                <span class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '1', fontWeight: 'bold', color: 'red.700'}) }}">
+                    <twig:ux:icon name="mdi:minus" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />1
                 </span>
             </span>
         </div>
     </div>
 
-    <div class="px-5 sm:px-6 py-3 border-b border-ink/10 flex items-center gap-3 bg-paper-shade/30">
-        <span aria-hidden="true" class="font-mono text-xs flex items-center gap-1.5">
-            <span class="size-2 inline-block bg-green-600"></span>
-            <span class="size-2 inline-block bg-green-600"></span>
-            <span class="size-2 inline-block bg-green-600"></span>
-            <span class="size-2 inline-block bg-green-600"></span>
-            <span class="size-2 inline-block bg-red-700/80"></span>
-            <span class="size-2 inline-block bg-ink/15"></span>
+    <div class="{{ css({
+        display: 'flex',
+        alignItems: 'center',
+        gap: '3',
+        px: {base: '5', sm: '6'},
+        py: '3',
+        bgColor: 'paper.shade/30',
+        borderBottomWidth: '1px',
+        borderColor: 'ink/10',
+    }) }}">
+        <span aria-hidden="true" class="{{ css({display: 'flex', alignItems: 'center', gap: '1.5', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs'}) }}">
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'green.600'}) }}"></span>
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'green.600'}) }}"></span>
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'green.600'}) }}"></span>
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'green.600'}) }}"></span>
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'red.700/80'}) }}"></span>
+            <span class="{{ css({display: 'inline-block', boxSize: '2', bgColor: 'ink/15'}) }}"></span>
         </span>
-        <span class="font-mono text-xs text-ink truncate">
-            <span class="sm:hidden">{{ 'team.pr.file_path_short'|trans }}</span>
-            <span class="hidden sm:inline">{{ 'team.pr.file_path_full'|trans }}</span>
+        <span class="{{ css({fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', color: 'ink', truncate: true}) }}">
+            <span class="{{ css({display: {sm: 'none'}}) }}">{{ 'team.pr.file_path_short'|trans }}</span>
+            <span class="{{ css({display: {base: 'none', sm: 'inline'}}) }}">{{ 'team.pr.file_path_full'|trans }}</span>
         </span>
     </div>
 
-    <div class="pr-code font-mono text-[0.8125rem] leading-relaxed text-ink-soft">
-        <twig:Team:CodeLine type="expand">@@ -10,7 +10,7 @@ <span class="ml-3 italic font-normal text-blue-800/70">final readonly class ViewTeam</span></twig:Team:CodeLine>
+    <div class="pr-code {{ css({fontFamily: 'mono', fontSize: '[0.8125rem]', lineHeight: 'relaxed', color: 'ink.soft'}) }}">
+        <twig:Team:CodeLine type="expand">@@ -10,7 +10,7 @@ <span class="{{ css({ml: '3', fontStyle: 'italic', fontWeight: 'normal', color: 'blue.800/70'}) }}">final readonly class ViewTeam</span></twig:Team:CodeLine>
         <twig:Team:CodeLine number="10" type="+"><span class="hl-keyword">use </span><span class="hl-type">App\Team\Infrastructure\Repository\InMemoryMemberRepository</span>;</twig:Team:CodeLine>
         <twig:Team:CodeLine number="11"><span class="hl-keyword">use </span><span class="hl-type">Symfony\Component\HttpFoundation\Exception\NotFoundHttpException</span>;</twig:Team:CodeLine>
         <twig:Team:CodeLine number="12"><span class="hl-keyword">use </span><span class="hl-type">Symfony\Component\HttpFoundation\Request</span>;</twig:Team:CodeLine>

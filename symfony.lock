@@ -276,6 +276,18 @@
             "templates/base.html.twig"
         ]
     },
+    "symfony/ux-css": {
+        "version": "3.9",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "3.7",
+            "ref": "31750443a5d0ce081b9b7feed528545cdb34b00b"
+        },
+        "files": [
+            "config/packages/ux_css.yaml"
+        ]
+    },
     "symfony/ux-icons": {
         "version": "2.22",
         "recipe": {

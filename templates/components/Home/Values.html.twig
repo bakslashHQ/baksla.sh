@@ -44,47 +44,98 @@
 {% set deletions = diff_lines|filter(l => l.type == 'del')|length %}
 
 <section id="values" aria-label="{{ 'home.values.aria_label'|trans }}">
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
         <twig:Home:Heading transKey="home.values.heading" />
 
-        <div class="bg-paper border border-ink/10 rounded-2xl overflow-hidden shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-ink/10 font-mono text-xs text-muted">
-                <span class="inline-flex items-center gap-1.5">
-                    <twig:ux:icon name="mdi:circle" aria-hidden="true" class="size-2 text-accent" />
-                    <span class="text-accent font-bold">feat/values</span>
-                    <span class="ml-1 hidden md:inline-block">{{ 'home.values.commit_meta'|trans }}</span>
+        <div class="{{ css({overflow: 'hidden', bgColor: 'paper', borderWidth: '1px', borderColor: 'ink/10', rounded: '2xl', shadow: 'lg'}) }}">
+            <div class="{{ css({
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '2',
+                px: '5',
+                py: '3',
+                fontFamily: 'mono',
+                fontSize: 'xs',
+                lineHeight: 'xs',
+                color: 'muted',
+                borderBottomWidth: '1px',
+                borderColor: 'ink/10',
+            }) }}">
+                <span class="{{ css({display: 'inline-flex', alignItems: 'center', gap: '1.5'}) }}">
+                    <twig:ux:icon name="mdi:circle" aria-hidden="true" class="{{ css({boxSize: '2', color: 'accent'}) }}" />
+                    <span class="{{ css({fontWeight: 'bold', color: 'accent'}) }}">feat/values</span>
+                    <span class="{{ css({display: {base: 'none', md: 'inline-block'}, ml: '1'}) }}">{{ 'home.values.commit_meta'|trans }}</span>
                 </span>
                 <span>
-                    <span class="text-green-800 font-bold">+{{ additions }}</span>
-                    <span class="ml-2 text-red-700 font-bold">−{{ deletions }}</span>
+                    <span class="{{ css({fontWeight: 'bold', color: 'green.800'}) }}">+{{ additions }}</span>
+                    <span class="{{ css({ml: '2', fontWeight: 'bold', color: 'red.700'}) }}">−{{ deletions }}</span>
                 </span>
             </div>
 
-            <ol role="list" class="list-none font-mono text-sm sm:text-base leading-loose py-4 m-0 p-0">
+            <ol role="list" class="{{ css({
+                m: '0',
+                px: '0',
+                py: '4',
+                listStyle: 'none',
+                fontFamily: 'mono',
+                fontSize: {base: 'sm', sm: 'md'},
+                lineHeight: 'loose',
+            }) }}">
                 {% for line in diff_lines %}
                     {% set is_blank = line.type == 'ctx' and line.text is empty %}
                     {% set line_n = diff_lines|slice(0, loop.index)|filter(l => l.type != 'del')|length + (line.type == 'del' ? 1 : 0) %}
                     <li
                         {% if is_blank %}aria-hidden="true"{% endif %}
-                        class="group/line flex min-h-8 {% if line.type == 'add' %}bg-green-500/10{% elseif line.type == 'del' %}bg-red-500/10{% endif %}"
+                        class="group-line {{ css({display: 'flex', minH: '8'}) }}{% if line.type == 'add' %} {{ css({bgColor: 'green.500/10'}) }}{% elseif line.type == 'del' %} {{ css({bgColor: 'red.500/10'}) }}{% endif %}"
                     >
-                        <span aria-hidden="true" class="w-10 sm:w-16 shrink-0 pr-2 sm:pr-4 text-right text-muted text-sm leading-loose border-r border-ink/10 select-none">
+                        <span aria-hidden="true" class="{{ css({
+                            w: {base: '10', sm: '16'},
+                            flexShrink: '0',
+                            pr: {base: '2', sm: '4'},
+                            textAlign: 'right',
+                            fontSize: 'sm',
+                            lineHeight: 'loose',
+                            color: 'muted',
+                            borderRightWidth: '1px',
+                            borderColor: 'ink/10',
+                            userSelect: 'none',
+                        }) }}">
                             {{ line_n }}
                         </span>
-                        <span aria-hidden="true" class="w-6 sm:w-10 shrink-0 text-center font-bold select-none {% if line.type == 'add' %}text-green-700{% elseif line.type == 'del' %}text-red-700{% endif %}">
-                            {% if line.type == 'add' %}+{% elseif line.type == 'del' %}−{% elseif line.type == 'link' %}<twig:ux:icon :name="line.icon" class="inline-block size-4 align-[-0.2em] text-muted" />{% elseif line.type == 'refs' %}<twig:ux:icon name="mdi:chevron-right" class="inline-block size-4 align-[-0.2em] text-muted transition-transform duration-200 group-has-[details[open]]/line:rotate-90" />{% endif %}
+                        <span aria-hidden="true" class="{{ css({w: {base: '6', sm: '10'}, flexShrink: '0', textAlign: 'center', fontWeight: 'bold', userSelect: 'none'}) }}{% if line.type == 'add' %} {{ css({color: 'green.700'}) }}{% elseif line.type == 'del' %} {{ css({color: 'red.700'}) }}{% endif %}">
+                            {% if line.type == 'add' %}+{% elseif line.type == 'del' %}−{% elseif line.type == 'link' %}<twig:ux:icon :name="line.icon" class="{{ css({display: 'inline-block', boxSize: '4', verticalAlign: '[-0.2em]', color: 'muted'}) }}" />{% elseif line.type == 'refs' %}<twig:ux:icon name="mdi:chevron-right" class="{{ css({
+                                display: 'inline-block',
+                                boxSize: '4',
+                                verticalAlign: '[-0.2em]',
+                                color: 'muted',
+                                transitionProperty: '[rotate]',
+                                transitionTimingFunction: 'default',
+                                transitionDuration: 'normal',
+                                '.group-line:has(details[open]) &': {rotate: '[90deg]'},
+                            }) }}" />{% endif %}
                         </span>
                         {% if line.type == 'link' %}
-                            <span data-test-proof class="flex-1 pr-4 sm:pr-6">
-                                <span class="sr-only">{{ 'home.values.sr_proof'|trans }} </span>
+                            <span data-test-proof class="{{ css({flex: '1', pr: {base: '4', sm: '6'}}) }}">
+                                <span class="{{ css({srOnly: true}) }}">{{ 'home.values.sr_proof'|trans }} </span>
                                 <a
                                     href="{{ line.url }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group inline-flex items-center gap-1 text-accent no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                                    class="group {{ css({
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '1',
+                                        textDecoration: 'none',
+                                        color: 'accent',
+                                        rounded: 'sm',
+                                        _focus: {outline: 'none'},
+                                        _focusVisible: {outline: '[2px solid token(colors.accent)]'},
+                                    }) }}"
                                 >
-                                    <span class="underline decoration-accent/30 underline-offset-2 group-hover:decoration-accent">{{ line.label }}</span>
-                                    <span class="sr-only">{{ 'common.opens_new_tab'|trans }}</span>
+                                    <span class="{{ css({textDecoration: 'underline', textDecorationColor: 'accent/30', textUnderlineOffset: '[2px]', _groupHover: {textDecorationColor: 'accent'}}) }}">{{ line.label }}</span>
+                                    <span class="{{ css({srOnly: true}) }}">{{ 'common.opens_new_tab'|trans }}</span>
                                 </a>
                             </span>
                         {% elseif line.type == 'refs' %}
@@ -96,10 +147,24 @@
                                     {% endif %}
                                 {% endfor %}
                             {% endfor %}
-                            <details data-test-proof class="group/refs flex-1 min-w-0 pr-4 sm:pr-6">
-                                <summary class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 py-1 cursor-pointer list-none text-accent rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
-                                    <span class="sr-only">{{ 'home.values.sr_proof'|trans }} </span>
-                                    <span class="flex -space-x-1.5" aria-hidden="true">
+                            <details data-test-proof class="{{ css({flex: '1', minW: '0', pr: {base: '4', sm: '6'}}) }}">
+                                <summary class="{{ css({
+                                    display: 'inline-flex',
+                                    flexWrap: 'wrap',
+                                    alignItems: 'center',
+                                    columnGap: '2',
+                                    rowGap: '1',
+                                    py: '1',
+                                    cursor: 'pointer',
+                                    listStyle: 'none',
+                                    color: 'accent',
+                                    rounded: 'sm',
+                                    _focus: {outline: 'none'},
+                                    _focusVisible: {outline: '[2px solid token(colors.accent)]'},
+                                    '&::-webkit-details-marker': {display: 'none'},
+                                }) }}">
+                                    <span class="{{ css({srOnly: true}) }}">{{ 'home.values.sr_proof'|trans }} </span>
+                                    <span class="{{ css({display: 'flex', spaceX: '-1.5'}) }}" aria-hidden="true">
                                         {% for author in authors %}
                                             <img
                                                 src="{{ asset('images/team/members/' ~ author.id.value ~ '.webp') }}"
@@ -107,22 +172,52 @@
                                                 width="20"
                                                 height="20"
                                                 loading="lazy"
-                                                class="size-5 rounded-full object-cover bg-paper-shade ring-2 ring-paper"
+                                                class="{{ css({boxSize: '5', rounded: 'full', objectFit: 'cover', bgColor: 'paper.shade', shadow: '[0 0 0 2px token(colors.paper)]'}) }}"
                                             >
                                         {% endfor %}
                                     </span>
-                                    <span class="underline decoration-accent/30 underline-offset-2 hover:decoration-accent">{{ line.summary }}</span>
-                                    <span data-test-proof-authors class="sr-only sm:not-sr-only text-muted">· {{ authors|map(a => a.firstName)|join(', ') }}</span>
+                                    <span class="{{ css({textDecoration: 'underline', textDecorationColor: 'accent/30', textUnderlineOffset: '[2px]', _hover: {textDecorationColor: 'accent'}}) }}">{{ line.summary }}</span>
+                                    <span data-test-proof-authors class="{{ css({srOnly: {base: true, sm: false}, color: 'muted'}) }}">· {{ authors|map(a => a.firstName)|join(', ') }}</span>
                                 </summary>
 
-                                <ul role="list" class="list-none m-0 mt-3 mb-2 p-0 gap-2 flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:overflow-visible sm:grid-cols-2 lg:grid-cols-3">
+                                <ul role="list" class="{{ css({
+                                    display: {base: 'flex', sm: 'grid'},
+                                    gridTemplateColumns: {sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))'},
+                                    gap: '2',
+                                    mx: '0',
+                                    mt: '3',
+                                    mb: '2',
+                                    p: '0',
+                                    overflowX: {base: 'auto', sm: 'visible'},
+                                    listStyle: 'none',
+                                    scrollSnapType: '[x mandatory]',
+                                    scrollbarWidth: '[none]',
+                                    '&::-webkit-scrollbar': {display: 'none'},
+                                }) }}">
                                     {% for item in line.items %}
-                                        <li class="w-48 shrink-0 snap-start sm:w-auto">
+                                        <li class="{{ css({w: {base: '48', sm: 'auto'}, flexShrink: '0', scrollSnapAlign: 'start'}) }}">
                                             <a
                                                 href="{{ item.url }}"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                class="group/ref flex h-full flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-ink/10 bg-paper p-2 no-underline transition duration-200 hover:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                                class="group-ref {{ css({
+                                                    display: 'flex',
+                                                    flexDirection: {base: 'column', sm: 'row'},
+                                                    alignItems: {sm: 'center'},
+                                                    gap: '3',
+                                                    h: 'full',
+                                                    p: '2',
+                                                    textDecoration: 'none',
+                                                    bgColor: 'paper',
+                                                    borderWidth: '1px',
+                                                    borderColor: 'ink/10',
+                                                    rounded: 'xl',
+                                                    transition: 'common',
+                                                    transitionDuration: 'normal',
+                                                    _hover: {borderColor: 'accent'},
+                                                    _focus: {outline: 'none'},
+                                                    _focusVisible: {outline: '[2px solid token(colors.accent)]'},
+                                                }) }}"
                                             >
                                                 {% if item.thumbnail is defined %}
                                                     <img
@@ -131,18 +226,44 @@
                                                         width="320"
                                                         height="180"
                                                         loading="lazy"
-                                                        class="w-full sm:w-24 shrink-0 aspect-video rounded-md object-cover bg-paper-shade"
+                                                        class="{{ css({w: {base: 'full', sm: '24'}, flexShrink: '0', aspectRatio: 'wide', rounded: 'md', objectFit: 'cover', bgColor: 'paper.shade'}) }}"
                                                     >
                                                 {% else %}
-                                                    <span class="grid place-items-center size-10 shrink-0 rounded-md bg-ink text-paper group-hover/ref:bg-accent transition-colors" aria-hidden="true">
-                                                        <twig:ux:icon :name="line.icon" class="size-5" />
+                                                    <span class="{{ css({
+                                                        display: 'grid',
+                                                        placeItems: 'center',
+                                                        boxSize: '10',
+                                                        flexShrink: '0',
+                                                        color: 'paper',
+                                                        bgColor: 'ink',
+                                                        rounded: 'md',
+                                                        transition: 'colors',
+                                                        '.group-ref:is(:hover, [data-hover]) &': {bgColor: 'accent'},
+                                                    }) }}" aria-hidden="true">
+                                                        <twig:ux:icon :name="line.icon" class="{{ css({boxSize: '5'}) }}" />
                                                     </span>
                                                 {% endif %}
-                                                <span class="flex min-w-0 flex-1 flex-col gap-0.5 font-sans text-sm leading-snug">
-                                                    <span class="font-medium text-ink group-hover/ref:text-accent transition-colors break-words line-clamp-3 sm:line-clamp-2">{{ item.label }}</span>
-                                                    <span class="font-mono text-xs text-muted">{{ item.meta }}</span>
-                                                    <span class="flex items-center gap-1.5 pt-0.5 text-xs text-ink-soft">
-                                                        <span class="flex -space-x-1.5" aria-hidden="true">
+                                                <span class="{{ css({
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    flex: '1',
+                                                    gap: '0.5',
+                                                    minW: '0',
+                                                    fontFamily: 'sans',
+                                                    fontSize: 'sm',
+                                                    lineHeight: 'snug',
+                                                }) }}">
+                                                    <span class="{{ css({
+                                                        overflowWrap: 'break-word',
+                                                        lineClamp: {base: '3', sm: '2'},
+                                                        fontWeight: 'medium',
+                                                        color: 'ink',
+                                                        transition: 'colors',
+                                                        '.group-ref:is(:hover, [data-hover]) &': {color: 'accent'},
+                                                    }) }}">{{ item.label }}</span>
+                                                    <span class="{{ css({fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', color: 'muted'}) }}">{{ item.meta }}</span>
+                                                    <span class="{{ css({display: 'flex', alignItems: 'center', gap: '1.5', pt: '0.5', fontSize: 'xs', lineHeight: 'xs', color: 'ink.soft'}) }}">
+                                                        <span class="{{ css({display: 'flex', spaceX: '-1.5'}) }}" aria-hidden="true">
                                                             {% for author in item.authors %}
                                                                 <img
                                                                     src="{{ asset('images/team/members/' ~ author.id.value ~ '.webp') }}"
@@ -150,23 +271,23 @@
                                                                     width="20"
                                                                     height="20"
                                                                     loading="lazy"
-                                                                    class="size-5 rounded-full object-cover bg-paper-shade ring-2 ring-paper"
+                                                                    class="{{ css({boxSize: '5', rounded: 'full', objectFit: 'cover', bgColor: 'paper.shade', shadow: '[0 0 0 2px token(colors.paper)]'}) }}"
                                                                 >
                                                             {% endfor %}
                                                         </span>
                                                         {{ item.authors|map(a => a.firstName)|join(', ') }}
                                                     </span>
                                                 </span>
-                                                <span class="sr-only">{{ 'common.opens_new_tab'|trans }}</span>
+                                                <span class="{{ css({srOnly: true}) }}">{{ 'common.opens_new_tab'|trans }}</span>
                                             </a>
                                         </li>
                                     {% endfor %}
                                 </ul>
                             </details>
                         {% else %}
-                            <span class="flex-1 pr-4 sm:pr-6 {% if line.type == 'del' %}line-through text-muted{% elseif line.type == 'add' %}text-ink{% else %}text-ink-soft{% endif %}">
-                                {% if line.type == 'add' %}<span class="sr-only">{{ 'home.values.sr_added'|trans }} </span>{% endif %}
-                                {% if line.type == 'del' %}<span class="sr-only">{{ 'home.values.sr_removed'|trans }} </span>{% endif %}
+                            <span class="{{ css({flex: '1', pr: {base: '4', sm: '6'}}) }} {% if line.type == 'del' %}{{ css({textDecoration: 'line-through', color: 'muted'}) }}{% elseif line.type == 'add' %}{{ css({color: 'ink'}) }}{% else %}{{ css({color: 'ink.soft'}) }}{% endif %}">
+                                {% if line.type == 'add' %}<span class="{{ css({srOnly: true}) }}">{{ 'home.values.sr_added'|trans }} </span>{% endif %}
+                                {% if line.type == 'del' %}<span class="{{ css({srOnly: true}) }}">{{ 'home.values.sr_removed'|trans }} </span>{% endif %}
                                 {% if line.text %}{{ line.text }}{% else %}&nbsp;{% endif %}
                             </span>
                         {% endif %}

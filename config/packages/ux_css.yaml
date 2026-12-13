@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../schema.json
+ux_css:
+    preflight: true
+
+    default_tokens: panda
+
+    tokens:
+        colors:
+            accent: '#860dff'
+            paper: { DEFAULT: '#f6f2e8', shade: '#efe9d8' }
+            ink: { DEFAULT: '#1f2130', soft: '#3b3e4a' }
+            muted: '#5e646c'
+            terminal:
+                red: '#ff5f56'
+                yellow: '#ffbd2e'
+                green: '#27c93f'
+                mute: '#8891a6'
+                prompt: '#a6e3a1'
+                flag: '#f5a97f'
+                number: '#fde68a'
+                label: '#a5b4fc'
+            # The palette of Tailwind CSS 4, which the site was designed with
+            red:
+                100: 'oklch(93.6% 0.032 17.717)'
+                200: 'oklch(88.5% 0.062 18.334)'
+                300: 'oklch(80.8% 0.114 19.571)'
+                400: 'oklch(70.4% 0.191 22.216)'
+                500: 'oklch(63.7% 0.237 25.331)'
+                700: 'oklch(50.5% 0.213 27.518)'
+            yellow: { 400: 'oklch(85.2% 0.199 91.936)' }
+            green:
+                100: 'oklch(96.2% 0.044 156.743)'
+                200: 'oklch(92.5% 0.084 155.995)'
+                300: 'oklch(87.1% 0.15 154.449)'
+                400: 'oklch(79.2% 0.209 151.711)'
+                500: 'oklch(72.3% 0.219 149.579)'
+                600: 'oklch(62.7% 0.194 149.214)'
+                700: 'oklch(52.7% 0.154 150.069)'
+                800: 'oklch(44.8% 0.119 151.328)'
+            blue:
+                100: 'oklch(93.2% 0.032 255.585)'
+                200: 'oklch(88.2% 0.059 254.128)'
+                300: 'oklch(80.9% 0.105 251.813)'
+                800: 'oklch(42.4% 0.199 265.638)'
+            slate: { 800: 'oklch(27.9% 0.041 260.031)' }
+        fonts:
+            sans: ['Space Grotesk', 'Space Grotesk Fallback', 'ui-sans-serif', 'system-ui', 'sans-serif']
+            mono: ['JetBrains Mono', 'JetBrains Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+            article: ['Inter', 'Inter Fallback']
+        # Tailwind CSS sets a line height with each font size: these tokens keep them, under the name of the font size
+        lineHeights:
+            xs: 'calc(1 / 0.75)'
+            sm: 'calc(1.25 / 0.875)'
+            md: '1.5'
+            lg: 'calc(1.75 / 1.125)'
+            xl: 'calc(1.75 / 1.25)'
+            2xl: 'calc(2 / 1.5)'
+            3xl: 'calc(2.25 / 1.875)'
+            4xl: 'calc(2.5 / 2.25)'
+            5xl: '1'
+            6xl: '1'
+            7xl: '1'
+            8xl: '1'
+        animations:
+            blink: 'blink 1.1s step-end infinite'
+            word-in: 'word-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards'

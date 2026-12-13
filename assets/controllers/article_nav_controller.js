@@ -35,8 +35,6 @@ export default class extends Controller {
     const rect = this.article.getBoundingClientRect();
     const pinned = rect.top < this.pinThreshold;
     this.element.toggleAttribute('inert', !pinned);
-    this.element.classList.toggle('opacity-0', !pinned);
-    this.element.classList.toggle('-translate-y-3', !pinned);
 
     const start = rect.top + window.scrollY;
     const end = Math.max(rect.bottom + window.scrollY - window.innerHeight, start + 1);

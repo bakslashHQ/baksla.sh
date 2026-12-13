@@ -2,35 +2,125 @@
     data-test-article-link
     data-latest
     href="{{ path('app_blog_article', {slug: article.slug}) }}"
-    class="group block no-underline mb-6 rounded-2xl border-2 border-accent bg-paper relative overflow-hidden hover:bg-accent/[0.04] transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper focus-visible:bg-accent/[0.08]"
+    class="group {{ css({
+        display: 'block',
+        position: 'relative',
+        mb: '6',
+        overflow: 'hidden',
+        textDecoration: 'none',
+        bgColor: 'paper',
+        borderWidth: '2px',
+        borderColor: 'accent',
+        rounded: '2xl',
+        transition: 'colors',
+        _hover: {bgColor: 'accent/4'},
+        _focus: {outline: 'none'},
+        _focusVisible: {bgColor: 'accent/8', outline: '[4px solid token(colors.accent)]', outlineOffset: '[2px]'},
+    }) }}"
 >
-    <div class="absolute top-0 left-0 inline-flex items-center gap-1 px-3 py-1 bg-accent text-paper font-mono text-[10px] uppercase tracking-widest font-bold rounded-br-xl">
-        <twig:ux:icon name="mdi:star" aria-hidden="true" class="size-3" />
+    <div class="{{ css({
+        position: 'absolute',
+        top: '0',
+        left: '0',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '1',
+        px: '3',
+        py: '1',
+        fontFamily: 'mono',
+        fontSize: '[10px]',
+        fontWeight: 'bold',
+        letterSpacing: 'widest',
+        textTransform: 'uppercase',
+        color: 'paper',
+        bgColor: 'accent',
+        borderBottomRightRadius: 'xl',
+    }) }}">
+        <twig:ux:icon name="mdi:star" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />
         <span>{{ 'blog.latest'|trans }}</span>
     </div>
-    <article class="grid lg:grid-cols-[1fr_auto] gap-6 lg:gap-10 items-end px-6 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-16 pt-14 sm:pt-16 lg:pt-20">
+    <article class="{{ css({
+        display: 'grid',
+        gridTemplateColumns: {lg: '[1fr auto]'},
+        alignItems: 'end',
+        gap: {base: '6', lg: '10'},
+        px: {base: '6', sm: '8', lg: '10'},
+        pt: {base: '14', sm: '16', lg: '20'},
+        pb: {base: '8', sm: '12', lg: '16'},
+    }) }}">
         <div>
-            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3 font-mono text-xs text-muted">
-                <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="text-accent font-bold tabular-nums">{{ article.publishedAt|format_date('medium') }}</time>
+            <div class="{{ css({
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'baseline',
+                columnGap: '3',
+                rowGap: '1',
+                mb: '3',
+                fontFamily: 'mono',
+                fontSize: 'xs',
+                lineHeight: 'xs',
+                color: 'muted',
+            }) }}">
+                <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="{{ css({fontWeight: 'bold', fontVariantNumeric: 'tabular-nums', color: 'accent'}) }}">{{ article.publishedAt|format_date('medium') }}</time>
                 <span>{{ 'blog.author'|trans }} {{ article.author.fullname }}</span>
             </div>
-            <h2 class="m-0 font-sans font-semibold tracking-tight leading-[0.95] text-ink text-3xl lg:text-5xl group-hover:text-accent transition-colors">
+            <h2 class="{{ css({
+                m: '0',
+                fontFamily: 'sans',
+                fontSize: {base: '3xl', lg: '5xl'},
+                fontWeight: 'semibold',
+                lineHeight: '[0.95]',
+                letterSpacing: 'tight',
+                color: 'ink',
+                transition: 'colors',
+                _groupHover: {color: 'accent'},
+            }) }}">
                 {{ article.title }}
             </h2>
-            <p class="mt-4 max-w-2xl text-base lg:text-lg text-ink-soft leading-snug">
+            <p class="{{ css({
+                mt: '4',
+                mx: '0',
+                mb: '0',
+                maxW: '2xl',
+                fontSize: {base: 'md', lg: 'lg'},
+                lineHeight: 'snug',
+                color: 'ink.soft',
+            }) }}">
                 {{ article.description }}
             </p>
         </div>
-        <div class="flex items-center gap-3 lg:flex-col lg:items-end lg:text-right">
+        <div class="{{ css({
+            display: 'flex',
+            flexDirection: {lg: 'column'},
+            alignItems: {base: 'center', lg: 'end'},
+            gap: '3',
+            textAlign: {lg: 'right'},
+        }) }}">
             <img
                 src="{{ asset('images/team/members/' ~ article.author.id.value ~ '.webp') }}"
                 alt=""
                 loading="lazy"
-                class="size-10 rounded-full object-cover"
+                class="{{ css({boxSize: '10', objectFit: 'cover', rounded: 'full'}) }}"
             >
-            <span aria-hidden="true" class="font-mono text-xs uppercase tracking-widest text-ink inline-flex items-center gap-1">
+            <span aria-hidden="true" class="{{ css({
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '1',
+                fontFamily: 'mono',
+                fontSize: 'xs',
+                lineHeight: 'xs',
+                letterSpacing: 'widest',
+                textTransform: 'uppercase',
+                color: 'ink',
+            }) }}">
                 {{ 'home.blog.read'|trans }}
-                <twig:ux:icon name="mdi:arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <twig:ux:icon name="mdi:arrow-right" class="{{ css({
+                    boxSize: '4',
+                    transitionProperty: '[translate]',
+                    transitionTimingFunction: 'default',
+                    transitionDuration: 'normal',
+                    _groupHover: {translate: '[0.25rem 0]'},
+                }) }}" />
             </span>
         </div>
     </article>

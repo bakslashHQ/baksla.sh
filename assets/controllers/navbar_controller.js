@@ -9,8 +9,7 @@ export default class extends Controller {
       const scrolled = window.scrollY > SCROLL_THRESHOLD_PX;
       if (scrolled === this.scrolled) return;
       this.scrolled = scrolled;
-      this.element.classList.toggle('border-ink/10', scrolled);
-      this.element.classList.toggle('border-transparent', !scrolled);
+      this.element.toggleAttribute('data-scrolled', scrolled);
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
