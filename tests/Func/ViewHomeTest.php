@@ -6,6 +6,7 @@ namespace App\Tests\Func;
 
 use App\Home\Infrastructure\Rendering\Components\Values;
 use App\Team\Domain\Repository\TalkRepository;
+use App\Website\Infrastructure\Service;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\Filesystem\Filesystem;
@@ -133,6 +134,16 @@ final class ViewHomeTest extends FunctionalTestCase
 
         $this->assertGreaterThan(0, $panels->count());
         $this->assertSame(array_fill(0, $panels->count(), 'div'), $panels->each(static fn (Crawler $panel): string => $panel->nodeName()));
+    }
+
+    #[TestWith(['/', 'en'])]
+    #[TestWith(['/fr', 'fr'])]
+    public function testEveryServicePanelLinksItsPage(string $path, string $locale): void
+    {
+        $this->assertSame(
+            array_map(static fn (Service $service): string => $service->paths()[$locale], Service::cases()),
+            $this->hrefs($this->get($path)->filter('#services [role="tabpanel"] [data-test-service-link]')),
+        );
     }
 
     public function testEveryCollapsedProofNamesItsAuthors(): void

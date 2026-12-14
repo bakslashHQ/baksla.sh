@@ -14,6 +14,9 @@
                     {% if app.current_route != 'app_home' %}
                         <li><a href="{{ path('app_home') }}" class="hover:underline underline-offset-4 focus-visible:underline focus-visible:underline-offset-4 focus-visible:text-ink">{{ 'footer.link.home'|trans }}</a></li>
                     {% endif %}
+                    {% if app.current_route != 'app_services' %}
+                        <li><a href="{{ path('app_services') }}" class="hover:underline underline-offset-4 focus-visible:underline focus-visible:underline-offset-4 focus-visible:text-ink">{{ 'footer.link.services'|trans }}</a></li>
+                    {% endif %}
                     {% if app.current_route != 'app_blog' %}
                     <li><a href="{{ path('app_blog') }}" class="hover:underline underline-offset-4 focus-visible:underline focus-visible:underline-offset-4 focus-visible:text-ink">{{ 'footer.link.blog'|trans }}</a></li>
                     {% endif %}

@@ -25,6 +25,16 @@ final class ViewServicesTest extends FunctionalTestCase
         );
     }
 
+    #[TestWith(['/', '/services'])]
+    #[TestWith(['/fr/blog', '/fr/services'])]
+    public function testFooterAndCommandPaletteLinkTheIndex(string $path, string $index): void
+    {
+        $crawler = $this->get($path);
+
+        $this->assertCount(1, $crawler->filter(sprintf('footer a[href="%s"]', $index)));
+        $this->assertCount(1, $crawler->filter(sprintf('#cmd-palette-listbox a[href="%s"]', $index)));
+    }
+
     #[DataProvider('provideServicePages')]
     public function testServicePageRendersItsContent(Service $service, string $locale): void
     {
