@@ -155,6 +155,29 @@ final class ViewHomeTest extends FunctionalTestCase
         $this->assertStringContainsString('repo%3Asymfony%2Fux%20', $links[1]);
     }
 
+    #[TestWith(['/'])]
+    #[TestWith(['/fr'])]
+    public function testStructuredDataNamesTheBrandAndItsDomain(string $path): void
+    {
+        $crawler = $this->get($path);
+
+        $this->assertSelectorExists('meta[property="og:site_name"][content="Bakslash"]');
+
+        $byType = [];
+        foreach ($crawler->filter('script[type="application/ld+json"]') as $script) {
+            $schema = json_decode($script->textContent, true, flags: \JSON_THROW_ON_ERROR);
+            $this->assertIsArray($schema);
+            $this->assertIsString($schema['@type']);
+            $byType[$schema['@type']] = $schema;
+        }
+
+        $this->assertSame('Bakslash', $byType['Organization']['name']);
+        $this->assertSame('baksla.sh', $byType['Organization']['alternateName']);
+        $this->assertSame('Bakslash', $byType['WebSite']['name']);
+        $this->assertSame('baksla.sh', $byType['WebSite']['alternateName']);
+        $this->assertSame($byType['Organization']['url'], $byType['WebSite']['url']);
+    }
+
     /**
      * @return list<string>
      */

@@ -17,7 +17,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "baksla.sh",
+        "name": "Bakslash",
+        "alternateName": "baksla.sh",
         "url": {{ url('app_home')|json_encode|raw }},
         "logo": {{ absolute_url(asset('images/bakslash-small.png'))|json_encode|raw }},
         "description": {{ 'home.seo.description'|trans|json_encode|raw }},
@@ -27,6 +28,15 @@
             "https://bsky.app/profile/baksla.sh",
             "https://www.linkedin.com/company/bakslashhq"
         ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Bakslash",
+        "alternateName": "baksla.sh",
+        "url": {{ url('app_home')|json_encode|raw }}
     }
     </script>
 {% endblock %}

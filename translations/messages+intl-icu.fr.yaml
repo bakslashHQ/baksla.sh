@@ -1,7 +1,7 @@
 common.opens_new_tab: (ouvre dans un nouvel onglet)
 
-home.seo.title: baksla.sh
-home.seo.description: "Une équipe qui compte des membres de la Core Team Symfony. Quand le framework vous freine, nous le corrigeons à la source."
+home.seo.title: Bakslash · Experts Symfony et PHP
+home.seo.description: "Bakslash, experts Symfony et PHP basés en France, avec des membres de la Core Team Symfony. Quand le framework vous freine, nous le corrigeons à la source."
 
 home.hero.aria_label: "Baksla.sh : une vraie entreprise open source, partout dans le monde"
 home.hero.eyebrow: Une vraie entreprise open source · partout dans le monde
@@ -149,7 +149,7 @@ header.cmd.section.external: externe
 header.cmd.section.actions: actions
 
 footer.copyright: © {year} baksla.sh™. Tous droits réservés.
-footer.about: "Une vraie entreprise open source. Évangélistes Symfony, experts techniques pragmatiques. Nous construisons, maintenons et enseignons PHP, et reversons en amont tout ce que nous apprenons."
+footer.about: "Bakslash, une vraie entreprise open source. Évangélistes Symfony, experts techniques pragmatiques. Nous construisons, maintenons et enseignons PHP, et reversons en amont tout ce que nous apprenons."
 footer.signature: 'Fait avec <0/>, du café & Symfony.'
 footer.signature_heart_aria_label: amour
 footer.section.pages: pages
@@ -164,7 +164,7 @@ footer.social.x: baksla.sh sur X
 footer.social.bluesky: baksla.sh sur Bluesky
 footer.social.linkedin: baksla.sh sur LinkedIn
 
-legal_notices.seo.title: Mentions légales | baksla.sh
+legal_notices.seo.title: Mentions légales | Bakslash
 legal_notices.seo.description: Mentions légales de Bakslash, une vraie entreprise open source, évangélistes Symfony et experts techniques pragmatiques
 
 legal_notices.title: 'Mentions <0>légales.</0>'
@@ -195,9 +195,9 @@ legal_notices.hosting.tag.static: statique
 legal_notices.hosting.tag.edge_cached: mis en cache en périphérie
 legal_notices.hosting.tag.https: https uniquement
 
-blog.seo.title: 'Blog | baksla.sh'
-blog.seo.description: Le blog de baksla.sh
-blog.feed.title: Blog de baksla.sh
+blog.seo.title: 'Blog | Bakslash'
+blog.seo.description: "Le blog de Bakslash : Symfony, PHP et open source, par des membres de la Core Team Symfony."
+blog.feed.title: Blog de Bakslash
 blog.label: le blog
 blog.title: 'Ce que nous avons livré<0>,</0><br>et ce que nous avons appris.'
 blog.caption: '# BLOG.md'
@@ -223,8 +223,8 @@ blog.article.nav_label: "lecteur d'article"
 blog.article.scroll_to_top: remonter en haut
 blog.article.code_sample: 'extrait de code {language}'
 
-team.seo.title: Équipe | baksla.sh
-team.seo.description: "Découvrez l'équipe de baksla.sh au travail"
+team.seo.title: Équipe | Bakslash
+team.seo.description: "Découvrez l'équipe de Bakslash : développeurs Symfony et PHP, dont des membres de la Core Team Symfony."
 team.caption: '# CREW.diff'
 team.title: "Chut<0> !</0><br>L'équipe est au travail."
 team.modal.close_short: fermer

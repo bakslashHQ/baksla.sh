@@ -1,7 +1,7 @@
 common.opens_new_tab: (opens in a new tab)
 
-home.seo.title: baksla.sh
-home.seo.description: A team including Symfony Core Team members. When the framework slows you down, we fix it at the source.
+home.seo.title: Bakslash · Symfony & PHP experts
+home.seo.description: Bakslash is a team of Symfony and PHP experts, including Symfony Core Team members. When the framework slows you down, we fix it at the source.
 
 home.hero.aria_label: 'Baksla.sh: a real OSS company, worldwide'
 home.hero.eyebrow: A real OSS company · worldwide
@@ -149,7 +149,7 @@ header.cmd.section.external: external
 header.cmd.section.actions: actions
 
 footer.copyright: © {year} baksla.sh™. All Rights Reserved.
-footer.about: 'A real OSS company. Symfony evangelists, pragmatic technologists. We build, maintain, teach PHP, and ship everything we learn back upstream.'
+footer.about: 'Bakslash, a real OSS company. Symfony evangelists, pragmatic technologists. We build, maintain, teach PHP, and ship everything we learn back upstream.'
 footer.signature: 'Built with <0/>, coffee & Symfony.'
 footer.signature_heart_aria_label: love
 footer.section.pages: pages
@@ -164,7 +164,7 @@ footer.social.x: baksla.sh on X
 footer.social.bluesky: baksla.sh on Bluesky
 footer.social.linkedin: baksla.sh on LinkedIn
 
-legal_notices.seo.title: Legal notices | baksla.sh
+legal_notices.seo.title: Legal notices | Bakslash
 legal_notices.seo.description: Legal notices of Bakslash, A real OSS company, Symfony evangelist with pragmatic technologists
 
 legal_notices.title: 'Legal <0>notices.</0>'
@@ -195,9 +195,9 @@ legal_notices.hosting.tag.static: static
 legal_notices.hosting.tag.edge_cached: edge-cached
 legal_notices.hosting.tag.https: https only
 
-blog.seo.title: 'Blog | baksla.sh'
-blog.seo.description: The baksla.sh's blog
-blog.feed.title: baksla.sh Blog
+blog.seo.title: 'Blog | Bakslash'
+blog.seo.description: 'The Bakslash blog: Symfony, PHP and open source, by Symfony Core Team members.'
+blog.feed.title: Bakslash Blog
 blog.label: the blog
 blog.title: 'What we shipped<0>,</0><br>and what we learned.'
 blog.caption: '# BLOG.md'
@@ -223,8 +223,8 @@ blog.article.nav_label: article reader
 blog.article.scroll_to_top: scroll to top
 blog.article.code_sample: '{language} code sample'
 
-team.seo.title: Crew | baksla.sh
-team.seo.description: Discover the baksla.sh's crew at work
+team.seo.title: Crew | Bakslash
+team.seo.description: 'Meet the Bakslash crew: Symfony and PHP developers, including Symfony Core Team members.'
 team.caption: '# CREW.diff'
 team.title: 'Shhhht<0>!</0><br>The crew is at work.'
 team.modal.close_short: close
