@@ -1,0 +1,7 @@
+{% props title %}
+
+{# Numbered by the ".prose-body" counter of the page, like blog article sections. #}
+<section {{ attributes }}>
+    <h2><span>{{ title|trans }}</span></h2>
+    {% block content %}{% endblock %}
+</section>

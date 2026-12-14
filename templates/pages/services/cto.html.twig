@@ -1,0 +1,22 @@
+{% extends 'pages/services/show.html.twig' %}
+
+{% block sections %}
+    <twig:Services:Section title="services.cto.intro.title">
+        <twig:Services:Text key="services.cto.intro.p1" />
+        <twig:Services:Text key="services.cto.intro.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.cto.scope.title">
+        <twig:Services:Items prefix="services.cto.scope" :items="['roadmap', 'hiring', 'make_or_buy', 'delivery', 'conversations']" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.cto.method.title">
+        <twig:Services:Text key="services.cto.method.p1" />
+        <twig:Services:Text key="services.cto.method.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.proof.title">
+        <twig:Services:Text key="services.cto.proof.text" />
+        <twig:Services:Text key="services.cto.proof.next" :links="[path('app_service_audit')]" />
+    </twig:Services:Section>
+{% endblock %}

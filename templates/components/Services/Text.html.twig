@@ -1,0 +1,15 @@
+{% props key, links = [] %}
+
+{# "<b>" marks emphasis and "<N>" the N-th link of "links", as in the other translations of the site. #}
+{% set replacements = {
+    '<b>': '<strong class="font-bold text-ink">',
+    '</b>': '</strong>',
+} %}
+{% for index, href in links %}
+    {% set replacements = replacements|merge({
+        ('<' ~ index ~ '>'): '<a href="' ~ href|e('html_attr') ~ '" class="text-accent underline underline-offset-2 hover:text-ink transition-colors">',
+        ('</' ~ index ~ '>'): '</a>',
+    }) %}
+{% endfor %}
+
+<p class="my-5">{{ key|trans|replace(replacements)|raw }}</p>

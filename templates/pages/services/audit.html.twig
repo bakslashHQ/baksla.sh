@@ -1,0 +1,23 @@
+{% extends 'pages/services/show.html.twig' %}
+
+{% block sections %}
+    <twig:Services:Section title="services.audit.intro.title">
+        <twig:Services:Text key="services.audit.intro.p1" />
+        <twig:Services:Text key="services.audit.intro.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.audit.scope.title">
+        <twig:Services:Text key="services.audit.scope.text" />
+        <twig:Services:Items prefix="services.audit.scope" :items="['architecture', 'performance', 'security', 'quality']" />
+        <twig:Services:Text key="services.audit.scope.outro" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.audit.steps.title">
+        <twig:Services:Steps prefix="services.audit.steps" :items="['scoping', 'analysis', 'report', 'walkthrough']" />
+        <twig:Services:Text key="services.audit.steps.outro" :links="[path('app_service_development'), path('app_service_coaching')]" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.proof.title">
+        <twig:Services:Text key="services.audit.proof.text" :links="[article_path('fixing-symfony-ux-security-vulnerabilities')]" />
+    </twig:Services:Section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% props subject = null %}
+
+{% set mailto = 'mailto:hello@baksla.sh' ~ (subject ? '?subject=' ~ subject|url_encode : '') %}
+
+<aside aria-labelledby="services-contact-title" class="bg-ink text-paper rounded-2xl overflow-hidden font-mono shadow-2xl">
+    <div aria-hidden="true" class="flex items-center gap-2.5 px-5 py-4 border-b border-ink-soft bg-ink/50">
+        <span class="w-3 h-3 rounded-full bg-terminal-red"></span>
+        <span class="w-3 h-3 rounded-full bg-terminal-yellow"></span>
+        <span class="w-3 h-3 rounded-full bg-terminal-green"></span>
+        <span class="ml-4 text-terminal-mute text-sm">~/baksla.sh</span>
+    </div>
+
+    <div class="p-6 sm:p-8">
+        <div aria-hidden="true" class="text-sm sm:text-base leading-loose break-words">
+            <span class="text-terminal-prompt">$</span>
+            mail hello@baksla.sh
+            {% if subject %}<span class="text-terminal-flag">--subject</span> <span class="text-terminal-label">"{{ subject }}"</span>{% endif %}
+            <span class="inline-block w-2 h-4 sm:h-5 bg-paper align-text-bottom animate-blink"></span>
+        </div>
+
+        <h2 id="services-contact-title" class="mt-6 mb-0 font-sans font-bold text-2xl sm:text-3xl tracking-tight text-paper">{{ 'services.cta.title'|trans }}</h2>
+        <p class="mt-3 mb-6 font-sans text-paper/75 leading-relaxed max-w-xl">{{ 'services.cta.text'|trans }}</p>
+
+        <a href="{{ mailto }}" data-test-contact class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium no-underline transition duration-200 hover:bg-accent hover:text-white hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+            <twig:ux:icon name="mdi:email-outline" aria-hidden="true" class="size-4" />
+            hello@baksla.sh
+            <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+    </div>
+</aside>

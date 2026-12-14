@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Website\Infrastructure\Controller;
 
-use App\Blog\Infrastructure\Rendering\LeagueMarkdownConverter;
 use App\Website\Infrastructure\Service;
-use Symfony\Bridge\Twig\Attribute\Template;
-use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Twig\Environment;
 
@@ -19,21 +17,13 @@ final readonly class ViewService
 {
     public function __construct(
         private Environment $twig,
-        private LeagueMarkdownConverter $markdownConverter,
     ) {
     }
 
-    /**
-     * @return array{service: Service, html: string}
-     */
-    #[Template('pages/services/show.html.twig')]
-    public function __invoke(Service $service, Request $request): array
+    public function __invoke(Service $service): Response
     {
-        $markdown = $this->twig->render(sprintf('services/%s.%s.md.twig', $service->value, $request->getLocale()));
-
-        return [
+        return new Response($this->twig->render(sprintf('pages/services/%s.html.twig', $service->value), [
             'service' => $service,
-            'html' => $this->markdownConverter->convert($markdown),
-        ];
+        ]));
     }
 }

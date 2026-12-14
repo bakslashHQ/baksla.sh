@@ -1,0 +1,22 @@
+{% extends 'pages/services/show.html.twig' %}
+
+{% block sections %}
+    <twig:Services:Section title="services.upgrade.intro.title">
+        <twig:Services:Text key="services.upgrade.intro.p1" />
+        <twig:Services:Text key="services.upgrade.intro.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.upgrade.scope.title">
+        <twig:Services:Items prefix="services.upgrade.scope" :items="['symfony', 'php', 'dependencies', 'code']" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.upgrade.steps.title">
+        <twig:Services:Steps prefix="services.upgrade.steps" :items="['assessment', 'safety_net', 'increments', 'delivery']" />
+        <twig:Services:Text key="services.upgrade.steps.outro" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.proof.title">
+        <twig:Services:Text key="services.upgrade.proof.text" />
+        <twig:Services:Text key="services.upgrade.proof.next" :links="[path('app_service_audit')]" />
+    </twig:Services:Section>
+{% endblock %}

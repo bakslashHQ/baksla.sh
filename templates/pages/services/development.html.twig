@@ -1,0 +1,23 @@
+{% extends 'pages/services/show.html.twig' %}
+
+{% block sections %}
+    <twig:Services:Section title="services.development.intro.title">
+        <twig:Services:Text key="services.development.intro.p1" />
+        <twig:Services:Text key="services.development.intro.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.development.scope.title">
+        <twig:Services:Items prefix="services.development.scope" :items="['business', 'api', 'async', 'ui', 'ecommerce']" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.development.method.title">
+        <twig:Services:Text key="services.development.method.p1" />
+        <twig:Services:Text key="services.development.method.p2" />
+        <twig:Services:Text key="services.development.method.p3" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.proof.title">
+        <twig:Services:Text key="services.development.proof.text" />
+        <twig:Services:Text key="services.development.proof.next" :links="[path('app_service_audit')]" />
+    </twig:Services:Section>
+{% endblock %}

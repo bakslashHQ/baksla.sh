@@ -10,6 +10,7 @@ use App\Blog\Domain\Repository\ArticleRepository;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
+use Twig\Attribute\AsTwigFunction;
 
 final readonly class ArticleUrlGenerator
 {
@@ -23,6 +24,17 @@ final readonly class ArticleUrlGenerator
         #[Autowire(param: 'kernel.enabled_locales')]
         private array $enabledLocales,
     ) {
+    }
+
+    /**
+     * Path of the article in the current locale, from its locale-independent id.
+     */
+    #[AsTwigFunction('article_path')]
+    public function path(string $id): string
+    {
+        return $this->urlGenerator->generate('app_blog_article', [
+            'slug' => $this->articleRepository->get($id)->slug,
+        ]);
     }
 
     /**

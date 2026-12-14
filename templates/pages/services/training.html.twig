@@ -1,0 +1,23 @@
+{% extends 'pages/services/show.html.twig' %}
+
+{% block sections %}
+    <twig:Services:Section title="services.training.intro.title">
+        <twig:Services:Text key="services.training.intro.p1" />
+        <twig:Services:Text key="services.training.intro.p2" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.training.scope.title">
+        <twig:Services:Items prefix="services.training.scope" :items="['symfony', 'api_platform', 'ux', 'testing', 'php', 'certification']" />
+        <twig:Services:Text key="services.training.scope.outro" :links="[article_path('symfony-certification')]" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.training.formats.title">
+        <twig:Services:Items prefix="services.training.formats" :items="['half_day', 'multi_day', 'location']" />
+        <twig:Services:Text key="services.training.formats.outro" />
+    </twig:Services:Section>
+
+    <twig:Services:Section title="services.proof.title">
+        <twig:Services:Text key="services.training.proof.text" />
+        <twig:Services:Text key="services.training.proof.next" :links="[path('app_service_coaching')]" />
+    </twig:Services:Section>
+{% endblock %}

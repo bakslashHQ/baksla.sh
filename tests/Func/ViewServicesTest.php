@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Func;
 
+use App\Blog\Infrastructure\Routing\ArticleUrlGenerator;
 use App\Website\Infrastructure\Service;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 final class ViewServicesTest extends FunctionalTestCase
 {
@@ -44,6 +46,22 @@ final class ViewServicesTest extends FunctionalTestCase
         $this->assertSelectorTextContains('h1', sprintf('services.%s.title', $service->value));
         $this->assertPageTitleSame(sprintf('services.%s.seo.title', $service->value));
         $this->assertGreaterThanOrEqual(3, $crawler->filter('[data-test-service-body] h2')->count(), 'The content must be split into sections.');
+        $this->assertSame(
+            'mailto:hello@baksla.sh?subject=' . rawurlencode(sprintf('services.%s.title', $service->value)),
+            $crawler->filter('[data-test-contact]')->attr('href'),
+        );
+    }
+
+    #[TestWith(['en', '/blog/fixing-symfony-ux-security-vulnerabilities'])]
+    #[TestWith(['fr', '/fr/blog/corriger-les-vulnerabilites-de-securite-symfony-ux'])]
+    public function testArticlePathFollowsTheCurrentLocale(string $locale, string $expected): void
+    {
+        $path = $this->getService(LocaleSwitcher::class)->runWithLocale(
+            $locale,
+            fn (): string => $this->getService(ArticleUrlGenerator::class)->path('fixing-symfony-ux-security-vulnerabilities'),
+        );
+
+        $this->assertSame($expected, $path);
     }
 
     #[DataProvider('provideServicePages')]

@@ -1,0 +1,13 @@
+{% props prefix, items %}
+
+<ol role="list" class="list-none p-0 my-8 ml-3 border-l border-dashed border-ink/25">
+    {% for item in items %}
+        <li class="relative pl-8 pb-7 last:pb-0">
+            <span aria-hidden="true" class="absolute -left-3.5 top-0 grid place-items-center size-7 rounded-full bg-ink text-paper font-mono text-xs">
+                {{- '%02d'|format(loop.index) -}}
+            </span>
+            <div class="font-sans font-semibold text-ink leading-snug">{{ (prefix ~ '.' ~ item ~ '.title')|trans }}</div>
+            <p class="mt-1.5 mb-0 leading-relaxed text-ink-soft">{{ (prefix ~ '.' ~ item ~ '.text')|trans }}</p>
+        </li>
+    {% endfor %}
+</ol>
