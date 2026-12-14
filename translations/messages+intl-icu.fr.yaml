@@ -201,7 +201,7 @@ services.others: Nos autres services
 services.cta.title: Parlons de votre projet
 services.cta.text: "Décrivez-nous votre contexte en quelques lignes. Nous vous répondons rapidement, sans engagement."
 services.index.seo.title: Services Symfony et PHP | Bakslash
-services.index.seo.description: "Audit, développement, expertise, CTO à temps partagé et formation Symfony et PHP, par des membres de la Core Team Symfony."
+services.index.seo.description: "Audit, migration, développement, expertise, CTO à temps partagé et formation Symfony et PHP, par des membres de la Core Team Symfony."
 services.index.caption: '# SERVICES.md'
 services.index.title: 'Ce que nous <0>faisons</0>.'
 services.index.subtitle: "Du travail sur mesure, fait pour durer, par celles et ceux qui maintiennent Symfony."
@@ -209,6 +209,10 @@ services.audit.title: Audit Symfony et PHP
 services.audit.lead: "Nous lisons votre code ligne par ligne et vous livrons un plan priorisé pour lever ce qui vous freine."
 services.audit.seo.title: Audit Symfony et PHP | Bakslash
 services.audit.seo.description: "Audit de code, d'architecture, de performance et de sécurité de vos applications Symfony et PHP, par des membres de la Core Team Symfony."
+services.upgrade.title: Migration et montée de version Symfony
+services.upgrade.lead: "Une montée de version de Symfony et de PHP maîtrisée, livrée par étapes, sans geler vos fonctionnalités."
+services.upgrade.seo.title: Migration Symfony et PHP | Bakslash
+services.upgrade.seo.description: "Migration et montée de version Symfony et PHP par étapes : dépréciations, dépendances, tests et livraison continue, par des membres de la Core Team Symfony."
 services.development.title: Développement Symfony sur mesure
 services.development.lead: "Des applications et des API Symfony pensées autour de votre métier, que votre équipe pourra faire vivre après notre départ."
 services.development.seo.title: Développement Symfony sur mesure | Bakslash

@@ -201,7 +201,7 @@ services.others: Our other services
 services.cta.title: "Let's talk about your project"
 services.cta.text: Tell us about your context in a few lines. We get back to you quickly, no strings attached.
 services.index.seo.title: Symfony & PHP services | Bakslash
-services.index.seo.description: Symfony and PHP audit, development, consulting, fractional CTO and training, by Symfony Core Team members.
+services.index.seo.description: Symfony and PHP audit, upgrade, development, consulting, fractional CTO and training, by Symfony Core Team members.
 services.index.caption: '# SERVICES.md'
 services.index.title: 'What we <0>do</0>.'
 services.index.subtitle: Tailored work, built to last, by the people who maintain Symfony.
@@ -209,6 +209,10 @@ services.audit.title: Symfony & PHP audit
 services.audit.lead: We read your code line by line and hand you a prioritized plan to remove what slows you down.
 services.audit.seo.title: Symfony & PHP audit | Bakslash
 services.audit.seo.description: Code, architecture, performance and security audit of your Symfony and PHP applications, by Symfony Core Team members.
+services.upgrade.title: Symfony upgrade and migration
+services.upgrade.lead: A controlled Symfony and PHP upgrade, shipped in steps, without freezing your features.
+services.upgrade.seo.title: Symfony & PHP upgrade | Bakslash
+services.upgrade.seo.description: "Step-by-step Symfony and PHP upgrades: deprecations, dependencies, tests and continuous delivery, by Symfony Core Team members."
 services.development.title: Custom Symfony development
 services.development.lead: Symfony applications and APIs shaped around your business, that your team can keep alive after we leave.
 services.development.seo.title: Custom Symfony development | Bakslash

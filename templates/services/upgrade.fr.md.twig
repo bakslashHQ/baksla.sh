@@ -1,0 +1,27 @@
+## Pourquoi migrer maintenant
+
+Votre application tourne sur une version de Symfony ou de PHP qui n'est plus maintenue, ou qui le sera bientôt. Tant que tout fonctionne, la migration est repoussée. Mais chaque mois de retard rend la suivante plus coûteuse : les dépréciations s'accumulent, les dépendances ne suivent plus, et les correctifs de sécurité finissent par ne plus arriver.
+
+Une montée de version bien menée, c'est l'inverse : un saut maîtrisé, livré par étapes, sans geler le développement des fonctionnalités.
+
+## Ce que nous migrons
+
+- **Symfony**, d'une version LTS à la suivante ou jusqu'à la dernière version, y compris depuis des versions anciennes.
+- **PHP**, pour profiter des performances et des fonctionnalités des versions récentes.
+- **Les dépendances** : Doctrine, API Platform, bundles tiers, et le remplacement des paquets abandonnés.
+- **Le code** : suppression des dépréciations, passage aux attributs, typage, et nettoyage des contournements devenus inutiles.
+
+## Notre méthode
+
+1. **État des lieux** : versions, dépendances bloquantes, dépréciations remontées par vos tests, et couverture de tests réelle.
+2. **Filet de sécurité** : si les tests manquent sur les parcours critiques, nous les écrivons avant de toucher au reste.
+3. **Migration par étapes** : nous passons de version mineure en version mineure, en traitant les dépréciations au fil de l'eau, avec Rector et des outils d'analyse statique pour automatiser ce qui peut l'être.
+4. **Livraisons continues** : chaque étape est mergée et déployée. Pas de branche de migration qui vit six mois en parallèle de la production.
+
+Votre équipe reste impliquée tout au long de la migration, et repart avec une CI qui détecte les prochaines dépréciations dès leur apparition.
+
+## Pourquoi nous
+
+Des membres de notre équipe font partie de la Core Team Symfony : nous écrivons les dépréciations que vous corrigez, et nous savons pourquoi elles existent. Quand une migration bute sur un vrai problème du framework, nous pouvons le corriger upstream plutôt que de vous laisser un contournement.
+
+Votre application a d'autres chantiers en attente ? Commencez par un [audit]({{ path('app_service_audit') }}) pour les prioriser avec la migration.

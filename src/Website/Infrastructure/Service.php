@@ -12,6 +12,7 @@ namespace App\Website\Infrastructure;
 enum Service: string
 {
     case Audit = 'audit';
+    case Upgrade = 'upgrade';
     case Development = 'development';
     case Coaching = 'coaching';
     case Cto = 'cto';
@@ -33,6 +34,10 @@ enum Service: string
             self::Audit => [
                 'en' => '/services/symfony-audit',
                 'fr' => '/fr/services/audit-symfony',
+            ],
+            self::Upgrade => [
+                'en' => '/services/symfony-upgrade',
+                'fr' => '/fr/services/migration-symfony',
             ],
             self::Development => [
                 'en' => '/services/symfony-development',
@@ -57,6 +62,7 @@ enum Service: string
     {
         return match ($this) {
             self::Audit => 'AUDIT',
+            self::Upgrade => 'UPGRADE',
             self::Development => 'IMPL',
             self::Coaching => 'COACH',
             self::Cto => 'LEAD',
@@ -71,7 +77,7 @@ enum Service: string
     {
         return match ($this) {
             self::Audit, self::Coaching, self::Cto => 'expertise',
-            self::Development => 'implementation',
+            self::Upgrade, self::Development => 'implementation',
             self::Training => 'upskill',
         };
     }
