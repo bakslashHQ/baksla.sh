@@ -2,15 +2,15 @@
     "symfony": {
         "reviews": 4152,
         "pullRequests": 1180,
-        "bugFixes": 328
+        "bugFixes": 332
     },
     "symfony-ux": {
-        "reviews": 849,
-        "pullRequests": 918,
-        "bugFixes": 199
+        "reviews": 889,
+        "pullRequests": 932,
+        "bugFixes": 202
     },
     "symfony-reprise": {
-        "reviews": 6,
+        "reviews": 8,
         "pullRequests": 110,
         "bugFixes": 18
     },
