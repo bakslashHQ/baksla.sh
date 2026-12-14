@@ -9,6 +9,12 @@
 - [{{ 'llms.page.team.label'|trans }}]({{ url('app_team') }}): {{ 'llms.page.team.description'|trans }}
 - [{{ 'llms.page.legal.label'|trans }}]({{ url('app_legal_notices') }}): {{ 'llms.page.legal.description'|trans }}
 
+## {{ 'llms.section.team'|trans }}
+
+{% for member in members %}
+- [{{ member.fullname }}]({{ url('app_team_member', {id: member.id.value}) }}): {{ member.id.bioTranslationKey|trans|split('\n\n')|first|trim }}
+{% endfor %}
+
 ## {{ 'llms.section.blog'|trans }}
 
 {% for article in articles %}

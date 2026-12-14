@@ -15,4 +15,19 @@ enum MemberId: string
     case RobinChalas = 'robin-chalas';
     case ValmontPehautPietri = 'valmont-pehaut-pietri';
     case YazidHassani = 'yazid-hassani';
+
+    public function getBioTranslationKey(): string
+    {
+        return match ($this) {
+            self::EnzoSantamaria => 'team.bio.enzo-santamaria',
+            self::FelixEymonot => 'team.bio.felix-eymonot',
+            self::FlorianMerle => 'team.bio.florian-merle',
+            self::HugoAlliaume => 'team.bio.hugo-alliaume',
+            self::JeremyRomey => 'team.bio.jeremy-romey',
+            self::MathiasArlaud => 'team.bio.mathias-arlaud',
+            self::RobinChalas => 'team.bio.robin-chalas',
+            self::ValmontPehautPietri => 'team.bio.valmont-pehaut-pietri',
+            self::YazidHassani => 'team.bio.yazid-hassani',
+        };
+    }
 }

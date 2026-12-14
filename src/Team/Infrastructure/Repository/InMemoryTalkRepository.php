@@ -65,4 +65,9 @@ final readonly class InMemoryTalkRepository implements TalkRepository
     {
         return $this->talks;
     }
+
+    public function findBySpeaker(MemberId $speaker): array
+    {
+        return array_values(array_filter($this->talks, static fn (Talk $talk): bool => \in_array($speaker, $talk->speakers, true)));
+    }
 }

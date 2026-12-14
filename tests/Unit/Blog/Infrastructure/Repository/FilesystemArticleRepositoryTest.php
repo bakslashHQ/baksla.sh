@@ -118,6 +118,25 @@ final class FilesystemArticleRepositoryTest extends TestCase
         $this->assertSame(['newest', 'middle', 'older'], array_column($articles, 'id'));
     }
 
+    public function testFindByAuthorReturnsTheArticlesOfThatAuthor(): void
+    {
+        $this->createArticleFile('1.en.md.twig');
+        $this->createArticleFile('2.en.md.twig');
+
+        $articles = $this->getRepository()->findByAuthor(MemberId::MathiasArlaud);
+
+        $this->assertSame(['1', '2'], array_column($articles, 'id'));
+    }
+
+    public function testFindByAuthorReturnsNothingForAnotherMember(): void
+    {
+        $this->createArticleFile('1.en.md.twig');
+
+        $articles = $this->getRepository()->findByAuthor(MemberId::RobinChalas);
+
+        $this->assertSame([], $articles);
+    }
+
     private function getRepository(): FilesystemArticleRepository
     {
         $htmlProvider = $this->createStub(HtmlProvider::class);

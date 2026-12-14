@@ -232,6 +232,11 @@ team.modal.prev: prev
 team.modal.next: next
 team.modal.editorial_eyebrow: the crew
 team.modal.photo_alt: 'Photo of {name}'
+team.modal.view_profile: full profile
+team.member.seo.title: '{name} | Bakslash'
+team.member.back_to_team: back to the crew
+team.member.articles: Articles
+team.member.talks: Talks
 team.reviewers: Reviewers
 
 team.pr.tag: 'Pull request #42'
@@ -325,6 +330,7 @@ team.bio.yazid-hassani: |-
     When he's not refining his code, you might find him perfecting his coffee brewing technique—because great code, like great coffee, is all about precision and balance. ☕🚀
 
 llms.section.pages: Pages
+llms.section.team: Team
 llms.section.blog: Blog
 llms.section.optional: Optional
 llms.page.home.label: Home

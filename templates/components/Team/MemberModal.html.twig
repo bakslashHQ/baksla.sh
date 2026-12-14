@@ -69,7 +69,7 @@
                         id="modal-description-{{ member.id.value }}"
                         class="overflow-y-auto scroll-fade font-article text-[0.96875rem] leading-[1.75] text-ink-soft text-pretty space-y-4"
                     >
-                        {% for paragraph in ('team.bio.' ~ member.id.value)|trans|split('\n\n') %}
+                        {% for paragraph in member.id.bioTranslationKey|trans|split('\n\n') %}
                             <p>{{ paragraph|trim }}</p>
                         {% endfor %}
                     </div>
@@ -114,6 +114,14 @@
             </div>
 
             <div class="px-4 sm:px-6 h-14 border-t border-ink/10 bg-paper-shade/40 flex items-center justify-end gap-2">
+                <a
+                    data-test-member-profile-link
+                    href="{{ path('app_team_member', {id: member.id.value}) }}"
+                    class="mr-auto inline-flex items-center gap-2 px-3 py-2 rounded-full font-mono text-xs uppercase tracking-widest text-ink-soft underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                    {{ 'team.modal.view_profile'|trans }}
+                    <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-3" />
+                </a>
                 <button
                     type="button"
                     data-action="click->member-modal#prev"
