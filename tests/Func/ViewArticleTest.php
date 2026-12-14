@@ -28,7 +28,7 @@ final class ViewArticleTest extends FunctionalTestCase
     {
         $this->get('/fr/blog/certification-symfony');
 
-        $this->assertPageTitleSame('La certification Symfony | baksla.sh');
+        $this->assertPageTitleSame('La certification Symfony | Bakslash');
     }
 
     public function testHeaderExposesPublishedAt(): void

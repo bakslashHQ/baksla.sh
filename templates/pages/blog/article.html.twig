@@ -1,6 +1,6 @@
 {% extends 'pages/base.html.twig' %}
 
-{% block title %}{{ article.title }} | baksla.sh{% endblock %}
+{% block title %}{{ article.title }} | Bakslash{% endblock %}
 
 {% block seo %}
     {% set og_image = article_og_image_path(article.id, app.request.locale) %}
@@ -34,7 +34,7 @@
         },
         "publisher": {
             "@type": "Organization",
-            "name": "baksla.sh",
+            "name": "Bakslash",
             "logo": {
                 "@type": "ImageObject",
                 "url": {{ absolute_url(asset('images/bakslash-small.png'))|json_encode|raw }}

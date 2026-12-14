@@ -9,7 +9,7 @@
     {% endfor %}
     <id>{{ url('app_home') }}</id>
     <updated>{{ (articles ? articles|first.publishedAt : date())|date('c') }}</updated>
-    <author><name>baksla.sh</name></author>
+    <author><name>Bakslash</name></author>
     {% for article in articles %}
         <entry>
             <title>{{ article.title|raw }}</title>

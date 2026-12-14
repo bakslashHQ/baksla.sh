@@ -22,7 +22,7 @@ final class ViewLlmsTest extends FunctionalTestCase
 
         $body = $this->getResponse()->getContent() ?: '';
 
-        $this->assertStringContainsString('# baksla.sh', $body);
+        $this->assertStringContainsString('# Bakslash (baksla.sh)', $body);
         $this->assertStringContainsString('https://localhost/', $body);
         $this->assertStringContainsString('https://localhost/blog', $body);
         $this->assertStringContainsString('https://localhost/team', $body);
