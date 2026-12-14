@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Func;
 
 use App\Home\Infrastructure\Rendering\Components\Values;
+use App\Team\Domain\Model\Talk;
 use App\Team\Domain\Repository\TalkRepository;
 use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\DomCrawler\Crawler;
@@ -111,11 +112,10 @@ final class ViewHomeTest extends FunctionalTestCase
         ], \array_slice($links, 1, 5));
         $this->assertStringStartsWith('https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20label%3ABug%20repo%3Asymfony%2Fsymfony%20', $links[6]);
 
-        $talks = \array_slice($links, 7);
-        $this->assertCount(\count($this->getService(TalkRepository::class)->findAll()), $talks);
-        foreach ($talks as $talk) {
-            $this->assertStringStartsWith('https://www.youtube.com/watch?v=', $talk);
-        }
+        $talkUrls = array_map(static fn (Talk $talk): string => $talk->getUrl(), $this->getService(TalkRepository::class)->findAll());
+        $this->assertSame($talkUrls, \array_slice($links, 7));
+        $this->assertContains('https://live.symfony.com/2026-warsaw-con/schedule', $talkUrls);
+        $this->assertNotSame([], array_filter($talkUrls, static fn (string $url): bool => str_starts_with($url, 'https://www.youtube.com/watch?v=')));
     }
 
     public function testSymfonyProofsCountWhatTheirLinksSearch(): void

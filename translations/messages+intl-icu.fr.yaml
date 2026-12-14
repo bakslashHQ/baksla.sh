@@ -44,7 +44,7 @@ home.values.sr_proof: "Preuve :"
 home.values.proof.pull_requests: '{count, plural, one {# pull request sur Symfony} other {# pull requests sur Symfony}}'
 home.values.proof.bug_fixes: '{count, plural, one {# correctif de bug mergé dans Symfony} other {# correctifs de bugs mergés dans Symfony}}'
 home.values.proof.components: '{count, plural, one {# composant créé} other {# composants créés}}'
-home.values.proof.talks: '{count, plural, one {# conférence publique filmée} other {# conférences publiques filmées}}'
+home.values.proof.talks: '{count, plural, one {# conférence publique} other {# conférences publiques}}'
 
 home.values.line_1_del: Nous sommes juste une agence de plus.
 home.values.line_1_add_1: Nous sommes une vraie entreprise open source.
