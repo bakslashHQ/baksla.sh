@@ -37,6 +37,10 @@ final class SmokeTest extends FunctionalTestCase
         yield ['/blog/symfony-certification'];
         yield ['/blog/symfony-certification.md'];
         yield ['/team'];
+        yield ['/services'];
+        yield ['/services/symfony-audit'];
+        yield ['/fr/services'];
+        yield ['/fr/services/audit-symfony'];
 
         yield ['/fr'];
         yield ['/fr/blog'];

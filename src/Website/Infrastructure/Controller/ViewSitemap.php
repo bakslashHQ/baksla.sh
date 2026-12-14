@@ -6,6 +6,7 @@ namespace App\Website\Infrastructure\Controller;
 
 use App\Blog\Domain\Repository\ArticleRepository;
 use App\Blog\Infrastructure\Routing\ArticleUrlGenerator;
+use App\Website\Infrastructure\Service;
 use Bakslash\StaticSiteBundle\Attribute\Prerender;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -39,7 +40,9 @@ final readonly class ViewSitemap
     {
         $urls = [];
 
-        foreach (['app_home', 'app_blog', 'app_team', 'app_legal_notices'] as $route) {
+        $routes = ['app_home', 'app_services', ...array_map(static fn (Service $service): string => $service->routeName(), Service::cases()), 'app_blog', 'app_team', 'app_legal_notices'];
+
+        foreach ($routes as $route) {
             $alternates = [];
             foreach ($this->enabledLocales as $locale) {
                 $alternates[$locale] = $this->urlGenerator->generate($route, [

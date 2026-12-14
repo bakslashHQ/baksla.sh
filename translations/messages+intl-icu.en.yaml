@@ -195,6 +195,37 @@ legal_notices.hosting.tag.static: static
 legal_notices.hosting.tag.edge_cached: edge-cached
 legal_notices.hosting.tag.https: https only
 
+services.label: services
+services.read_more: Learn more
+services.others: Our other services
+services.cta.title: "Let's talk about your project"
+services.cta.text: Tell us about your context in a few lines. We get back to you quickly, no strings attached.
+services.index.seo.title: Symfony & PHP services | Bakslash
+services.index.seo.description: Symfony and PHP audit, development, consulting, fractional CTO and training, by Symfony Core Team members.
+services.index.caption: '# SERVICES.md'
+services.index.title: 'What we <0>do</0>.'
+services.index.subtitle: Tailored work, built to last, by the people who maintain Symfony.
+services.audit.title: Symfony & PHP audit
+services.audit.lead: We read your code line by line and hand you a prioritized plan to remove what slows you down.
+services.audit.seo.title: Symfony & PHP audit | Bakslash
+services.audit.seo.description: Code, architecture, performance and security audit of your Symfony and PHP applications, by Symfony Core Team members.
+services.development.title: Custom Symfony development
+services.development.lead: Symfony applications and APIs shaped around your business, that your team can keep alive after we leave.
+services.development.seo.title: Custom Symfony development | Bakslash
+services.development.seo.description: Custom Symfony and API Platform application and API development, by a team including Symfony Core Team members.
+services.coaching.title: On-demand Symfony consulting
+services.coaching.lead: Pair programming, code reviews and unblocked decisions, with the people who maintain the framework.
+services.coaching.seo.title: On-demand Symfony consulting | Bakslash
+services.coaching.seo.description: "On-demand access to Symfony experts from the Core Team: pair programming, code reviews, design sessions and troubleshooting."
+services.cto.title: Fractional CTO
+services.cto.lead: Senior technical judgment at your leadership table, without the full-time hire.
+services.cto.seo.title: Fractional CTO | Bakslash
+services.cto.seo.description: "Fractional CTO for startups and small companies: roadmap, hiring, technical choices and delivery quality, by PHP and Symfony experts."
+services.training.title: Symfony & PHP training
+services.training.lead: Workshops and tracks on your own code, led by Symfony Core Team members.
+services.training.seo.title: Symfony & PHP training | Bakslash
+services.training.seo.description: Symfony, API Platform, Symfony UX, testing and modern PHP training, on-site or remote, by Symfony Core Team members.
+
 blog.seo.title: 'Blog | Bakslash'
 blog.seo.description: 'The Bakslash blog: Symfony, PHP and open source, by Symfony Core Team members.'
 blog.feed.title: Bakslash Blog
@@ -325,6 +356,7 @@ team.bio.yazid-hassani: |-
     When he's not refining his code, you might find him perfecting his coffee brewing technique—because great code, like great coffee, is all about precision and balance. ☕🚀
 
 llms.section.pages: Pages
+llms.section.services: Services
 llms.section.blog: Blog
 llms.section.optional: Optional
 llms.page.home.label: Home

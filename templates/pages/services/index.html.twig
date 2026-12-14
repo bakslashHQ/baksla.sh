@@ -1,0 +1,53 @@
+{% extends 'pages/base.html.twig' %}
+
+{% block title %}{{ 'services.index.seo.title'|trans|raw }}{% endblock %}
+
+{% block seo %}
+    <meta name="description" content="{{ 'services.index.seo.description'|trans|raw }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ 'services.index.seo.title'|trans|raw }}">
+    <meta property="og:description" content="{{ 'services.index.seo.description'|trans|raw }}">
+    <meta property="og:image" content="{{ absolute_url(asset('images/og.png')) }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ 'services.index.seo.title'|trans|raw }}">
+{% endblock %}
+
+{% block content %}
+    <section class="relative overflow-hidden">
+        <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
+        <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 pt-12 sm:pt-16 lg:pt-24 relative">
+            <header class="pb-12 sm:pb-16 lg:pb-20">
+                <div aria-hidden="true" class="font-mono text-xs uppercase tracking-widest text-accent mb-3">{{ 'services.index.caption'|trans }}</div>
+                <h1 class="m-0 font-sans font-bold leading-[0.92] tracking-tighter text-5xl sm:text-6xl lg:text-8xl text-ink text-balance">
+                    {{- 'services.index.title'|trans|replace({
+                        '<0>': '<span class="text-accent">',
+                        '</0>': '</span>',
+                    })|raw -}}
+                </h1>
+                <p class="mt-6 sm:mt-8 max-w-2xl text-lg sm:text-xl text-ink-soft italic leading-snug text-pretty">
+                    {{ 'services.index.subtitle'|trans }}
+                </p>
+            </header>
+        </div>
+    </section>
+
+    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 pb-8">
+        <ul role="list" data-test-services class="list-none m-0 p-0 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for service in enum_cases('App\\Website\\Infrastructure\\Service') %}
+                <li class="flex">
+                    <a href="{{ path(service.routeName) }}" class="group flex flex-col w-full border border-ink/15 rounded-2xl bg-paper p-6 sm:p-8 text-ink no-underline shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-[box-shadow,transform] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+                        <span aria-hidden="true" class="self-start font-mono text-xs px-2 py-1 bg-ink/5 text-muted rounded tracking-widest">{{ service.tag }}</span>
+                        <h2 class="mt-5 mb-0 font-sans font-medium text-2xl leading-tight">{{ ('services.' ~ service.value ~ '.title')|trans }}</h2>
+                        <p class="mt-3 mb-6 text-sm sm:text-base leading-relaxed text-ink-soft">{{ ('services.' ~ service.value ~ '.lead')|trans }}</p>
+                        <span class="mt-auto inline-flex items-center gap-2 font-mono text-sm text-accent">
+                            {{ 'services.read_more'|trans }}
+                            <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

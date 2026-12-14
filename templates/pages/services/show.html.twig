@@ -1,0 +1,88 @@
+{% extends 'pages/base.html.twig' %}
+
+{% set prefix = 'services.' ~ service.value %}
+
+{% block title %}{{ (prefix ~ '.seo.title')|trans|raw }}{% endblock %}
+
+{% block seo %}
+    <meta name="description" content="{{ (prefix ~ '.seo.description')|trans|raw }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ (prefix ~ '.seo.title')|trans|raw }}">
+    <meta property="og:description" content="{{ (prefix ~ '.seo.description')|trans|raw }}">
+    <meta property="og:image" content="{{ absolute_url(asset('images/og.png')) }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ (prefix ~ '.seo.title')|trans|raw }}">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": {{ (prefix ~ '.title')|trans|json_encode|raw }},
+        "description": {{ (prefix ~ '.seo.description')|trans|json_encode|raw }},
+        "url": {{ url(app.current_route)|json_encode|raw }},
+        {% if app.request.locale == 'fr' %}
+        "areaServed": {"@type": "Country", "name": "France"},
+        {% endif %}
+        "provider": {
+            "@type": "Organization",
+            "name": "Bakslash",
+            "alternateName": "baksla.sh",
+            "url": {{ url('app_home')|json_encode|raw }}
+        }
+    }
+    </script>
+{% endblock %}
+
+{% block content %}
+    <article>
+        <section class="relative overflow-hidden">
+            <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
+            <div class="container max-w-3xl mx-auto px-4 sm:px-8 pt-12 sm:pt-16 relative">
+                <header>
+                    <a href="{{ path('app_services') }}" class="font-mono text-xs uppercase tracking-widest text-accent no-underline hover:underline underline-offset-4">
+                        <span aria-hidden="true">~/</span>{{ 'services.label'|trans }}<span aria-hidden="true">/{{ service.tag|lower }}.md</span>
+                    </a>
+                    <h1 class="mt-3 mb-0 font-sans font-bold leading-[0.95] tracking-tighter text-4xl sm:text-5xl lg:text-6xl text-ink text-balance">
+                        {{- (prefix ~ '.title')|trans -}}
+                    </h1>
+                    <p class="mt-6 text-lg sm:text-xl text-ink-soft italic leading-snug text-pretty">
+                        {{- (prefix ~ '.lead')|trans -}}
+                    </p>
+                </header>
+            </div>
+        </section>
+
+        <div class="container max-w-3xl mx-auto px-4 sm:px-8">
+            <div data-test-service-body class="prose-body pt-6 mx-auto max-w-[68ch] font-article text-base sm:text-[1.125rem] leading-[1.7] text-ink text-pretty hyphens-auto">
+                {{- html|raw -}}
+            </div>
+
+            <aside aria-labelledby="service-cta-title" class="mt-16 border border-ink/15 rounded-2xl bg-ink text-paper p-6 sm:p-10">
+                <h2 id="service-cta-title" class="m-0 font-sans font-bold text-2xl sm:text-3xl tracking-tight">{{ 'services.cta.title'|trans }}</h2>
+                <p class="mt-3 mb-6 text-paper/80 leading-relaxed">{{ 'services.cta.text'|trans }}</p>
+                <a href="mailto:hello@baksla.sh" class="inline-flex items-center gap-2 font-mono text-sm font-medium bg-paper text-ink rounded-full px-5 py-2.5 no-underline hover:bg-accent hover:text-paper transition-colors">
+                    <twig:ux:icon name="mdi:email-outline" aria-hidden="true" class="size-4" />
+                    hello@baksla.sh
+                </a>
+            </aside>
+
+            <nav aria-labelledby="service-others-title" class="mt-16">
+                <h2 id="service-others-title" class="m-0 mb-4 font-mono text-xs uppercase tracking-widest text-muted">{{ 'services.others'|trans }}</h2>
+                <ul role="list" data-test-other-services class="list-none m-0 p-0 grid sm:grid-cols-2 gap-3">
+                    {% for other in enum_cases('App\\Website\\Infrastructure\\Service') %}
+                        {% if other != service %}
+                            <li>
+                                <a href="{{ path(other.routeName) }}" class="group flex items-center justify-between gap-3 border border-ink/15 rounded-lg px-4 py-3 text-ink no-underline hover:bg-ink/5 transition-colors">
+                                    <span>{{ ('services.' ~ other.value ~ '.title')|trans }}</span>
+                                    <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 opacity-60 group-hover:translate-x-0.5 transition-transform" />
+                                </a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
+    </article>
+{% endblock %}

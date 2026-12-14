@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Func;
 
 use App\Blog\Domain\Repository\ArticleRepository;
+use App\Website\Infrastructure\Service;
 
 final class ViewLlmsTest extends FunctionalTestCase
 {
@@ -29,6 +30,18 @@ final class ViewLlmsTest extends FunctionalTestCase
         $this->assertStringContainsString('https://localhost/legal-notices', $body);
         $this->assertStringContainsString('https://localhost/sitemap.xml', $body);
         $this->assertStringContainsString('https://localhost/blog/feed.xml', $body);
+    }
+
+    public function testListsEveryService(): void
+    {
+        $this->get('/llms.txt');
+
+        $body = $this->getResponse()->getContent() ?: '';
+
+        $this->assertStringContainsString('(https://localhost/services)', $body);
+        foreach (Service::cases() as $service) {
+            $this->assertStringContainsString(sprintf('(https://localhost%s)', $service->paths()['en']), $body);
+        }
     }
 
     public function testListsEveryArticleWithMarkdownAlternate(): void

@@ -1,0 +1,29 @@
+## Pourquoi un audit Symfony
+
+Votre application Symfony a quelques années. Elle fonctionne, elle rapporte, mais chaque nouvelle fonctionnalité coûte un peu plus cher que la précédente. Les mises à jour sont repoussées, certaines pages ralentissent, et personne n'ose toucher à certains services. Ou alors vous démarrez un projet et voulez valider vos choix avant d'écrire la première ligne.
+
+Un audit répond à une question simple : **qu'est-ce qui vous freine, et dans quel ordre le traiter ?**
+
+## Ce que nous regardons
+
+Nous lisons votre code ligne par ligne, avec le regard de celles et ceux qui maintiennent le framework. Nous savons comment Symfony fonctionne en interne, quelles API sont dépréciées ou vont l'être, et quels contournements finissent toujours par coûter cher.
+
+- **Architecture** : découpage du domaine, dépendances entre modules, place de la logique métier, usage de Doctrine, de Messenger et d'API Platform.
+- **Performance et scalabilité** : requêtes, cache, configuration du conteneur, traitements asynchrones, et ce qu'un profilage révèle réellement.
+- **Sécurité et dépendances** : versions de Symfony et de PHP, paquets abandonnés, failles connues, configuration du composant Security.
+- **Qualité et outillage** : tests, analyse statique, CI, et ce qu'il faudrait pour livrer plus sereinement.
+
+Pour un nouveau projet, nous travaillons en amont : modélisation du domaine, choix techniques, et décisions consignées dans des ADR qui resteront après notre passage.
+
+## Comment se passe un audit
+
+1. **Un échange de cadrage** avec vos équipes pour comprendre le métier, ses contraintes et votre trajectoire.
+2. **L'analyse du code**, de l'infrastructure et des outils, avec vos développeurs disponibles pour répondre à nos questions.
+3. **Un rapport priorisé** : chaque constat est expliqué, chiffré en effort et classé selon son impact.
+4. **Une restitution** avec un plan séquencé, réaliste au regard de la maturité et de la disponibilité de votre équipe.
+
+Le rapport est écrit pour vos développeurs, pas pour un tiroir. Si vous le souhaitez, nous pouvons ensuite vous accompagner dans sa mise en œuvre, en [développement]({{ path('app_service_development') }}) ou en [coaching]({{ path('app_service_coaching') }}).
+
+## Pourquoi nous
+
+Notre équipe compte des membres de la Core Team Symfony et de la Core Team Symfony UX. Nous corrigeons des bugs et des failles de sécurité dans le framework lui-même : nous avons par exemple raconté [la correction d'une vague de vulnérabilités dans Symfony UX]({{ path('app_blog_article', {slug: 'corriger-les-vulnerabilites-de-securite-symfony-ux'}) }}). Quand un problème vient de Symfony plutôt que de votre code, nous le voyons, et nous pouvons le corriger à la source.

@@ -195,6 +195,37 @@ legal_notices.hosting.tag.static: statique
 legal_notices.hosting.tag.edge_cached: mis en cache en périphérie
 legal_notices.hosting.tag.https: https uniquement
 
+services.label: services
+services.read_more: En savoir plus
+services.others: Nos autres services
+services.cta.title: Parlons de votre projet
+services.cta.text: "Décrivez-nous votre contexte en quelques lignes. Nous vous répondons rapidement, sans engagement."
+services.index.seo.title: Services Symfony et PHP | Bakslash
+services.index.seo.description: "Audit, développement, expertise, CTO à temps partagé et formation Symfony et PHP, par des membres de la Core Team Symfony."
+services.index.caption: '# SERVICES.md'
+services.index.title: 'Ce que nous <0>faisons</0>.'
+services.index.subtitle: "Du travail sur mesure, fait pour durer, par celles et ceux qui maintiennent Symfony."
+services.audit.title: Audit Symfony et PHP
+services.audit.lead: "Nous lisons votre code ligne par ligne et vous livrons un plan priorisé pour lever ce qui vous freine."
+services.audit.seo.title: Audit Symfony et PHP | Bakslash
+services.audit.seo.description: "Audit de code, d'architecture, de performance et de sécurité de vos applications Symfony et PHP, par des membres de la Core Team Symfony."
+services.development.title: Développement Symfony sur mesure
+services.development.lead: "Des applications et des API Symfony pensées autour de votre métier, que votre équipe pourra faire vivre après notre départ."
+services.development.seo.title: Développement Symfony sur mesure | Bakslash
+services.development.seo.description: "Développement d'applications et d'API Symfony et API Platform sur mesure, par une équipe qui compte des membres de la Core Team Symfony."
+services.coaching.title: Expert Symfony à la demande
+services.coaching.lead: "Pair programming, revues de code et déblocage de décisions, avec celles et ceux qui maintiennent le framework."
+services.coaching.seo.title: Expert Symfony à la demande | Bakslash
+services.coaching.seo.description: "Accès à la demande à des experts Symfony, membres de la Core Team : pair programming, revues de code, conception et diagnostic."
+services.cto.title: CTO à temps partagé
+services.cto.lead: "Un jugement technique senior autour de votre table de direction, sans l'embauche à plein temps."
+services.cto.seo.title: CTO à temps partagé | Bakslash
+services.cto.seo.description: "CTO à temps partagé pour startups et PME : roadmap, recrutement, choix techniques et qualité de livraison, par des experts PHP et Symfony."
+services.training.title: Formation Symfony et PHP
+services.training.lead: "Des ateliers et des parcours sur votre propre code, animés par des membres de la Core Team Symfony."
+services.training.seo.title: Formation Symfony et PHP | Bakslash
+services.training.seo.description: "Formations Symfony, API Platform, Symfony UX, tests et PHP moderne, sur site ou à distance, par des membres de la Core Team Symfony."
+
 blog.seo.title: 'Blog | Bakslash'
 blog.seo.description: "Le blog de Bakslash : Symfony, PHP et open source, par des membres de la Core Team Symfony."
 blog.feed.title: Blog de Bakslash
