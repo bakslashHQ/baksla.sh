@@ -13,8 +13,7 @@
     meta: talk.event,
     url: talk.url,
     authors: talk.speakers|map(id => members[id.value]),
-    thumbnail: 'images/talks/' ~ talk.youtubeId ~ '.webp',
-}) %}
+}|merge(talk.youtubeId ? {thumbnail: 'images/talks/' ~ talk.youtubeId ~ '.webp'} : {})) %}
 
 {% set diff_lines = [
     {type: 'ctx', text: '// ' ~ 'home.values.filename'|trans},
@@ -33,7 +32,7 @@
     {type: 'del', text: 'home.values.line_3_del'|trans},
     {type: 'add', text: 'home.values.line_3_add_1'|trans},
     {type: 'add', text: 'home.values.line_3_add_2'|trans},
-    {type: 'refs', summary: 'home.values.proof.talks'|trans({count: talks|length}), items: talks},
+    {type: 'refs', icon: 'mdi:presentation', thumbnails: true, summary: 'home.values.proof.talks'|trans({count: talks|length}), items: talks},
     {type: 'ctx', text: ''},
     {type: 'del', text: 'home.values.line_4_del'|trans},
     {type: 'add', text: 'home.values.line_4_add_1'|trans},
@@ -134,7 +133,7 @@
                                                         class="w-full sm:w-24 shrink-0 aspect-video rounded-md object-cover bg-paper-shade"
                                                     >
                                                 {% else %}
-                                                    <span class="grid place-items-center size-10 shrink-0 rounded-md bg-ink text-paper group-hover/ref:bg-accent transition-colors" aria-hidden="true">
+                                                    <span class="grid place-items-center {{ line.thumbnails|default(false) ? 'w-full sm:w-24 aspect-video' : 'size-10' }} shrink-0 rounded-md bg-ink text-paper group-hover/ref:bg-accent transition-colors" aria-hidden="true">
                                                         <twig:ux:icon :name="line.icon" class="size-5" />
                                                     </span>
                                                 {% endif %}

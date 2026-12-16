@@ -12,6 +12,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 #[Autoconfigure(constructor: 'createDefault')]
 final readonly class InMemoryTalkRepository implements TalkRepository
 {
+    private const string SYMFONYCON_WARSAW_2026_SCHEDULE = 'https://live.symfony.com/2026-warsaw-con/schedule';
+
     /**
      * @var list<Talk>
      */
@@ -28,11 +30,15 @@ final readonly class InMemoryTalkRepository implements TalkRepository
     }
 
     /**
-     * Thumbnails live in assets/images/talks/{youtubeId}.webp: add one when adding a talk.
+     * Thumbnails live in assets/images/talks/{youtubeId}.webp: add one when adding a recorded talk.
      */
     public static function createDefault(): self
     {
         return new self([
+            new Talk('The Hidden Cost of `return new Response()`', 'SymfonyCon Warsaw 2026', new \DateTimeImmutable('2026-11-26'), null, [MemberId::MathiasArlaud], self::SYMFONYCON_WARSAW_2026_SCHEDULE),
+            new Talk('Web-less Console: Standalone Apps in Symfony 8.2', 'SymfonyCon Warsaw 2026', new \DateTimeImmutable('2026-11-26'), null, [MemberId::RobinChalas], self::SYMFONYCON_WARSAW_2026_SCHEDULE),
+            new Talk("PHP Wasn't Supposed to Do That", 'SymfonyCon Warsaw 2026', new \DateTimeImmutable('2026-11-26'), null, [MemberId::FelixEymonot], self::SYMFONYCON_WARSAW_2026_SCHEDULE),
+            new Talk('Ce que coûte vraiment `return new Response()`', 'Forum PHP 2026', new \DateTimeImmutable('2026-10-09'), 'RO92zS8PU5A', [MemberId::MathiasArlaud]),
             new Talk('DDD x API Platform: 4 years later', 'API Platform Conference 2026', new \DateTimeImmutable('2026-11-09'), 'BZd6PGYzFXs', [MemberId::MathiasArlaud]),
             new Talk('Leveraging the ExpressionLanguage component', 'Fork it! Tunis 2026', new \DateTimeImmutable('2026-06-10'), '0mWkjQQQ7nM', [MemberId::MathiasArlaud]),
             new Talk('Shaping Symfony 8, Shipping Symfony 8: lessons from the inside', 'Fork it! Hanoi 2026', new \DateTimeImmutable('2026-03-25'), 'P7H4-VpM4A0', [MemberId::MathiasArlaud, MemberId::RobinChalas]),
