@@ -32,17 +32,6 @@ return static function (RoutingConfigurator $routingConfigurator): void {
             Prerender::ROUTE_DEFAULTS_KEY => true,
         ]);
 
-    $routingConfigurator
-        ->add('app_services', [
-            'en' => '/services',
-            'fr' => '/fr/services',
-        ])
-        ->controller(TemplateController::class)
-        ->defaults([
-            'template' => 'pages/services/index.html.twig',
-            Prerender::ROUTE_DEFAULTS_KEY => true,
-        ]);
-
     // One route per service rather than a slug parameter: slugs differ per locale,
     // and a route per page keeps hreflang alternates working out of the box.
     foreach (Service::cases() as $service) {

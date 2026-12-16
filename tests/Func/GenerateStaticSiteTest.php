@@ -39,10 +39,8 @@ final class GenerateStaticSiteTest extends KernelTestCase
             'fr/mentions-legales.html',
             'fr/blog/certification-symfony.html',
             'fr/blog/feed.xml',
-            'services.html',
-            'services/symfony-audit.html',
-            'fr/services.html',
-            'fr/services/audit-symfony.html',
+            'symfony-audit.html',
+            'fr/audit-symfony.html',
         ] as $path) {
             $this->assertTrue($storage->fileExists($path), sprintf('Expected "%s" to be generated.', $path));
         }

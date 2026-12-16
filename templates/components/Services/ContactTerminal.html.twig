@@ -1,6 +1,6 @@
-{% props subject = null %}
+{% props subject %}
 
-{% set mailto = 'mailto:hello@baksla.sh' ~ (subject ? '?subject=' ~ subject|url_encode : '') %}
+{% set mailto = 'mailto:hello@baksla.sh?subject=' ~ subject|url_encode %}
 
 <aside aria-labelledby="services-contact-title" class="bg-ink text-paper rounded-2xl overflow-hidden font-mono shadow-2xl">
     <div aria-hidden="true" class="flex items-center gap-2.5 px-5 py-4 border-b border-ink-soft bg-ink/50">
@@ -14,7 +14,7 @@
         <div aria-hidden="true" class="text-sm sm:text-base leading-loose break-words">
             <span class="text-terminal-prompt">$</span>
             mail hello@baksla.sh
-            {% if subject %}<span class="text-terminal-flag">--subject</span> <span class="text-terminal-label">"{{ subject }}"</span>{% endif %}
+            <span class="text-terminal-flag">--subject</span> <span class="text-terminal-label">"{{ subject }}"</span>
             <span class="inline-block w-2 h-4 sm:h-5 bg-paper align-text-bottom animate-blink"></span>
         </div>
 

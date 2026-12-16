@@ -41,9 +41,7 @@
                     {% if app.current_route != 'app_home' %}
                         <twig:website:CommandPaletteItem :href="path('app_home')" icon="mdi:arrow-right" :label="'header.cmd.home'|trans" />
                     {% endif %}
-                    {% if app.current_route != 'app_services' %}
-                        <twig:website:CommandPaletteItem :href="path('app_services')" icon="mdi:arrow-right" :label="'header.cmd.services'|trans" />
-                    {% endif %}
+                    <twig:website:CommandPaletteItem :href="path('app_home') ~ '#services'" icon="mdi:arrow-right" :label="'header.cmd.services'|trans" />
                     {% if app.current_route != 'app_blog' %}
                         <twig:website:CommandPaletteItem :href="path('app_blog')" icon="mdi:arrow-right" :label="'header.cmd.blog'|trans" />
                     {% endif %}

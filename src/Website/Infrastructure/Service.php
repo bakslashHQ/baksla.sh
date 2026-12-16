@@ -32,28 +32,28 @@ enum Service: string
     {
         return match ($this) {
             self::Audit => [
-                'en' => '/services/symfony-audit',
-                'fr' => '/fr/services/audit-symfony',
+                'en' => '/symfony-audit',
+                'fr' => '/fr/audit-symfony',
             ],
             self::Upgrade => [
-                'en' => '/services/symfony-upgrade',
-                'fr' => '/fr/services/migration-symfony',
+                'en' => '/symfony-upgrade',
+                'fr' => '/fr/migration-symfony',
             ],
             self::Development => [
-                'en' => '/services/symfony-development',
-                'fr' => '/fr/services/developpement-symfony',
+                'en' => '/symfony-development',
+                'fr' => '/fr/developpement-symfony',
             ],
             self::Coaching => [
-                'en' => '/services/symfony-consulting',
-                'fr' => '/fr/services/expert-symfony',
+                'en' => '/symfony-consulting',
+                'fr' => '/fr/expert-symfony',
             ],
             self::Cto => [
-                'en' => '/services/fractional-cto',
-                'fr' => '/fr/services/cto-temps-partage',
+                'en' => '/fractional-cto',
+                'fr' => '/fr/cto-temps-partage',
             ],
             self::Training => [
-                'en' => '/services/symfony-training',
-                'fr' => '/fr/services/formation-symfony',
+                'en' => '/symfony-training',
+                'fr' => '/fr/formation-symfony',
             ],
         };
     }

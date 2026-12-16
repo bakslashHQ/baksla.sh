@@ -40,7 +40,7 @@ final readonly class ViewSitemap
     {
         $urls = [];
 
-        $routes = ['app_home', 'app_services', ...array_map(static fn (Service $service): string => $service->routeName(), Service::cases()), 'app_blog', 'app_team', 'app_legal_notices'];
+        $routes = ['app_home', ...array_map(static fn (Service $service): string => $service->routeName(), Service::cases()), 'app_blog', 'app_team', 'app_legal_notices'];
 
         foreach ($routes as $route) {
             $alternates = [];

@@ -42,9 +42,9 @@
         <section class="relative overflow-hidden">
             <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
             <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 relative">
-                <header class="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+                <header class="max-w-4xl">
                     <div>
-                        <a href="{{ path('app_services') }}" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent no-underline hover:underline underline-offset-4">
+                        <a href="{{ path('app_home') }}#services" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent no-underline hover:underline underline-offset-4">
                             <twig:ux:icon name="mdi:arrow-left" aria-hidden="true" class="size-3.5" />
                             <span>
                                 {%- apply spaceless -%}
@@ -70,8 +70,6 @@
                             {% endfor %}
                         </ul>
                     </div>
-
-                    <twig:Home:Maintainers />
                 </header>
             </div>
         </section>

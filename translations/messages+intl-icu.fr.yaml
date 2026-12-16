@@ -193,11 +193,6 @@ services.read_more: En savoir plus
 services.others: Nos autres services
 services.cta.title: Parlons de votre projet
 services.cta.text: "Décrivez-nous votre contexte en quelques lignes. Nous vous répondons rapidement, sans engagement."
-services.index.seo.title: Services Symfony et PHP | Bakslash
-services.index.seo.description: "Audit, migration, développement, expertise, CTO à temps partagé et formation Symfony et PHP, par des membres de la Core Team Symfony."
-services.index.caption: '# SERVICES.md'
-services.index.title: 'Ce que nous <0>faisons</0>.'
-services.index.subtitle: "Du travail sur mesure, fait pour durer, par celles et ceux qui maintiennent Symfony."
 services.audit.title: Audit Symfony et PHP
 services.audit.lead: "Nous lisons votre code ligne par ligne et vous livrons un plan priorisé pour lever ce qui vous freine."
 services.audit.seo.title: Audit Symfony et PHP | Bakslash

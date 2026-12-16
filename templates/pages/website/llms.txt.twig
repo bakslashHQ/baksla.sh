@@ -11,7 +11,6 @@
 
 ## {{ 'llms.section.services'|trans }}
 
-- [{{ 'services.index.seo.title'|trans }}]({{ url('app_services') }}): {{ 'services.index.seo.description'|trans }}
 {% for service in enum_cases('App\\Website\\Infrastructure\\Service') %}
 - [{{ ('services.' ~ service.value ~ '.title')|trans }}]({{ url(service.routeName) }}): {{ ('services.' ~ service.value ~ '.seo.description')|trans }}
 {% endfor %}

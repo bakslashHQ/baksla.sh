@@ -38,7 +38,6 @@ final class ViewLlmsTest extends FunctionalTestCase
 
         $body = $this->getResponse()->getContent() ?: '';
 
-        $this->assertStringContainsString('(https://localhost/services)', $body);
         foreach (Service::cases() as $service) {
             $this->assertStringContainsString(sprintf('(https://localhost%s)', $service->paths()['en']), $body);
         }

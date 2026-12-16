@@ -13,23 +13,9 @@ use Symfony\Component\Translation\LocaleSwitcher;
 
 final class ViewServicesTest extends FunctionalTestCase
 {
-    #[TestWith(['/', 'en'])]
-    #[TestWith(['/fr', 'fr'])]
-    public function testIndexLinksEveryServiceInOrder(string $home, string $locale): void
-    {
-        $crawler = $this->get(rtrim($home, '/') . '/services');
-
-        $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'services.index.title');
-        $this->assertSame(
-            array_map(static fn (Service $service): string => $service->paths()[$locale], Service::cases()),
-            $crawler->filter('[data-test-services] a')->each(static fn (Crawler $link): string => (string) $link->attr('href')),
-        );
-    }
-
-    #[TestWith(['/', '/services'])]
-    #[TestWith(['/fr/blog', '/fr/services'])]
-    public function testFooterAndCommandPaletteLinkTheIndex(string $path, string $index): void
+    #[TestWith(['/', '/#services'])]
+    #[TestWith(['/fr/blog', '/fr#services'])]
+    public function testFooterAndCommandPaletteLinkTheHomeServices(string $path, string $index): void
     {
         $crawler = $this->get($path);
 
