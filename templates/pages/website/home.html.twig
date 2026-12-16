@@ -22,6 +22,18 @@
         "url": {{ url('app_home')|json_encode|raw }},
         "logo": {{ absolute_url(asset('images/bakslash-small.png'))|json_encode|raw }},
         "description": {{ 'home.seo.description'|trans|json_encode|raw }},
+        "founder": [
+            {
+                "@type": "Person",
+                "name": "Mathias Arlaud",
+                "url": {{ url('app_team_member', {id: 'mathias-arlaud'})|json_encode|raw }}
+            },
+            {
+                "@type": "Person",
+                "name": "Robin Chalas",
+                "url": {{ url('app_team_member', {id: 'robin-chalas'})|json_encode|raw }}
+            }
+        ],
         "sameAs": [
             "https://github.com/bakslashHQ",
             "https://x.com/BakslashHQ",

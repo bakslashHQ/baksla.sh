@@ -9,6 +9,7 @@ use App\Blog\Domain\Factory\ArticleFactory;
 use App\Blog\Domain\Model\Article;
 use App\Blog\Domain\Repository\ArticleRepository;
 use App\Blog\Infrastructure\ArticleSource;
+use App\Team\Domain\Model\MemberId;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Translation\LocaleSwitcher;
@@ -67,5 +68,10 @@ final readonly class FilesystemArticleRepository implements ArticleRepository
         usort($articles, static fn (Article $a, Article $b): int => $b->publishedAt <=> $a->publishedAt);
 
         return $articles;
+    }
+
+    public function findByAuthor(MemberId $author): array
+    {
+        return array_values(array_filter($this->findAll(), static fn (Article $article): bool => $article->author->id === $author));
     }
 }

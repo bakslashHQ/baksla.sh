@@ -6,6 +6,7 @@ namespace App\Website\Infrastructure\Controller;
 
 use App\Blog\Domain\Repository\ArticleRepository;
 use App\Blog\Infrastructure\Routing\ArticleUrlGenerator;
+use App\Team\Domain\Repository\MemberRepository;
 use Bakslash\StaticSiteBundle\Attribute\Prerender;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -23,6 +24,7 @@ final readonly class ViewSitemap
     public function __construct(
         private ArticleRepository $articleRepository,
         private ArticleUrlGenerator $articleUrlGenerator,
+        private MemberRepository $memberRepository,
         private UrlGeneratorInterface $urlGenerator,
         #[Autowire(param: 'kernel.enabled_locales')]
         private array $enabledLocales,
@@ -43,6 +45,23 @@ final readonly class ViewSitemap
             $alternates = [];
             foreach ($this->enabledLocales as $locale) {
                 $alternates[$locale] = $this->urlGenerator->generate($route, [
+                    '_locale' => $locale,
+                ], UrlGeneratorInterface::ABSOLUTE_URL);
+            }
+
+            foreach ($alternates as $loc) {
+                $urls[] = [
+                    'loc' => $loc,
+                    'alternates' => $alternates,
+                ];
+            }
+        }
+
+        foreach ($this->memberRepository->findAll() as $member) {
+            $alternates = [];
+            foreach ($this->enabledLocales as $locale) {
+                $alternates[$locale] = $this->urlGenerator->generate('app_team_member', [
+                    'id' => $member->id->value,
                     '_locale' => $locale,
                 ], UrlGeneratorInterface::ABSOLUTE_URL);
             }

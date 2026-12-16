@@ -7,6 +7,7 @@ namespace App\Tests\Func;
 use App\Blog\Domain\Model\Article;
 use App\Blog\Domain\Repository\ArticleRepository;
 use App\Blog\Infrastructure\Controller\PreviewOpenGraphImage;
+use App\Team\Domain\Repository\MemberRepository;
 use App\Website\Infrastructure\Controller\ViewSitemap;
 use Symfony\Bundle\FrameworkBundle\Controller\RedirectController;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
@@ -209,6 +210,16 @@ final class ViewSitemapTest extends FunctionalTestCase
             ));
 
             yield from $params;
+
+            return;
+        }
+
+        if (preg_match('/^app_team_member\.\w+$/', $name) === 1) {
+            foreach ($this->getService(MemberRepository::class)->findAll() as $member) {
+                yield [
+                    'id' => $member->id->value,
+                ];
+            }
 
             return;
         }

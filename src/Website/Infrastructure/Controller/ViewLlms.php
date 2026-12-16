@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Website\Infrastructure\Controller;
 
 use App\Blog\Domain\Repository\ArticleRepository;
+use App\Team\Domain\Repository\MemberRepository;
 use Bakslash\StaticSiteBundle\Attribute\Prerender;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,6 +18,7 @@ final readonly class ViewLlms
 {
     public function __construct(
         private ArticleRepository $articleRepository,
+        private MemberRepository $memberRepository,
         private Environment $twig,
     ) {
     }
@@ -28,6 +30,7 @@ final readonly class ViewLlms
         return new Response(
             $this->twig->render('pages/website/llms.txt.twig', [
                 'articles' => $this->articleRepository->findAll(),
+                'members' => $this->memberRepository->findAll(),
             ]),
             headers: [
                 'Content-Type' => 'text/markdown; charset=utf-8',

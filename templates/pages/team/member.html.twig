@@ -1,0 +1,167 @@
+{% extends 'pages/base.html.twig' %}
+
+{% set seo_title = 'team.member.seo.title'|trans({name: member.fullname}) %}
+{% set bio = member.id.bioTranslationKey|trans|split('\n\n')|map(paragraph => paragraph|trim) %}
+{% set photo = asset('images/team/members/' ~ member.id.value ~ '.webp') %}
+
+{% block title %}{{ seo_title }}{% endblock %}
+
+{% block seo %}
+    <meta name="description" content="{{ bio|first }}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description" content="{{ bio|first }}">
+    <meta property="og:image" content="{{ absolute_url(asset('images/og.png')) }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ seo_title }}">
+    <meta property="profile:first_name" content="{{ member.firstName }}">
+    <meta property="profile:last_name" content="{{ member.lastName }}">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+            "@type": "Person",
+            "name": {{ member.fullname|json_encode|raw }},
+            "givenName": {{ member.firstName|json_encode|raw }},
+            "familyName": {{ member.lastName|json_encode|raw }},
+            "alternateName": {{ member.github|json_encode|raw }},
+            "description": {{ bio|first|json_encode|raw }},
+            "url": {{ (app.request.schemeAndHttpHost ~ app.request.pathInfo)|json_encode|raw }},
+            "image": {{ absolute_url(photo)|json_encode|raw }},
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Bakslash",
+                "alternateName": "baksla.sh",
+                "url": {{ url('app_home')|json_encode|raw }}
+            },
+            "sameAs": {{ member.socialNetworks|map(socialNetwork => socialNetwork.url)|json_encode|raw }}
+        }
+    }
+    </script>
+{% endblock %}
+
+{% block content %}
+    <article data-test-member="{{ member.id.value }}">
+        <section class="relative overflow-hidden">
+            <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
+            <div class="container max-w-3xl mx-auto px-4 sm:px-8 pt-12 relative">
+                <header class="pb-8 border-b border-ink/15">
+                    <a
+                        href="{{ path('app_team') }}"
+                        class="inline-flex items-center gap-2 mb-8 font-mono text-xs uppercase tracking-widest text-muted hover:text-ink no-underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-sm"
+                    >
+                        <twig:ux:icon name="mdi:arrow-left" aria-hidden="true" class="size-3" />
+                        {{ 'team.member.back_to_team'|trans }}
+                    </a>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                        <img
+                            src="{{ photo }}"
+                            alt="{{ 'team.modal.photo_alt'|trans({name: member.fullname}) }}"
+                            width="128"
+                            height="128"
+                            fetchpriority="high"
+                            class="size-32 shrink-0 rounded-full object-cover bg-paper-shade"
+                        >
+                        <div>
+                            <h1 class="m-0 font-sans font-bold leading-[0.92] tracking-tighter text-4xl sm:text-5xl lg:text-7xl text-ink text-balance">
+                                {{ member.fullname }}
+                            </h1>
+                            <p class="m-0 mt-3 font-mono text-xs text-muted">
+                                <span class="text-ink">@{{ member.github }}</span>
+                                {%- if member.nickName %} · <span class="font-sans italic">“{{ member.nickName }}”</span>{% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if member.badges is not empty or member.socialNetworks is not empty %}
+                        <div class="flex flex-wrap items-center gap-1.5 mt-8">
+                            {% if member.badges is not empty %}
+                                <ul role="list" data-test-member-badges class="contents list-none p-0 m-0">
+                                    {% for badge in member.badges %}
+                                        <li class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-ink/20 bg-paper-shade/60 text-ink-soft font-mono text-[0.6875rem] font-medium">
+                                            {% if badge.uxIcon %}
+                                                <twig:ux:icon name="{{ badge.uxIcon }}" aria-label="{{ badge.uxIconLabel }}" class="size-3.5" />
+                                            {% endif %}
+                                            {{ badge.text }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if member.socialNetworks is not empty %}
+                                <ul role="list" data-test-member-socials class="contents list-none p-0 m-0">
+                                    {% for socialNetwork in member.socialNetworks %}
+                                        <li>
+                                            <a
+                                                href="{{ socialNetwork.url }}"
+                                                target="_blank"
+                                                rel="me noopener noreferrer"
+                                                aria-label="{{ socialNetwork.uxIconLabel }} {{ 'common.opens_new_tab'|trans }}"
+                                                class="inline-flex items-center justify-center size-7 rounded-full bg-ink/[0.06] outline outline-2 outline-transparent hover:outline-accent focus-visible:outline-accent transition-[outline-color]"
+                                            >
+                                                <twig:ux:icon name="{{ socialNetwork.uxIcon }}" aria-hidden="true" class="size-3.5" />
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </header>
+            </div>
+        </section>
+
+        <div class="container max-w-3xl mx-auto px-4 sm:px-8">
+            <div data-test-member-bio class="pt-10 font-article text-base sm:text-[1.125rem] leading-[1.7] text-ink text-pretty space-y-4">
+                {% for paragraph in bio %}
+                    <p>{{ paragraph }}</p>
+                {% endfor %}
+            </div>
+
+            {% if articles is not empty %}
+                <section aria-labelledby="member-articles" class="mt-14">
+                    <h2 id="member-articles" class="m-0 font-sans font-semibold tracking-tight text-2xl sm:text-3xl text-ink">{{ 'team.member.articles'|trans }}</h2>
+                    <ul role="list" class="list-none m-0 mt-5 p-0 divide-y divide-ink/10 border-y border-ink/10">
+                        {% for article in articles %}
+                            <li class="py-4">
+                                <a
+                                    data-test-member-article
+                                    href="{{ path('app_blog_article', {slug: article.slug}) }}"
+                                    class="font-sans font-medium text-lg text-ink underline decoration-ink/20 underline-offset-4 hover:text-accent hover:decoration-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-sm"
+                                >{{ article.title }}</a>
+                                <p class="m-0 mt-1 font-mono text-xs text-muted">
+                                    <time datetime="{{ article.publishedAt|date('Y-m-d') }}">{{ article.publishedAt|format_date('medium') }}</time>
+                                </p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+
+            {% if talks is not empty %}
+                <section aria-labelledby="member-talks" class="mt-14">
+                    <h2 id="member-talks" class="m-0 font-sans font-semibold tracking-tight text-2xl sm:text-3xl text-ink">{{ 'team.member.talks'|trans }}</h2>
+                    <ul role="list" class="list-none m-0 mt-5 p-0 divide-y divide-ink/10 border-y border-ink/10">
+                        {% for talk in talks %}
+                            <li class="py-4">
+                                <a
+                                    data-test-member-talk
+                                    href="{{ talk.url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="font-sans font-medium text-lg text-ink underline decoration-ink/20 underline-offset-4 hover:text-accent hover:decoration-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-sm"
+                                >{{ talk.title }}<span class="sr-only"> {{ 'common.opens_new_tab'|trans }}</span></a>
+                                <p class="m-0 mt-1 font-mono text-xs text-muted">{{ talk.event }}</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

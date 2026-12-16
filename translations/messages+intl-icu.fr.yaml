@@ -232,6 +232,11 @@ team.modal.prev: préc.
 team.modal.next: suiv.
 team.modal.editorial_eyebrow: "l'équipe"
 team.modal.photo_alt: 'Photo de {name}'
+team.modal.view_profile: profil complet
+team.member.seo.title: '{name} | Bakslash'
+team.member.back_to_team: "retour à l'équipe"
+team.member.articles: Articles
+team.member.talks: Conférences
 team.reviewers: Relecteurs
 
 team.pr.tag: 'Pull request #42'

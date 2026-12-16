@@ -176,6 +176,18 @@ final class ViewHomeTest extends FunctionalTestCase
         $this->assertSame('Bakslash', $byType['WebSite']['name']);
         $this->assertSame('baksla.sh', $byType['WebSite']['alternateName']);
         $this->assertSame($byType['Organization']['url'], $byType['WebSite']['url']);
+        $this->assertSame([
+            [
+                '@type' => 'Person',
+                'name' => 'Mathias Arlaud',
+                'url' => $path === '/' ? 'https://localhost/team/mathias-arlaud' : 'https://localhost/fr/equipe/mathias-arlaud',
+            ],
+            [
+                '@type' => 'Person',
+                'name' => 'Robin Chalas',
+                'url' => $path === '/' ? 'https://localhost/team/robin-chalas' : 'https://localhost/fr/equipe/robin-chalas',
+            ],
+        ], $byType['Organization']['founder']);
     }
 
     /**

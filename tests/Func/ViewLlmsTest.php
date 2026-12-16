@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Func;
 
 use App\Blog\Domain\Repository\ArticleRepository;
+use App\Team\Domain\Repository\MemberRepository;
 
 final class ViewLlmsTest extends FunctionalTestCase
 {
@@ -29,6 +30,18 @@ final class ViewLlmsTest extends FunctionalTestCase
         $this->assertStringContainsString('https://localhost/legal-notices', $body);
         $this->assertStringContainsString('https://localhost/sitemap.xml', $body);
         $this->assertStringContainsString('https://localhost/blog/feed.xml', $body);
+    }
+
+    public function testListsEveryTeamMember(): void
+    {
+        $members = $this->getService(MemberRepository::class)->findAll();
+
+        $this->get('/llms.txt');
+        $body = $this->getResponse()->getContent() ?: '';
+
+        foreach ($members as $member) {
+            $this->assertStringContainsString(sprintf('[%s](https://localhost/team/%s)', $member->getFullname(), $member->id->value), $body);
+        }
     }
 
     public function testListsEveryArticleWithMarkdownAlternate(): void
