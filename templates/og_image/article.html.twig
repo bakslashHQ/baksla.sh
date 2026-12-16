@@ -6,35 +6,70 @@
     {{ reprise_entry_link_tags('app') }}
     {{ reprise_entry_script_tags('app') }}
 </head>
-<body class="relative w-[1200px] h-[630px] bg-paper text-ink overflow-hidden m-0 antialiased">
+<body class="{{ css({
+    position: 'relative',
+    w: '[1200px]',
+    h: '[630px]',
+    m: '0',
+    overflow: 'hidden',
+    fontSmoothing: 'antialiased',
+    color: 'ink',
+    bgColor: 'paper',
+}) }}">
     {# Centered block: caption / title / meta — sits between top margin and footer row #}
-    <div class="absolute inset-x-[64px] top-[64px] bottom-[136px] flex flex-col justify-center">
-        <div class="font-mono text-[24px] text-accent leading-none">{{ '# BLOG.md' }}</div>
+    <div class="{{ css({
+        position: 'absolute',
+        insetX: '[64px]',
+        top: '[64px]',
+        bottom: '[136px]',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+    }) }}">
+        <div class="{{ css({fontFamily: 'mono', fontSize: '[24px]', lineHeight: 'none', color: 'accent'}) }}">{{ '# BLOG.md' }}</div>
         <h1
-            class="mt-[28px] font-sans font-bold text-[76px] leading-[1.05] m-0 text-ink"
+            class="{{ css({
+                mt: '[28px]',
+                mx: '0',
+                mb: '0',
+                fontFamily: 'sans',
+                fontSize: '[76px]',
+                fontWeight: 'bold',
+                lineHeight: '[1.05]',
+                color: 'ink',
+            }) }}"
             style="letter-spacing: -2px;"
         >
             {{ article.title }}
         </h1>
-        <div class="mt-[28px] font-mono text-[22px] text-muted">
-            <span class="uppercase">{{ article.publishedAt|format_date('medium')|upper }}</span>&nbsp;&nbsp;·&nbsp;&nbsp;{{ 'blog.article.reading_time'|trans({minutes: article.readingTime}) }}
+        <div class="{{ css({mt: '[28px]', fontFamily: 'mono', fontSize: '[22px]', color: 'muted'}) }}">
+            <span class="{{ css({textTransform: 'uppercase'}) }}">{{ article.publishedAt|format_date('medium')|upper }}</span>&nbsp;&nbsp;·&nbsp;&nbsp;{{ 'blog.article.reading_time'|trans({minutes: article.readingTime}) }}
         </div>
     </div>
 
     {# Footer row: avatar + author (left) / logo + wordmark (right) #}
-    <div class="absolute left-[64px] right-[64px] bottom-[64px] h-[72px] flex items-center justify-between">
-        <div class="flex items-center gap-[20px]">
+    <div class="{{ css({
+        position: 'absolute',
+        left: '[64px]',
+        right: '[64px]',
+        bottom: '[64px]',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        h: '[72px]',
+    }) }}">
+        <div class="{{ css({display: 'flex', alignItems: 'center', gap: '[20px]'}) }}">
             <img
                 src="{{ asset('images/team/members/' ~ article.author.id.value ~ '.webp') }}"
                 alt=""
-                class="w-[72px] h-[72px] rounded-full object-cover"
+                class="{{ css({w: '[72px]', h: '[72px]', objectFit: 'cover', rounded: 'full'}) }}"
             >
-            <span class="font-sans font-bold text-[30px] text-ink">{{ article.author.fullname }}</span>
+            <span class="{{ css({fontFamily: 'sans', fontSize: '[30px]', fontWeight: 'bold', color: 'ink'}) }}">{{ article.author.fullname }}</span>
         </div>
-        <div class="flex items-center gap-[16px]">
-            <img src="{{ asset('images/bakslash-small.svg') }}" alt="" class="w-[56px] h-[56px]">
-            <span class="font-sans font-bold text-[44px] text-ink" style="letter-spacing: -1px;">
-                baksla<span class="text-accent">.</span>sh
+        <div class="{{ css({display: 'flex', alignItems: 'center', gap: '[16px]'}) }}">
+            <img src="{{ asset('images/bakslash-small.svg') }}" alt="" class="{{ css({w: '[56px]', h: '[56px]'}) }}">
+            <span class="{{ css({fontFamily: 'sans', fontSize: '[44px]', fontWeight: 'bold', color: 'ink'}) }}" style="letter-spacing: -1px;">
+                baksla<span class="{{ css({color: 'accent'}) }}">.</span>sh
             </span>
         </div>
     </div>

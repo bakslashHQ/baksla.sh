@@ -1,10 +1,40 @@
-<div class="relative flex items-center gap-3 px-4 py-3 rounded-xl bg-accent/[0.08] border border-accent/30 text-ink shadow-sm font-article">
-    <span aria-hidden="true" class="shrink-0 size-9 rounded-full bg-accent text-paper flex items-center justify-center">
-        <twig:ux:icon name="mdi:lightbulb-on-outline" aria-hidden="true" class="size-5" />
+<div class="{{ css({
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '3',
+    px: '4',
+    py: '3',
+    fontFamily: 'article',
+    color: 'ink',
+    bgColor: 'accent/8',
+    borderWidth: '1px',
+    borderColor: 'accent/30',
+    rounded: 'xl',
+    shadow: 'sm',
+}) }}">
+    <span aria-hidden="true" class="{{ css({
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: '0',
+        boxSize: '9',
+        color: 'paper',
+        bgColor: 'accent',
+        rounded: 'full',
+    }) }}">
+        <twig:ux:icon name="mdi:lightbulb-on-outline" aria-hidden="true" class="{{ css({boxSize: '5'}) }}" />
     </span>
-    <div class="min-w-0 flex-1">
-        <div class="font-mono text-[0.625rem] uppercase tracking-widest text-accent font-bold">{{ 'team.pr.tip.label'|trans }}</div>
-        <div class="font-sans text-[0.9375rem] leading-snug text-ink">
+    <div class="{{ css({minW: '0', flex: '1'}) }}">
+        <div class="{{ css({
+            fontFamily: 'mono',
+            fontSize: '[0.625rem]',
+            fontWeight: 'bold',
+            letterSpacing: 'widest',
+            textTransform: 'uppercase',
+            color: 'accent',
+        }) }}">{{ 'team.pr.tip.label'|trans }}</div>
+        <div class="{{ css({fontFamily: 'sans', fontSize: '[0.9375rem]', lineHeight: 'snug', color: 'ink'}) }}">
             {{ 'team.pr.tip.body'|trans }}
         </div>
     </div>

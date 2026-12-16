@@ -38,8 +38,8 @@ export default class extends Controller {
     this.emptyTarget.hidden = visible > 0;
 
     const filtering = query !== '';
-    this.totalLabelTarget.classList.toggle('!hidden', filtering);
-    this.matchesLabelTarget.classList.toggle('!hidden', !filtering);
+    this.totalLabelTarget.hidden = filtering;
+    this.matchesLabelTarget.hidden = !filtering;
     if (filtering) {
       this.matchesCountTarget.textContent = String(visible);
     }

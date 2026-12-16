@@ -2,49 +2,128 @@
 
 <header
     data-controller="command-palette navbar"
-    class="sticky top-0 z-50 bg-paper/85 backdrop-blur-md border-b border-transparent transition-[border-color] duration-200 py-4 sm:py-5"
+    class="{{ css({
+        position: 'sticky',
+        top: '0',
+        zIndex: '50',
+        py: {base: '4', sm: '5'},
+        bgColor: 'paper/85',
+        backdropFilter: '[blur(token(blurs.md))]',
+        borderBottomWidth: '1px',
+        borderColor: 'transparent',
+        transitionProperty: '[border-color]',
+        transitionTimingFunction: 'default',
+        transitionDuration: 'normal',
+        '&[data-scrolled]': {borderColor: 'ink/10'},
+    }) }}"
 >
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
-        <nav class="flex items-center justify-between gap-4">
-            <a href="{{ path('app_home') }}" class="group flex items-center gap-4 font-sans font-bold text-ink text-lg sm:text-3xl no-underline">
+    <div class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
+        <nav class="{{ css({display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4'}) }}">
+            <a href="{{ path('app_home') }}" class="group {{ css({
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4',
+                fontFamily: 'sans',
+                fontSize: {base: 'lg', sm: '3xl'},
+                fontWeight: 'bold',
+                lineHeight: {base: 'lg', sm: '3xl'},
+                color: 'ink',
+                textDecoration: 'none',
+            }) }}">
                 <img
                     src="{{ asset('images/bakslash-small.svg') }}"
                     alt=""
                     aria-hidden="true"
-                    class="size-8 sm:size-10 -rotate-3 transition-transform duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:rotate-6 group-hover:scale-105"
+                    class="{{ css({
+                        boxSize: {base: '8', sm: '10'},
+                        rotate: '[-3deg]',
+                        transitionProperty: '[rotate, scale]',
+                        transitionTimingFunction: '[cubic-bezier(.3,1.6,.5,1)]',
+                        transitionDuration: 'slow',
+                        _groupHover: {rotate: '[6deg]', scale: '[1.05]'},
+                    }) }}"
                     loading="eager"
                     fetchpriority="high"
                     width="62" height="62"
                 >
-                <span>baksla<span class="text-accent">.</span>sh</span>
+                <span>baksla<span class="{{ css({color: 'accent'}) }}">.</span>sh</span>
             </a>
 
-            <div class="flex items-center gap-3 sm:gap-5">
+            <div class="{{ css({display: 'flex', alignItems: 'center', gap: {base: '3', sm: '5'}}) }}">
                 <button
                     type="button"
                     data-action="command-palette#open"
                     aria-label="{{ 'header.cmd.title'|trans }}"
-                    class="order-last md:hidden inline-flex items-center justify-center size-9 text-ink/70 border border-ink/15 rounded-md hover:border-ink transition-colors"
+                    class="{{ css({
+                        order: '9999',
+                        display: {base: 'inline-flex', md: 'none'},
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxSize: '9',
+                        color: 'ink/70',
+                        borderWidth: '1px',
+                        borderColor: {base: 'ink/15', _hover: 'ink'},
+                        rounded: 'md',
+                        transition: 'colors',
+                    }) }}"
                 >
-                    <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="size-5" />
+                    <twig:ux:icon name="mdi:magnify" aria-hidden="true" class="{{ css({boxSize: '5'}) }}" />
                 </button>
 
                 <button
                     type="button"
                     data-action="command-palette#open"
                     aria-label="{{ 'header.cmd.title'|trans }}"
-                    class="hidden md:inline-flex cursor-pointer items-center gap-2 font-mono text-xs text-muted border border-ink/15 rounded-md h-9 px-2.5 hover:border-ink hover:text-ink transition-colors"
+                    class="{{ css({
+                        display: {base: 'none', md: 'inline-flex'},
+                        alignItems: 'center',
+                        gap: '2',
+                        h: '9',
+                        px: '2.5',
+                        fontFamily: 'mono',
+                        fontSize: 'xs',
+                        lineHeight: 'xs',
+                        color: 'muted',
+                        borderWidth: '1px',
+                        borderColor: 'ink/15',
+                        rounded: 'md',
+                        cursor: 'pointer',
+                        transition: 'colors',
+                        _hover: {color: 'ink', borderColor: 'ink'},
+                    }) }}"
                 >
                     <span>{{ 'header.cmd.open_menu'|trans }}</span>
-                    <kbd class="font-mono text-xs bg-ink/5 border border-ink/15 rounded px-1 py-px text-ink">/</kbd>
+                    <kbd class="{{ css({
+                        px: '1',
+                        py: '[1px]',
+                        fontFamily: 'mono',
+                        fontSize: 'xs',
+                        lineHeight: 'xs',
+                        color: 'ink',
+                        bgColor: 'ink/5',
+                        borderWidth: '1px',
+                        borderColor: 'ink/15',
+                        rounded: 'sm',
+                    }) }}">/</kbd>
                 </button>
 
-                <div role="group" aria-label="{{ 'header.language.label'|trans }}" class="inline-flex items-stretch h-9 font-mono text-xs border border-ink/15 rounded-md overflow-hidden">
+                <div role="group" aria-label="{{ 'header.language.label'|trans }}" class="{{ css({
+                    display: 'inline-flex',
+                    alignItems: 'stretch',
+                    h: '9',
+                    overflow: 'hidden',
+                    fontFamily: 'mono',
+                    fontSize: 'xs',
+                    lineHeight: 'xs',
+                    borderWidth: '1px',
+                    borderColor: 'ink/15',
+                    rounded: 'md',
+                }) }}">
                     {% for locale in enabled_locales %}
                         {% set language_name = locale|language_name(locale)|capitalize %}
                         {% if app.request.locale == locale %}
-                            <span lang="{{ locale }}" aria-current="true" class="inline-flex items-center px-2 bg-ink/10 text-ink uppercase">
-                                <span class="sr-only">{{ language_name }}</span>
+                            <span lang="{{ locale }}" aria-current="true" class="{{ css({display: 'inline-flex', alignItems: 'center', px: '2', textTransform: 'uppercase', color: 'ink', bgColor: 'ink/10'}) }}">
+                                <span class="{{ css({srOnly: true}) }}">{{ language_name }}</span>
                                 <span aria-hidden="true">{{ locale }}</span>
                             </span>
                         {% else %}
@@ -52,16 +131,41 @@
                                 href="{{ switch_urls[locale]|default(path('app_home', {_locale: locale})) }}"
                                 hreflang="{{ locale }}"
                                 lang="{{ locale }}"
-                                class="inline-flex items-center px-2 text-muted uppercase no-underline hover:text-ink hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset focus-visible:text-ink transition-colors"
+                                class="{{ css({
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    px: '2',
+                                    textTransform: 'uppercase',
+                                    textDecoration: 'none',
+                                    color: 'muted',
+                                    transition: 'colors',
+                                    _hover: {color: 'ink', bgColor: 'ink/5'},
+                                    _focusVisible: {color: 'ink', outline: '[2px solid token(colors.accent)]', outlineOffset: '[-2px]'},
+                                }) }}"
                             >
-                                <span class="sr-only">{{ language_name }}</span>
+                                <span class="{{ css({srOnly: true}) }}">{{ language_name }}</span>
                                 <span aria-hidden="true">{{ locale }}</span>
                             </a>
                         {% endif %}
                     {% endfor %}
                 </div>
 
-                <a href="mailto:hello@baksla.sh" class="hidden md:inline-flex items-center font-mono text-sm font-medium bg-ink text-paper rounded-full px-4 py-2 hover:bg-accent transition-colors whitespace-nowrap no-underline">
+                <a href="mailto:hello@baksla.sh" class="{{ css({
+                    display: {base: 'none', md: 'inline-flex'},
+                    alignItems: 'center',
+                    px: '4',
+                    py: '2',
+                    fontFamily: 'mono',
+                    fontSize: 'sm',
+                    fontWeight: 'medium',
+                    lineHeight: 'sm',
+                    whiteSpace: 'nowrap',
+                    textDecoration: 'none',
+                    color: 'paper',
+                    bgColor: {base: 'ink', _hover: 'accent'},
+                    rounded: 'full',
+                    transition: 'colors',
+                }) }}">
                     hello@baksla.sh
                 </a>
             </div>

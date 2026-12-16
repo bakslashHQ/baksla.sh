@@ -25,28 +25,49 @@
         />
     {% endfor %}
 
-    <section class="relative overflow-hidden">
-        <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
-        <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 pt-12 sm:pt-16 lg:pt-24 relative">
-            <header class="pb-16 sm:pb-20 lg:pb-28">
-                <div aria-hidden="true" class="font-mono text-xs uppercase tracking-widest text-accent mb-3">{{ 'team.caption'|trans }}</div>
-                <h1 class="m-0 font-sans font-bold leading-[0.92] tracking-tighter text-5xl sm:text-6xl lg:text-8xl text-ink text-balance">
+    <section class="{{ css({position: 'relative', overflow: 'hidden'}) }}">
+        <div aria-hidden="true" class="dot-grid {{ css({position: 'absolute', inset: '0', pointerEvents: 'none'}) }}"></div>
+        <div class="{{ css({
+            position: 'relative',
+            w: 'full',
+            maxW: 'breakpoint-xl',
+            mx: 'auto',
+            px: {base: '4', sm: '8', xl: '4'},
+            pt: {base: '12', sm: '16', lg: '24'},
+        }) }}">
+            <header class="{{ css({pb: {base: '16', sm: '20', lg: '28'}}) }}">
+                <div aria-hidden="true" class="{{ css({mb: '3', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', letterSpacing: 'widest', textTransform: 'uppercase', color: 'accent'}) }}">{{ 'team.caption'|trans }}</div>
+                <h1 class="{{ css({
+                    m: '0',
+                    fontFamily: 'sans',
+                    fontSize: {base: '5xl', sm: '6xl', lg: '8xl'},
+                    fontWeight: 'bold',
+                    lineHeight: '[0.92]',
+                    letterSpacing: 'tighter',
+                    textWrap: 'balance',
+                    color: 'ink',
+                }) }}">
                     {{- 'team.title'|trans|replace({
-                        '<0>': '<span class="text-accent">',
+                        '<0>': '<span class="' ~ css({color: 'accent'}) ~ '">',
                         '</0>': '</span>',
                     })|raw -}}
-                    <twig:ux:icon name="noto:shushing-face" aria-hidden="true" class="inline-block align-middle ml-2 size-8 sm:size-10 lg:size-16" />
+                    <twig:ux:icon name="noto:shushing-face" aria-hidden="true" class="{{ css({display: 'inline-block', boxSize: {base: '8', sm: '10', lg: '16'}, ml: '2', verticalAlign: 'middle'}) }}" />
                 </h1>
             </header>
         </div>
     </section>
 
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
         <section aria-label="{{ 'team.pr.tag'|trans }}">
-            <div class="lg:hidden mb-6">
+            <div class="{{ css({display: {lg: 'none'}, mb: '6'}) }}">
                 <twig:Team:ProTip />
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_18rem] gap-x-8 gap-y-10">
+            <div class="{{ css({
+                display: 'grid',
+                gridTemplateColumns: {base: 'repeat(1, minmax(0, 1fr))', lg: '[1fr 18rem]'},
+                columnGap: '8',
+                rowGap: '10',
+            }) }}">
                 <twig:Team:CodeView :members="members" />
                 <twig:Team:Reviewers :members="members" />
             </div>

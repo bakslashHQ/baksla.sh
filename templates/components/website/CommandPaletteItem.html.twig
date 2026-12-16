@@ -6,12 +6,25 @@
     <a
         href="{{ href }}"
         {% if external %}target="_blank" rel="noopener noreferrer"{% endif %}
-        class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-ink/5 font-mono text-sm text-ink no-underline"
+        class="{{ css({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '3',
+            p: '3',
+            fontFamily: 'mono',
+            fontSize: 'sm',
+            lineHeight: 'sm',
+            textDecoration: 'none',
+            color: 'ink',
+            rounded: 'lg',
+            _hover: {bgColor: 'ink/5'},
+            '[aria-selected=true] > &': {bgColor: 'ink/10'},
+        }) }}"
     >
-        <twig:ux:icon name="{{ icon }}" aria-hidden="true" class="size-4 text-accent shrink-0" />
-        <span class="flex-1">{{ label }}</span>
+        <twig:ux:icon name="{{ icon }}" aria-hidden="true" class="{{ css({flexShrink: '0', boxSize: '4', color: 'accent'}) }}" />
+        <span class="{{ css({flex: '1'}) }}">{{ label }}</span>
         {% if external %}
-            <span class="sr-only">{{ 'common.opens_new_tab'|trans }}</span>
+            <span class="{{ css({srOnly: true}) }}">{{ 'common.opens_new_tab'|trans }}</span>
         {% endif %}
     </a>
 </li>

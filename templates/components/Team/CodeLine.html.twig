@@ -1,51 +1,94 @@
-{% set textColor = '' %}
-{% set leftColor = '' %}
-{% set rightColor = '' %}
-{% set leftBorder = 'border-r border-ink/10' %}
-{% set py = 'py-0.5' %}
 {% set markerIcon = null %}
-{% set markerColor = '' %}
 {% set srLabel = '' %}
+{% set variant = 'default' %}
 {% set indents = ['', '    ', '        ', '            ', '                '] %}
 
 {% if type is defined %}
     {% if '-' == type %}
-        {% set leftColor = 'bg-red-200/70' %}
-        {% set rightColor = 'bg-red-100/70' %}
-        {% set leftBorder = 'border-r border-red-300/40' %}
+        {% set variant = 'removed' %}
         {% set markerIcon = 'mdi:minus' %}
-        {% set markerColor = 'text-red-700' %}
         {% set srLabel = 'team.pr.diff.removed' %}
     {% elseif '+' == type %}
-        {% set leftColor = 'bg-green-200/70' %}
-        {% set rightColor = 'bg-green-100/70' %}
-        {% set leftBorder = 'border-r border-green-300/40' %}
+        {% set variant = 'added' %}
         {% set markerIcon = 'mdi:plus' %}
-        {% set markerColor = 'text-green-700' %}
         {% set srLabel = 'team.pr.diff.added' %}
     {% elseif 'expand' == type %}
-        {% set textColor = 'text-blue-800' %}
-        {% set leftColor = 'bg-blue-200/70' %}
-        {% set rightColor = 'bg-blue-100/70' %}
-        {% set leftBorder = 'border-r border-blue-300/40' %}
-        {% set py = 'py-2' %}
+        {% set variant = 'expand' %}
     {% endif %}
 {% else %}
     {% set type = '' %}
 {% endif %}
 
-<div class="flex flex-row w-full">
-    <div class="flex items-center justify-end w-14 sm:w-16 shrink-0 px-3 text-right text-muted tabular-nums {{ py }} {{ leftColor }} {{ leftBorder }} {{ textColor }}">
+{% set numberCell = cva(
+    base: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        w: {base: '14', sm: '16'},
+        flexShrink: '0',
+        px: '3',
+        textAlign: 'right',
+        fontVariantNumeric: 'tabular-nums',
+        color: 'muted',
+        borderRightWidth: '1px',
+    },
+    variants: {
+        variant: {
+            default: {py: '0.5', borderColor: 'ink/10'},
+            removed: {py: '0.5', bgColor: 'red.200/70', borderColor: 'red.300/40'},
+            added: {py: '0.5', bgColor: 'green.200/70', borderColor: 'green.300/40'},
+            expand: {py: '2', bgColor: 'blue.200/70', borderColor: 'blue.300/40'},
+        },
+    },
+) %}
+{% set markerCell = cva(
+    base: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        w: '7',
+        flexShrink: '0',
+    },
+    variants: {
+        variant: {
+            default: {},
+            removed: {bgColor: 'red.100/70', color: 'red.700'},
+            added: {bgColor: 'green.100/70', color: 'green.700'},
+            expand: {bgColor: 'blue.100/70'},
+        },
+    },
+) %}
+{% set codeCell = cva(
+    base: {
+        display: 'flex',
+        alignItems: 'center',
+        flexGrow: '1',
+        minW: '0',
+        px: '3',
+        overflowX: 'hidden',
+    },
+    variants: {
+        variant: {
+            default: {py: '0.5'},
+            removed: {py: '0.5', bgColor: 'red.100/70'},
+            added: {py: '0.5', bgColor: 'green.100/70'},
+            expand: {py: '2', bgColor: 'blue.100/70', color: 'blue.800'},
+        },
+    },
+) %}
+
+<div class="{{ css({display: 'flex', flexDirection: 'row', w: 'full'}) }}">
+    <div class="{{ numberCell.apply({variant: variant}) }}">
         {% if 'expand' == type %}
-            <twig:ux:icon aria-hidden="true" name="mdi:arrow-up-down" class="size-3" />
+            <twig:ux:icon aria-hidden="true" name="mdi:arrow-up-down" class="{{ css({boxSize: '3'}) }}" />
         {% else %}
             {{ number ?? '' }}
         {% endif %}
     </div>
-    <div class="w-7 shrink-0 flex items-center justify-center {{ rightColor }} {{ markerColor }}">
+    <div class="{{ markerCell.apply({variant: variant}) }}">
         {% if markerIcon %}
-            <twig:ux:icon aria-hidden="true" name="{{ markerIcon }}" class="size-3.5" />
+            <twig:ux:icon aria-hidden="true" name="{{ markerIcon }}" class="{{ css({boxSize: '3.5'}) }}" />
         {% endif %}
     </div>
-    <pre class="flex items-center grow min-w-0 px-3 overflow-x-hidden {{ py }} {{ rightColor }} {{ textColor }}"><span>{% if srLabel %}<span class="sr-only">{{ srLabel|trans }} </span>{% endif %}{{ indents[indent|default(0)] ?? '' }}{% block content %}{% endblock %}</span></pre>
+    <pre class="{{ codeCell.apply({variant: variant}) }}"><span>{% if srLabel %}<span class="{{ css({srOnly: true}) }}">{{ srLabel|trans }} </span>{% endif %}{{ indents[indent|default(0)] ?? '' }}{% block content %}{% endblock %}</span></pre>
 </div>

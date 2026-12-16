@@ -52,15 +52,33 @@
     <twig:Blog:ArticleNav :article="article" />
 
     <article>
-        <section class="relative overflow-hidden">
-            <div aria-hidden="true" class="absolute inset-0 dot-grid pointer-events-none"></div>
-            <div class="container max-w-3xl mx-auto px-4 sm:px-8 pt-12 relative">
+        <section class="{{ css({position: 'relative', overflow: 'hidden'}) }}">
+            <div aria-hidden="true" class="dot-grid {{ css({position: 'absolute', inset: '0', pointerEvents: 'none'}) }}"></div>
+            <div class="{{ css({
+                position: 'relative',
+                w: 'full',
+                maxW: '3xl',
+                mx: 'auto',
+                px: {base: '4', sm: '8'},
+                pt: '12',
+            }) }}">
                 <twig:Blog:ArticleHeader :article="article" />
             </div>
         </section>
 
-        <div class="container max-w-3xl mx-auto px-4 sm:px-8">
-            <div data-article-body data-test-article tabindex="-1" class="prose-body pt-10 mx-auto max-w-[68ch] font-article text-base sm:text-[1.125rem] leading-[1.7] text-ink text-pretty hyphens-auto focus:outline-none">
+        <div class="{{ css({w: 'full', maxW: '3xl', mx: 'auto', px: {base: '4', sm: '8'}}) }}">
+            <div data-article-body data-test-article tabindex="-1" class="prose-body {{ css({
+                maxW: '[68ch]',
+                mx: 'auto',
+                pt: '10',
+                fontFamily: 'article',
+                fontSize: {base: 'md', sm: '[1.125rem]'},
+                lineHeight: '[1.7]',
+                color: 'ink',
+                textWrap: '[pretty]',
+                hyphens: 'auto',
+                _focus: {outline: 'none'},
+            }) }}">
                 {{- article.html|raw -}}
             </div>
         </div>

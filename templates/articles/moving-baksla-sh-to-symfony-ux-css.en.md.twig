@@ -1,0 +1,62 @@
+---
+author: hugo-alliaume
+title: "Moving baksla.sh from Tailwind CSS to Symfony UX CSS 🎨"
+description: "This site ran on Tailwind CSS 4. It now runs on Symfony UX CSS, with no visible change. The migration found two problems in UX CSS that its test suite had not, both fixed upstream."
+published_at: 2026-12-17
+slug: moving-baksla-sh-to-symfony-ux-css
+---
+
+The last two articles, [How Symfony UX CSS Works Under the Hood](symfony-ux-css-under-the-hood) and [Symfony UX CSS: One Week Later](symfony-ux-css-one-week-later), were about UX CSS itself. This one is about using it: the site you are reading ran on Tailwind CSS 4, and it now runs on UX CSS.
+
+That's about 35 templates and 620 class attributes, with one rule: change nothing visible. The migration also found two problems in UX CSS that its test suite had not. Both are now fixed upstream.
+
+## The numbers first
+
+| | Tailwind CSS 4.2 | UX CSS 3.9 | UX CSS 3.x-dev |
+| --- | --- | --- | --- |
+| `app.css`, minified | 77.9 kB | 68.3 kB | 60.0 kB |
+| `app.css`, compressed with zstd by Caddy | 15.1 kB | 17.0 kB | 14.6 kB |
+| `pnpm build`, warm | about 650 ms | about 320 ms | about 320 ms |
+
+The build is twice as fast, since Tailwind no longer runs inside Vite. PHP writes the stylesheet during `cache:warmup`, which now runs before `pnpm build`.
+
+With UX CSS 3.9, the file is 12% smaller. But Caddy serves it compressed with zstd, and once compressed it was 12% heavier than Tailwind's. That was not the plan.
+
+## 297 tokens that nothing used
+
+UX CSS writes every token as a CSS variable. With `default_tokens: panda`, that's the whole Panda palette, its spacing scale, its shadows and the rest: 449 variables on this site, used or not.
+
+[symfony/ux#4476](https://github.com/symfony/ux/pull/4476) changed that. Outside of debug mode, `cache:warmup` only writes a token when something names its CSS variable: the stylesheet, another token in use, a template, or a CSS, JavaScript or TypeScript file of `assets/`.
+
+On this site, 297 of the 449 variables go away, and the compressed file drops to 14.6 kB, below Tailwind. The change is merged, and this site runs on `3.x-dev` to get it.
+
+## What the screenshots did not see
+
+To change nothing visible, I took full-page screenshots of six pages, on desktop and mobile, before and after, and compared them pixel by pixel.
+
+They caught Panda's preflight, which is not Tailwind's: it thins the text with `-webkit-font-smoothing: antialiased`, and balances every heading. Two rules in the `base` layer brought back the previous rendering, and the differences dropped to 0.004% of the pixels at most.
+
+They did not catch the team modal, where the photo sat in the top left corner. Tailwind's `left-1/2` is `left: 50%`. I wrote `left: '1/2'`. UX CSS accepted it and wrote `left: 1/2`, which the browser drops. A modal only shows after a click, so no screenshot had it. `left: '[50%]'` fixed it.
+
+## A crash on a deleted template
+
+During the conversion, I deleted a template that UX CSS had already indexed. The next cache warmup crashed.
+
+[symfony/ux#4475](https://github.com/symfony/ux/pull/4475) fixed it: UX CSS now skips a template it no longer finds.
+
+## The rest, briefly
+
+Most of the conversion is mechanical. `px-4 sm:px-8` becomes `px: {base: '4', sm: '8'}`, since Panda's default tokens use the same scale as Tailwind.
+
+`css()` is a Twig function, so it only works in templates. Two parts of the site wrote Tailwind classes from elsewhere:
+
+- The articles are Markdown, converted to HTML in PHP. That HTML is now styled by hand-written CSS, built on the variables of the tokens.
+- Seven Stimulus controllers added and removed classes. They now toggle attributes, like `hidden` or `aria-selected`, and the templates style those states.
+
+The source of the site is [on GitHub](https://github.com/bakslashHQ/baksla.sh), if you want the details.
+
+## What I take from it
+
+UX CSS is still experimental, and its test suite compares it with Panda on thousands of cases. None of them deletes a template, or serves a file through Caddy. A real site does.
+
+If you try it on a Tailwind project, take screenshots before you start. Then click on everything. 🚀

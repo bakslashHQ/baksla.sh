@@ -1,3 +1,32 @@
+{% set focus_ring = css({
+    _focusVisible: {outlineStyle: 'solid', outlineWidth: '[2px]', outlineColor: 'accent', outlineOffset: '[2px]'},
+}) %}
+{% set bar = css({
+    h: '14',
+    px: {base: '4', sm: '6'},
+    bgColor: 'paper.shade/40',
+    borderColor: 'ink/10',
+}) %}
+{% set nav_button = css({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '2',
+    px: '3',
+    py: '2',
+    fontFamily: 'mono',
+    fontSize: 'xs',
+    lineHeight: 'xs',
+    textTransform: 'uppercase',
+    letterSpacing: 'widest',
+    color: 'ink.soft',
+    borderWidth: '1px',
+    borderColor: 'ink/20',
+    rounded: 'full',
+    cursor: 'pointer',
+    transition: 'colors',
+    _hover: {color: 'paper', bgColor: 'ink', borderColor: 'ink'},
+}) %}
+{% set list = css({display: 'contents', listStyle: 'none', p: '0', m: '0'}) %}
 <dialog
     aria-labelledby="modal-title-{{ member.id.value }}"
     aria-describedby="modal-description-{{ member.id.value }}"
@@ -7,67 +36,184 @@
     data-member-modal-prev-value="{{ prev }}"
     data-member-modal-next-value="{{ next }}"
     data-action="cancel->member-modal#onCancel keydown->member-modal#onKeydown"
-    class="bg-transparent p-0 w-dvw max-w-none max-h-none h-dvh backdrop:bg-ink/55 backdrop:backdrop-blur-md"
+    class="{{ css({
+        w: '[100dvw]',
+        maxW: '[none]',
+        h: '[100dvh]',
+        maxH: '[none]',
+        p: '0',
+        bgColor: 'transparent',
+        _backdrop: {bgColor: 'ink/55', backdropFilter: '[blur(token(blurs.md))]'},
+    }) }}"
 >
     <div
         data-action="click->member-modal#close:self"
-        class="w-full h-full flex items-center justify-center p-3 sm:p-8"
+        class="{{ css({
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            w: 'full',
+            h: 'full',
+            p: {base: '3', sm: '8'},
+        }) }}"
     >
         <div
             data-member-modal-target="modal"
-            class="relative w-full max-w-4xl h-[min(720px,85dvh)] grid grid-rows-[minmax(0,1fr)_auto] sm:grid-rows-[auto_minmax(0,1fr)_auto] bg-paper rounded-2xl overflow-hidden shadow-2xl transition-all ease-out duration-300"
+            class="{{ css({
+                position: 'relative',
+                display: 'grid',
+                gridTemplateRows: {base: '[minmax(0,1fr) auto]', sm: '[auto minmax(0,1fr) auto]'},
+                w: 'full',
+                maxW: '4xl',
+                h: '[min(720px,85dvh)]',
+                overflow: 'hidden',
+                bgColor: 'paper',
+                rounded: '2xl',
+                shadow: '2xl',
+                transition: 'all',
+                transitionTimingFunction: 'out',
+                transitionDuration: 'slow',
+                '&[data-state=initial]': {opacity: '0', scale: '[0.95]', translate: '[0 1rem]'},
+                '&[data-state=prev]': {opacity: '0', translate: '[-2rem 0]'},
+                '&[data-state=next]': {opacity: '0', translate: '[2rem 0]'},
+            }) }}"
         >
             <button
                 type="button"
                 data-action="click->member-modal#close"
                 aria-label="{{ 'team.modal.close_short'|trans }}"
-                class="sm:hidden absolute top-3 right-3 z-10 inline-flex items-center justify-center size-9 rounded-full bg-ink/40 hover:bg-ink/60 text-paper backdrop-blur-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                class="{{ focus_ring }} {{ css({
+                    position: 'absolute',
+                    top: '3',
+                    right: '3',
+                    zIndex: '10',
+                    display: {base: 'inline-flex', sm: 'none'},
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxSize: '9',
+                    color: 'paper',
+                    bgColor: {base: 'ink/40', _hover: 'ink/60'},
+                    backdropFilter: '[blur(token(blurs.sm))]',
+                    rounded: 'full',
+                    cursor: 'pointer',
+                }) }}"
             >
-                <twig:ux:icon name="mdi:close" aria-hidden="true" class="size-5" />
+                <twig:ux:icon name="mdi:close" aria-hidden="true" class="{{ css({boxSize: '5'}) }}" />
             </button>
-            <div class="hidden sm:flex items-center justify-between px-4 sm:px-6 h-14 border-b border-ink/10 bg-paper-shade/40 font-mono text-[0.6875rem] uppercase tracking-widest text-muted">
-                <span class="text-accent font-bold">{{ 'team.modal.editorial_eyebrow'|trans }} · <span class="normal-case tracking-normal">@{{ member.github }}</span></span>
+            <div class="{{ bar }} {{ css({
+                display: {base: 'none', sm: 'flex'},
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                fontFamily: 'mono',
+                fontSize: '[0.6875rem]',
+                textTransform: 'uppercase',
+                letterSpacing: 'widest',
+                color: 'muted',
+                borderBottomWidth: '1px',
+            }) }}">
+                <span class="{{ css({fontWeight: 'bold', color: 'accent'}) }}">{{ 'team.modal.editorial_eyebrow'|trans }} · <span class="{{ css({textTransform: 'none', letterSpacing: 'normal'}) }}">@{{ member.github }}</span></span>
                 <button
                     type="button"
                     data-action="click->member-modal#close"
-                    class="normal-case font-mono text-xs bg-ink/5 border border-ink/15 rounded px-1.5 py-0.5 text-muted hover:bg-ink/10 hover:text-ink transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="{{ focus_ring }} {{ css({
+                        px: '1.5',
+                        py: '0.5',
+                        fontFamily: 'mono',
+                        fontSize: 'xs',
+                        lineHeight: 'xs',
+                        textTransform: 'none',
+                        color: {base: 'muted', _hover: 'ink'},
+                        bgColor: {base: 'ink/5', _hover: 'ink/10'},
+                        borderWidth: '1px',
+                        borderColor: 'ink/15',
+                        rounded: 'sm',
+                        cursor: 'pointer',
+                        transition: 'colors',
+                    }) }}"
                 >esc</button>
             </div>
 
-            <div class="grid min-h-0 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[18rem_1fr] md:grid-rows-1 md:min-h-[24rem]">
-                <div class="relative overflow-hidden h-40 md:h-auto md:min-h-[14rem]">
+            <div class="{{ css({
+                display: 'grid',
+                gridTemplateColumns: {base: 'repeat(1, minmax(0, 1fr))', md: '[18rem 1fr]'},
+                gridTemplateRows: {base: '[auto minmax(0,1fr)]', md: 'repeat(1, minmax(0, 1fr))'},
+                minH: {base: '0', md: '[24rem]'},
+            }) }}">
+                <div class="{{ css({position: 'relative', overflow: 'hidden', h: {base: '40', md: 'auto'}, minH: {md: '[14rem]'}}) }}">
                     <img
-                        class="absolute inset-0 size-full scale-120 object-cover blur-2xl"
+                        class="{{ css({
+                            position: 'absolute',
+                            inset: '0',
+                            boxSize: 'full',
+                            objectFit: 'cover',
+                            scale: '[1.2]',
+                            filter: '[blur(token(blurs.2xl))]',
+                        }) }}"
                         src="{{ asset('images/team/members/' ~ member.id.value ~ '.webp') }}"
                         alt=""
                     />
-                    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
+                    <div aria-hidden="true" class="{{ css({
+                        position: 'absolute',
+                        inset: '0',
+                        bgImage: '[linear-gradient(to top, token(colors.ink), color-mix(in oklab, token(colors.ink) 40%, transparent), transparent)]',
+                    }) }}"></div>
                     <img
-                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full max-h-[80%] max-w-[80%] shadow-lg"
+                        class="{{ css({
+                            position: 'absolute',
+                            top: '[50%]',
+                            left: '[50%]',
+                            translate: '[-50% -50%]',
+                            maxW: '[80%]',
+                            maxH: '[80%]',
+                            rounded: 'full',
+                            shadow: 'lg',
+                        }) }}"
                         src="{{ asset('images/team/members/' ~ member.id.value ~ '.webp') }}"
                         alt="{{ 'team.modal.photo_alt'|trans({name: member.fullName}) }}"
                     />
                     {% if member.nickName %}
-                        <div class="absolute bottom-5 left-5 right-5 text-paper">
-                            <div class="font-sans italic text-paper/80 text-sm">“{{ member.nickName }}”</div>
+                        <div class="{{ css({position: 'absolute', bottom: '5', left: '5', right: '5', color: 'paper'}) }}">
+                            <div class="{{ css({fontFamily: 'sans', fontSize: 'sm', fontStyle: 'italic', lineHeight: 'sm', color: 'paper/80'}) }}">“{{ member.nickName }}”</div>
                         </div>
                     {% endif %}
                 </div>
 
-                <div class="p-6 sm:p-8 grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto]">
+                <div class="{{ css({
+                    display: 'grid',
+                    gridTemplateRows: '[auto minmax(0,1fr) auto]',
+                    minH: '0',
+                    p: {base: '6', sm: '8'},
+                }) }}">
                     <div>
                         <h2
                             id="modal-title-{{ member.id.value }}"
-                            class="mt-2 font-sans font-medium italic text-3xl sm:text-5xl tracking-tight text-ink leading-[0.95]"
+                            class="{{ css({
+                                mt: '2',
+                                fontFamily: 'sans',
+                                fontSize: {base: '3xl', sm: '5xl'},
+                                fontWeight: 'medium',
+                                fontStyle: 'italic',
+                                lineHeight: '[0.95]',
+                                letterSpacing: 'tight',
+                                color: 'ink',
+                            }) }}"
                         >{{ member.fullName }}</h2>
-                        <div class="mt-3 font-mono text-xs text-muted"><span class="text-ink">@{{ member.github }}</span></div>
+                        <div class="{{ css({mt: '3', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', color: 'muted'}) }}"><span class="{{ css({color: 'ink'}) }}">@{{ member.github }}</span></div>
 
-                        <div class="rule-dotted my-5"></div>
+                        <div class="rule-dotted {{ css({my: '5'}) }}"></div>
                     </div>
 
                     <div
                         id="modal-description-{{ member.id.value }}"
-                        class="overflow-y-auto scroll-fade font-article text-[0.96875rem] leading-[1.75] text-ink-soft text-pretty space-y-4"
+                        class="scroll-fade {{ css({
+                            overflowY: 'auto',
+                            spaceY: '4',
+                            fontFamily: 'article',
+                            fontSize: '[0.96875rem]',
+                            lineHeight: '[1.75]',
+                            textWrap: '[pretty]',
+                            color: 'ink.soft',
+                        }) }}"
                     >
                         {% for paragraph in ('team.bio.' ~ member.id.value)|trans|split('\n\n') %}
                             <p>{{ paragraph|trim }}</p>
@@ -75,15 +221,29 @@
                     </div>
 
                     <div>
-                        <div class="rule-dotted my-5"></div>
+                        <div class="rule-dotted {{ css({my: '5'}) }}"></div>
 
-                        <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="{{ css({display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.5'}) }}">
                             {% if member.badges|length > 0 %}
-                                <ul role="list" class="contents list-none p-0 m-0">
+                                <ul role="list" class="{{ list }}">
                                     {% for badge in member.badges %}
-                                        <li class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-ink/20 bg-paper-shade/60 text-ink-soft font-mono text-[0.6875rem] font-medium">
+                                        <li class="{{ css({
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '1.5',
+                                            px: '2.5',
+                                            py: '1',
+                                            fontFamily: 'mono',
+                                            fontSize: '[0.6875rem]',
+                                            fontWeight: 'medium',
+                                            color: 'ink.soft',
+                                            bgColor: 'paper.shade/60',
+                                            borderWidth: '1px',
+                                            borderColor: 'ink/20',
+                                            rounded: 'full',
+                                        }) }}">
                                             {% if badge.uxIcon %}
-                                                <twig:ux:icon name="{{ badge.uxIcon }}" aria-label="{{ badge.uxIconLabel }}" class="size-3.5" />
+                                                <twig:ux:icon name="{{ badge.uxIcon }}" aria-label="{{ badge.uxIconLabel }}" class="{{ css({boxSize: '3.5'}) }}" />
                                             {% endif %}
                                             {{ badge.text }}
                                         </li>
@@ -92,7 +252,7 @@
                             {% endif %}
 
                             {% if member.socialNetworks|length > 0 %}
-                                <ul role="list" class="contents list-none p-0 m-0">
+                                <ul role="list" class="{{ list }}">
                                     {% for socialNetwork in member.socialNetworks %}
                                         <li>
                                             <a
@@ -100,9 +260,22 @@
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 aria-label="{{ socialNetwork.uxIconLabel }} {{ 'common.opens_new_tab'|trans }}"
-                                                class="inline-flex items-center justify-center size-7 rounded-full bg-ink/[0.06] outline outline-2 outline-transparent hover:outline-accent transition-[outline-color]"
+                                                class="{{ css({
+                                                    display: 'inline-flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    boxSize: '7',
+                                                    bgColor: 'ink/6',
+                                                    rounded: 'full',
+                                                    outlineStyle: 'solid',
+                                                    outlineWidth: '[2px]',
+                                                    outlineColor: {base: 'transparent', _hover: 'accent'},
+                                                    transitionProperty: '[outline-color]',
+                                                    transitionTimingFunction: 'default',
+                                                    transitionDuration: 'fast',
+                                                }) }}"
                                             >
-                                                <twig:ux:icon name="{{ socialNetwork.uxIcon }}" aria-hidden="true" class="size-3.5" />
+                                                <twig:ux:icon name="{{ socialNetwork.uxIcon }}" aria-hidden="true" class="{{ css({boxSize: '3.5'}) }}" />
                                             </a>
                                         </li>
                                     {% endfor %}
@@ -113,22 +286,28 @@
                 </div>
             </div>
 
-            <div class="px-4 sm:px-6 h-14 border-t border-ink/10 bg-paper-shade/40 flex items-center justify-end gap-2">
+            <div class="{{ bar }} {{ css({
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '2',
+                borderTopWidth: '1px',
+            }) }}">
                 <button
                     type="button"
                     data-action="click->member-modal#prev"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-ink/20 font-mono text-xs uppercase tracking-widest text-ink-soft hover:bg-ink hover:text-paper hover:border-ink transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="{{ nav_button }} {{ focus_ring }}"
                 >
-                    <twig:ux:icon name="mdi:chevron-left" aria-hidden="true" class="size-3" />
+                    <twig:ux:icon name="mdi:chevron-left" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />
                     {{ 'team.modal.prev'|trans }}
                 </button>
                 <button
                     type="button"
                     data-action="click->member-modal#next"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-ink/20 font-mono text-xs uppercase tracking-widest text-ink-soft hover:bg-ink hover:text-paper hover:border-ink transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="{{ nav_button }} {{ focus_ring }}"
                 >
                     {{ 'team.modal.next'|trans }}
-                    <twig:ux:icon name="mdi:chevron-right" aria-hidden="true" class="size-3" />
+                    <twig:ux:icon name="mdi:chevron-right" aria-hidden="true" class="{{ css({boxSize: '3'}) }}" />
                 </button>
             </div>
         </div>

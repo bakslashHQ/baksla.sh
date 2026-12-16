@@ -1,34 +1,98 @@
+{% set nav_link = css({
+    flexShrink: '0',
+    fontFamily: 'mono',
+    fontSize: 'xs',
+    lineHeight: 'xs',
+    textTransform: 'uppercase',
+    letterSpacing: 'widest',
+    color: {base: 'ink.soft', _hover: 'accent'},
+    transition: 'colors',
+    _focus: {outline: 'none'},
+    _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+}) %}
 <nav
     aria-label="{{ 'blog.article.nav_label'|trans }}"
     inert
     data-controller="article-nav"
     data-article-nav-reading-time-value="{{ article.readingTime }}"
-    class="fixed top-16 sm:top-20 left-0 right-0 z-40 opacity-0 -translate-y-3 transition-all duration-300 ease-out bg-paper/90 backdrop-blur-md border-b border-ink/10"
+    class="{{ css({
+        position: 'fixed',
+        top: {base: '16', sm: '20'},
+        left: '0',
+        right: '0',
+        zIndex: '40',
+        bgColor: 'paper/90',
+        backdropFilter: '[blur(token(blurs.md))]',
+        borderBottomWidth: '1px',
+        borderColor: 'ink/10',
+        transition: 'all',
+        transitionDuration: 'slow',
+        transitionTimingFunction: 'out',
+        '&[inert]': {opacity: '0', translate: '[0 -0.75rem]'},
+    }) }}"
 >
-    <div class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4 py-3 flex items-center gap-3 sm:gap-4">
+    <div class="{{ css({
+        display: 'flex',
+        alignItems: 'center',
+        gap: {base: '3', sm: '4'},
+        w: 'full',
+        maxW: 'breakpoint-xl',
+        mx: 'auto',
+        px: {base: '4', sm: '8', xl: '4'},
+        py: '3',
+    }) }}">
         <a
             href="{{ path('app_blog') }}"
-            class="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-accent no-underline shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-full"
+            class="group {{ nav_link }} {{ css({display: 'inline-flex', alignItems: 'center', gap: '2', textDecoration: 'none', rounded: 'full'}) }}"
         >
-            <span aria-hidden="true" class="inline-flex items-center justify-center size-7 rounded-full border border-ink/20 group-hover:border-accent group-hover:text-accent transition-colors">
-                <twig:ux:icon name="mdi:arrow-left" class="size-3" />
+            <span aria-hidden="true" class="{{ css({
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxSize: '7',
+                borderWidth: '1px',
+                borderColor: 'ink/20',
+                rounded: 'full',
+                transition: 'colors',
+                _groupHover: {color: 'accent', borderColor: 'accent'},
+            }) }}">
+                <twig:ux:icon name="mdi:arrow-left" class="{{ css({boxSize: '3'}) }}" />
             </span>
-            <span class="sr-only sm:not-sr-only sm:inline">{{ 'blog.label'|trans }}</span>
+            <span class="{{ css({srOnly: {base: true, sm: false}, display: {sm: 'inline'}}) }}">{{ 'blog.label'|trans }}</span>
         </a>
-        <span aria-hidden="true" class="h-6 w-px bg-ink/15 hidden sm:block shrink-0"></span>
-        <div class="flex-1 min-w-0 flex items-baseline gap-3">
-            <p aria-hidden="true" class="m-0 font-sans font-semibold tracking-tight text-base sm:text-lg text-ink truncate">{{ article.title }}</p>
+        <span aria-hidden="true" class="{{ css({display: {base: 'none', sm: 'block'}, flexShrink: '0', h: '6', w: '[1px]', bgColor: 'ink/15'}) }}"></span>
+        <div class="{{ css({display: 'flex', flex: '1', alignItems: 'baseline', gap: '3', minW: '0'}) }}">
+            <p aria-hidden="true" class="{{ css({
+                m: '0',
+                truncate: true,
+                fontFamily: 'sans',
+                fontSize: {base: 'md', sm: 'lg'},
+                fontWeight: 'semibold',
+                lineHeight: {base: 'md', sm: 'lg'},
+                letterSpacing: 'tight',
+                color: 'ink',
+            }) }}">{{ article.title }}</p>
         </div>
         <span
             aria-hidden="true"
             data-article-nav-target="readout"
-            class="hidden lg:inline font-mono text-xs uppercase tracking-widest text-muted shrink-0 tabular-nums"
+            class="{{ css({
+                display: {base: 'none', lg: 'inline'},
+                flexShrink: '0',
+                fontFamily: 'mono',
+                fontSize: 'xs',
+                lineHeight: 'xs',
+                fontVariantNumeric: 'tabular-nums',
+                textTransform: 'uppercase',
+                letterSpacing: 'widest',
+                color: 'muted',
+            }) }}"
         >0% · {{ article.readingTime }} min</span>
         <button
             type="button"
             data-action="article-nav#scrollToTop"
             aria-label="{{ 'blog.article.scroll_to_top'|trans }}"
-            class="font-mono text-xs uppercase tracking-widest text-ink-soft hover:text-accent shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-sm"
+            class="{{ nav_link }} {{ css({rounded: 'sm'}) }}"
         >{{ 'blog.article.top'|trans }} <span aria-hidden="true">↑</span></button>
     </div>
 </nav>

@@ -1,23 +1,48 @@
-<div data-test-review-comment class="px-5 py-4 font-article">
+<div data-test-review-comment class="{{ css({px: '5', py: '4', fontFamily: 'article'}) }}">
     <button
         type="button"
         data-open-member-modal="{{ member.id.value }}"
-        class="flex items-center gap-3 w-full text-left cursor-pointer group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="group {{ css({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '3',
+            w: 'full',
+            textAlign: 'left',
+            cursor: 'pointer',
+            rounded: 'lg',
+            _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+        }) }}"
     >
         <img
-            class="shrink-0 size-9 rounded-full bg-paper-shade object-cover transition-shadow group-hover:ring-2 group-hover:ring-paper group-hover:shadow-[0_0_0_4px_var(--color-accent)]"
+            class="{{ css({
+                flexShrink: '0',
+                boxSize: '9',
+                rounded: 'full',
+                bgColor: 'paper.shade',
+                objectFit: 'cover',
+                transition: 'shadow',
+                _groupHover: {shadow: '[0 0 0 2px token(colors.paper), 0 0 0 4px token(colors.accent)]'},
+            }) }}"
             src="{{ asset('images/team/members/' ~ member.id.value ~ '.webp') }}"
             alt=""
             loading="lazy"
             width="36"
             height="36"
         />
-        <span class="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span data-test-review-comment-reviewer class="font-sans font-semibold text-ink group-hover:text-accent group-hover:underline underline-offset-4 transition-colors text-[0.9375rem]">{{ member.fullName }}</span>
-            <span class="font-mono text-[0.6875rem] text-muted">@{{ member.github }}</span>
+        <span class="{{ css({minW: '0', display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: '2', rowGap: '1'}) }}">
+            <span data-test-review-comment-reviewer class="{{ css({
+                fontFamily: 'sans',
+                fontSize: '[0.9375rem]',
+                fontWeight: 'semibold',
+                color: 'ink',
+                textUnderlineOffset: '[4px]',
+                transition: 'colors',
+                _groupHover: {color: 'accent', textDecoration: 'underline'},
+            }) }}">{{ member.fullName }}</span>
+            <span class="{{ css({fontFamily: 'mono', fontSize: '[0.6875rem]', color: 'muted'}) }}">@{{ member.github }}</span>
         </span>
     </button>
-    <p class="mt-1.5 ml-12 font-article text-[0.9375rem] leading-relaxed text-ink-soft">
+    <p class="{{ css({mt: '1.5', ml: '12', fontFamily: 'article', fontSize: '[0.9375rem]', lineHeight: 'relaxed', color: 'ink.soft'}) }}">
         {% block content %}{% endblock %}
     </p>
 </div>

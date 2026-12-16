@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app.request.locale }}" class="scroll-pt-[10rem]">
+<html lang="{{ app.request.locale }}" class="{{ css({scrollPaddingTop: '[10rem]'}) }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,19 +50,19 @@
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
         <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}">
     </head>
-    <body class="bg-paper min-h-screen flex flex-col">
+    <body class="{{ css({display: 'flex', flexDirection: 'column', minH: '[100vh]', bgColor: 'paper'}) }}">
         {% if ga_measurement_id %}
             <div data-controller="analytics" data-analytics-measurement-id-value="{{ ga_measurement_id }}" data-analytics-app-name-value="{{ ga_app_name }}"></div>
         {% endif %}
 
         {% block body %}
-            <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-slate-800 focus:underline">
+            <a href="#main-content" class="{{ css({srOnly: true, _focus: {srOnly: false, position: 'absolute', zIndex: '50', p: '4', bgColor: 'white', color: 'slate.800', textDecoration: 'underline'}}) }}">
                 {{- 'header.skip_to_content'|trans -}}
             </a>
 
             <twig:website:Navbar :switch_urls="_alternates" />
 
-            <main id="main-content" class="grow pb-20 lg:pb-32">
+            <main id="main-content" class="{{ css({flexGrow: '1', pb: {base: '20', lg: '32'}}) }}">
                 {% block content %}{% endblock %}
             </main>
 

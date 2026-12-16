@@ -67,21 +67,21 @@ export default class extends Controller {
     this.lineTargets.forEach((line, i) => {
       this.schedule(() => {
         if (i === 0) this.clearIntro();
-        line.classList.remove('hidden');
+        line.hidden = false;
         this.countUp(this.numberTargets[i]);
       }, REVEAL_INTERVAL_MS * i);
     });
 
     // Finale appears after the last count-up settles.
-    this.schedule(() => this.finaleTarget.classList.remove('hidden'), REVEAL_INTERVAL_MS * this.lineTargets.length + COUNT_UP_DURATION_MS);
+    this.schedule(() => (this.finaleTarget.hidden = false), REVEAL_INTERVAL_MS * this.lineTargets.length + COUNT_UP_DURATION_MS);
   }
 
   revealAllInstantly() {
     this.clearIntro();
     this.lineTargets.forEach((line) => {
-      line.classList.remove('hidden');
+      line.hidden = false;
     });
-    this.finaleTarget.classList.remove('hidden');
+    this.finaleTarget.hidden = false;
     // Server-rendered values are already the real values: no reset needed.
   }
 

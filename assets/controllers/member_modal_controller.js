@@ -1,19 +1,11 @@
 import { Controller } from '@hotwired/stimulus';
 
-const VISIBLE_CLASSES = ['opacity-100', 'scale-100'];
-
 // Opening and closing lift the modal and scale it down, while moving between members only slides sideways.
-const ENTER_CLASSES = {
-  initial: ['opacity-0', 'scale-95', 'translate-y-4'],
-  prev: ['opacity-0', '-translate-x-8'],
-  next: ['opacity-0', 'translate-x-8'],
+const LEAVE_STATES = {
+  initial: 'initial',
+  prev: 'next',
+  next: 'prev',
 };
-const LEAVE_CLASSES = {
-  initial: ENTER_CLASSES.initial,
-  prev: ENTER_CLASSES.next,
-  next: ENTER_CLASSES.prev,
-};
-const RESET_CLASSES = [...new Set([...VISIBLE_CLASSES, ...Object.values(ENTER_CLASSES).flat()])];
 const LEAVE_DURATION = 150;
 
 /**
@@ -52,16 +44,16 @@ export default class extends Controller {
   }
 
   open(direction = 'initial') {
-    this.#setState(ENTER_CLASSES[direction]);
+    this.#setState(direction);
     this.element.showModal();
 
     // Force a paint with the initial (closed) state before animating to the open state
     // so the CSS transition actually fires when chaining open() right after close().
-    requestAnimationFrame(() => this.#setState(VISIBLE_CLASSES));
+    requestAnimationFrame(() => this.#setState('visible'));
   }
 
   close() {
-    this.#setState(LEAVE_CLASSES.initial);
+    this.#setState(LEAVE_STATES.initial);
     this.timeoutClose = setTimeout(() => this.element.close(), this.#leaveDuration());
   }
 
@@ -98,7 +90,7 @@ export default class extends Controller {
 
     event.preventDefault();
     clearTimeout(this.timeoutClose);
-    this.#setState(LEAVE_CLASSES[direction]);
+    this.#setState(LEAVE_STATES[direction]);
 
     const target = document.querySelector(`dialog[data-member-modal-member-value="${memberId}"]`);
 
@@ -116,8 +108,7 @@ export default class extends Controller {
     return Math.min(transition, LEAVE_DURATION);
   }
 
-  #setState(classes) {
-    this.modalTarget.classList.remove(...RESET_CLASSES);
-    this.modalTarget.classList.add(...classes);
+  #setState(state) {
+    this.modalTarget.dataset.state = state;
   }
 }

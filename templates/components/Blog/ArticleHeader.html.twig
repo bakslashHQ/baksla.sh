@@ -1,49 +1,113 @@
 <header
     data-controller="article-header"
     data-article-header-copy-done-label-value="{{ 'blog.article.copy_link_done'|trans }}"
-    class="pb-8 border-b border-ink/15"
+    class="{{ css({pb: '8', borderBottomWidth: '1px', borderColor: 'ink/15'}) }}"
 >
     <a
         href="{{ path('app_blog') }}"
-        class="inline-flex items-center gap-2 mb-8 font-mono text-xs uppercase tracking-widest text-muted hover:text-ink no-underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-sm"
+        class="{{ css({
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '2',
+            mb: '8',
+            fontFamily: 'mono',
+            fontSize: 'xs',
+            lineHeight: 'xs',
+            letterSpacing: 'widest',
+            textTransform: 'uppercase',
+            textDecoration: 'none',
+            color: 'muted',
+            rounded: 'sm',
+            transition: 'colors',
+            _hover: {color: 'ink'},
+            _focus: {outline: 'none'},
+            _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+        }) }}"
     >
-        <twig:ux:icon name="mdi:arrow-left" class="size-3" />
+        <twig:ux:icon name="mdi:arrow-left" class="{{ css({boxSize: '3'}) }}" />
         {{ 'blog.article.back_to_blog'|trans }}
     </a>
 
-    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4 font-mono text-xs uppercase tracking-widest text-muted">
-        <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="text-accent">{{ article.publishedAt|format_date('medium') }}</time>
+    <div class="{{ css({
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'baseline',
+        columnGap: '4',
+        rowGap: '1',
+        mb: '4',
+        fontFamily: 'mono',
+        fontSize: 'xs',
+        lineHeight: 'xs',
+        letterSpacing: 'widest',
+        textTransform: 'uppercase',
+        color: 'muted',
+    }) }}">
+        <time datetime="{{ article.publishedAt|date('Y-m-d') }}" class="{{ css({color: 'accent'}) }}">{{ article.publishedAt|format_date('medium') }}</time>
         <span><span aria-hidden="true">· </span>{{ 'blog.article.reading_time'|trans({minutes: article.readingTime}) }}</span>
     </div>
 
-    <h1 class="m-0 font-sans font-bold leading-[0.92] tracking-tighter text-4xl sm:text-5xl lg:text-7xl text-ink text-balance">
+    <h1 class="{{ css({
+        m: '0',
+        fontFamily: 'sans',
+        fontSize: {base: '4xl', sm: '5xl', lg: '7xl'},
+        fontWeight: 'bold',
+        lineHeight: '[0.92]',
+        letterSpacing: 'tighter',
+        color: 'ink',
+        textWrap: 'balance',
+    }) }}">
         {{ article.title }}
     </h1>
 
-    <p class="mt-6 max-w-2xl text-base sm:text-lg italic leading-snug text-ink-soft text-pretty">
+    <p class="{{ css({
+        mt: '6',
+        maxW: '2xl',
+        fontSize: {base: 'md', sm: 'lg'},
+        fontStyle: 'italic',
+        lineHeight: 'snug',
+        color: 'ink.soft',
+        textWrap: '[pretty]',
+    }) }}">
         {{ article.description }}
     </p>
 
-    <div class="flex flex-wrap items-center gap-3 mt-8">
+    <div class="{{ css({display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '3', mt: '8'}) }}">
         <img
             src="{{ asset('images/team/members/' ~ article.author.id.value ~ '.webp') }}"
             alt=""
             loading="lazy"
-            class="size-10 rounded-full object-cover"
+            class="{{ css({boxSize: '10', objectFit: 'cover', rounded: 'full'}) }}"
         >
-        <div class="flex flex-col leading-tight">
-            <span data-test-author class="text-sm text-ink font-medium">{{ article.author.fullname }}</span>
-            <span aria-hidden="true" class="font-mono text-xs text-muted">@{{ article.author.id.value }}</span>
+        <div class="{{ css({display: 'flex', flexDirection: 'column', lineHeight: 'tight'}) }}">
+            <span data-test-author class="{{ css({fontSize: 'sm', fontWeight: 'medium', color: 'ink'}) }}">{{ article.author.fullname }}</span>
+            <span aria-hidden="true" class="{{ css({fontFamily: 'mono', fontSize: 'xs', color: 'muted'}) }}">@{{ article.author.id.value }}</span>
         </div>
-        <div class="ml-auto flex items-center gap-2">
+        <div class="{{ css({display: 'flex', alignItems: 'center', gap: '2', ml: 'auto'}) }}">
             <button
                 type="button"
                 data-action="article-header#copyLink"
                 data-article-header-target="copyButton"
-                class="px-3 py-1.5 rounded-full border border-ink/20 font-mono text-xs uppercase tracking-widest text-ink-soft hover:bg-ink hover:text-paper hover:border-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper cursor-pointer"
+                class="{{ css({
+                    px: '3',
+                    py: '1.5',
+                    fontFamily: 'mono',
+                    fontSize: 'xs',
+                    lineHeight: 'xs',
+                    letterSpacing: 'widest',
+                    textTransform: 'uppercase',
+                    color: 'ink.soft',
+                    borderWidth: '1px',
+                    borderColor: 'ink/20',
+                    rounded: 'full',
+                    cursor: 'pointer',
+                    transition: 'colors',
+                    _hover: {color: 'paper', bgColor: 'ink', borderColor: 'ink'},
+                    _focus: {outline: 'none'},
+                    _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+                }) }}"
             >
                 <span data-article-header-target="copyLabel">{{ 'blog.article.copy_link'|trans }}</span>
-                <span data-article-header-target="copyAnnounce" aria-live="polite" class="sr-only"></span>
+                <span data-article-header-target="copyAnnounce" aria-live="polite" class="{{ css({srOnly: true}) }}"></span>
             </button>
         </div>
     </div>

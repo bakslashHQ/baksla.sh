@@ -7,11 +7,11 @@
 ] %}
 
 <section id="services" aria-label="{{ 'home.products.aria_label'|trans }}">
-    <div data-controller="services" class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
+    <div data-controller="services" class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
         <twig:Home:Heading transKey="home.products.title" />
 
-        <div class="grid lg:grid-cols-3 gap-6 lg:gap-8 items-start">
-            <div role="tablist" aria-orientation="vertical" class="hidden lg:grid lg:col-span-1 gap-2">
+        <div class="{{ css({display: 'grid', gridTemplateColumns: {lg: 'repeat(3, minmax(0, 1fr))'}, alignItems: 'start', gap: {base: '6', lg: '8'}}) }}">
+            <div role="tablist" aria-orientation="vertical" class="{{ css({display: {base: 'none', lg: 'grid'}, gridColumn: {lg: 'span 1 / span 1'}, gap: '2'}) }}">
                 {% for service in services %}
                     <button
                         type="button"
@@ -23,15 +23,48 @@
                         data-services-target="tab"
                         data-services-index-param="{{ loop.index0 }}"
                         data-action="click->services#select keydown->services#navigate"
-                        class="group w-full grid grid-cols-[auto_1fr_auto] items-center gap-3 text-left px-4 py-4 sm:py-5 border border-ink/15 rounded-lg bg-paper text-ink hover:bg-ink/5 data-[active]:bg-ink data-[active]:text-paper data-[active]:hover:bg-ink data-[active]:translate-x-1 transition-[background-color,color,transform] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                        class="group {{ css({
+                            display: 'grid',
+                            gridTemplateColumns: '[auto 1fr auto]',
+                            alignItems: 'center',
+                            gap: '3',
+                            w: 'full',
+                            px: '4',
+                            py: {base: '4', sm: '5'},
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            color: 'ink',
+                            bgColor: 'paper',
+                            borderWidth: '1px',
+                            borderColor: 'ink/15',
+                            rounded: 'lg',
+                            transitionProperty: '[background-color, color, translate]',
+                            transitionTimingFunction: 'default',
+                            transitionDuration: 'normal',
+                            _hover: {bgColor: 'ink/5'},
+                            '&[data-active]': {color: 'paper', bgColor: 'ink', translate: '[0.25rem 0]', _hover: {bgColor: 'ink'}},
+                            _focus: {outline: 'none'},
+                            _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+                        }) }}"
                     >
-                        <span aria-hidden="true" class="font-mono text-xs px-2 py-1 bg-ink/5 text-muted rounded tracking-widest group-data-[active]:bg-paper group-data-[active]:text-ink">
+                        <span aria-hidden="true" class="{{ css({
+                            px: '2',
+                            py: '1',
+                            fontFamily: 'mono',
+                            fontSize: 'xs',
+                            lineHeight: 'xs',
+                            letterSpacing: 'widest',
+                            color: 'muted',
+                            bgColor: 'ink/5',
+                            rounded: 'sm',
+                            '.group[data-active] &': {color: 'ink', bgColor: 'paper'},
+                        }) }}">
                             {{- service.tag -}}
                         </span>
-                        <span class="font-sans text-sm sm:text-base leading-tight">
+                        <span class="{{ css({fontFamily: 'sans', fontSize: {base: 'sm', sm: 'md'}, lineHeight: 'tight'}) }}">
                             {{- ('home.products.service.' ~ service.slug ~ '.title')|trans -}}
                         </span>
-                        <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 opacity-60" />
+                        <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="{{ css({boxSize: '4', opacity: '0.6'}) }}" />
                     </button>
                 {% endfor %}
             </div>
@@ -39,7 +72,19 @@
             <div
                 role="region"
                 aria-label="{{ 'home.products.panels_aria_label'|trans }}"
-                class="lg:col-span-2 -mx-4 sm:-mx-8 lg:mx-0 px-4 sm:px-8 lg:px-0 scroll-px-4 sm:scroll-px-8 lg:scroll-px-0 pb-8 lg:pb-0 flex gap-4 overflow-x-auto snap-x snap-mandatory lg:sticky lg:top-24 lg:grid lg:gap-0 lg:overflow-visible"
+                class="{{ css({
+                    position: {lg: 'sticky'},
+                    top: {lg: '24'},
+                    display: {base: 'flex', lg: 'grid'},
+                    gridColumn: {lg: 'span 2 / span 2'},
+                    gap: {base: '4', lg: '0'},
+                    mx: {base: '-4', sm: '-8', lg: '0'},
+                    px: {base: '4', sm: '8', lg: '0'},
+                    pb: {base: '8', lg: '0'},
+                    overflowX: {base: 'auto', lg: 'visible'},
+                    scrollSnapType: '[x mandatory]',
+                    scrollPaddingX: {base: '4', sm: '8', lg: '0'},
+                }) }}"
             >
                 {% for service in services %}
                     <div
@@ -49,54 +94,110 @@
                         tabindex="0"
                         data-services-target="panel"
                         {% if loop.first %}data-active{% endif %}
-                        class="shrink-0 w-4/5 {{ loop.first ? 'snap-start' : (loop.last ? 'snap-end' : 'snap-center') }} lg:w-auto lg:shrink lg:col-start-1 lg:row-start-1 lg:self-start lg:invisible lg:data-[active]:visible border border-ink/15 rounded-2xl overflow-hidden bg-paper shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                        class="{{ css({
+                            gridColumnStart: {lg: '1'},
+                            gridRowStart: {lg: '1'},
+                            alignSelf: {lg: 'start'},
+                            flexShrink: {base: '0', lg: '1'},
+                            w: {base: '4/5', lg: 'auto'},
+                            overflow: 'hidden',
+                            visibility: {lg: 'hidden'},
+                            bgColor: 'paper',
+                            borderWidth: '1px',
+                            borderColor: 'ink/15',
+                            rounded: '2xl',
+                            shadow: 'lg',
+                            '&[data-active]': {visibility: {lg: 'visible'}},
+                            _focus: {outline: 'none'},
+                            _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+                        }) }} {% if loop.first %}{{ css({scrollSnapAlign: 'start'}) }}{% elseif loop.last %}{{ css({scrollSnapAlign: 'end'}) }}{% else %}{{ css({scrollSnapAlign: 'center'}) }}{% endif %}"
                     >
-                        <div class="flex items-center justify-between gap-3 px-5 py-3 bg-ink text-paper font-mono text-xs">
-                            <div aria-hidden="true" class="flex items-center gap-2">
-                                <span class="size-2.5 rounded-full bg-red-400"></span>
-                                <span class="size-2.5 rounded-full bg-yellow-400"></span>
-                                <span class="size-2.5 rounded-full bg-green-400"></span>
-                                <span class="ml-3 opacity-70"><span class="hidden sm:inline">~/services/</span>{{ service.tag|lower }}.md</span>
+                        <div class="{{ css({
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '3',
+                            px: '5',
+                            py: '3',
+                            fontFamily: 'mono',
+                            fontSize: 'xs',
+                            lineHeight: 'xs',
+                            color: 'paper',
+                            bgColor: 'ink',
+                        }) }}">
+                            <div aria-hidden="true" class="{{ css({display: 'flex', alignItems: 'center', gap: '2'}) }}">
+                                <span class="{{ css({boxSize: '2.5', rounded: 'full', bgColor: 'red.400'}) }}"></span>
+                                <span class="{{ css({boxSize: '2.5', rounded: 'full', bgColor: 'yellow.400'}) }}"></span>
+                                <span class="{{ css({boxSize: '2.5', rounded: 'full', bgColor: 'green.400'}) }}"></span>
+                                <span class="{{ css({ml: '3', opacity: '0.7'}) }}"><span class="{{ css({display: {base: 'none', sm: 'inline'}}) }}">~/services/</span>{{ service.tag|lower }}.md</span>
                             </div>
-                            <span class="opacity-60">[{{ ('home.products.product.tag.' ~ service.kind)|trans }}]</span>
+                            <span class="{{ css({opacity: '0.6'}) }}">[{{ ('home.products.product.tag.' ~ service.kind)|trans }}]</span>
                         </div>
 
-                        <div class="p-4 sm:p-10 lg:p-12">
-                            <div class="font-mono text-xs uppercase tracking-widest text-accent mt-2 sm:mt-0 mb-3">
+                        <div class="{{ css({p: {base: '4', sm: '10', lg: '12'}}) }}">
+                            <div class="{{ css({mt: {base: '2', sm: '0'}, mb: '3', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', letterSpacing: 'widest', textTransform: 'uppercase', color: 'accent'}) }}">
                                 {{ ('home.products.product.tag.' ~ service.kind)|trans }}
                             </div>
-                            <h3 class="font-sans font-medium text-2xl sm:text-3xl lg:text-4xl m-0 leading-tight">
+                            <h3 class="{{ css({
+                                m: '0',
+                                fontFamily: 'sans',
+                                fontSize: {base: '2xl', sm: '3xl', lg: '4xl'},
+                                fontWeight: 'medium',
+                                lineHeight: 'tight',
+                            }) }}">
                                 {{- ('home.products.service.' ~ service.slug ~ '.title')|trans -}}
                             </h3>
-                            <p class="sm:mt-4 mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
+                            <p class="{{ css({maxW: 'xl', mt: {base: '6', sm: '4'}, fontSize: {base: 'sm', sm: 'md'}, lineHeight: 'relaxed', color: 'ink.soft'}) }}">
                                 {{- ('home.products.service.' ~ service.slug ~ '.summary')|trans -}}
                             </p>
                             {% if service.slug == 'architecture' %}
-                                <p class="sm:mt-2 mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
+                                <p class="{{ css({maxW: 'xl', mt: {base: '4', sm: '2'}, fontSize: {base: 'sm', sm: 'md'}, lineHeight: 'relaxed', color: 'ink.soft'}) }}">
                                     {{- ('home.products.service.architecture.detail')|trans -}}
                                 </p>
-                                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="{{ css({display: 'grid', gridTemplateColumns: {base: 'repeat(1, minmax(0, 1fr))', sm: 'repeat(2, minmax(0, 1fr))'}, gap: '4', mt: '6'}) }}">
                                     {% for case in ['new', 'existing'] %}
-                                        <div class="border border-ink/15 rounded-lg p-3 sm:p-5">
-                                            <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">
+                                        <div class="{{ css({p: {base: '3', sm: '5'}, borderWidth: '1px', borderColor: 'ink/15', rounded: 'lg'}) }}">
+                                            <div class="{{ css({mb: '2', fontFamily: 'mono', fontSize: 'xs', lineHeight: 'xs', letterSpacing: 'widest', textTransform: 'uppercase', color: 'accent'}) }}">
                                                 {{- ('home.products.service.architecture.detail_' ~ case ~ '_label')|trans -}}
                                             </div>
-                                            <p class="text-sm leading-relaxed text-ink-soft m-0">
+                                            <p class="{{ css({m: '0', fontSize: 'sm', lineHeight: 'relaxed', color: 'ink.soft'}) }}">
                                                 {{- ('home.products.service.architecture.detail_' ~ case)|trans -}}
                                             </p>
                                         </div>
                                     {% endfor %}
                                 </div>
                             {% else %}
-                                <p class="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
+                                <p class="{{ css({maxW: 'xl', mt: '4', fontSize: {base: 'sm', sm: 'md'}, lineHeight: 'relaxed', color: 'ink.soft'}) }}">
                                     {{- ('home.products.service.' ~ service.slug ~ '.detail')|trans -}}
                                 </p>
                             {% endif %}
 
-                            <ul role="list" class="mt-8 list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <ul role="list" class="{{ css({
+                                display: 'grid',
+                                gridTemplateColumns: {base: 'repeat(1, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))'},
+                                gap: '3',
+                                mt: '8',
+                                mx: '0',
+                                mb: '0',
+                                p: '0',
+                                listStyle: 'none',
+                            }) }}">
                                 {% for i in 1..3 %}
-                                    <li class="flex items-center gap-2 border border-ink/15 px-3 py-3 rounded font-mono text-xs text-ink-soft">
-                                        <span aria-hidden="true" class="size-1.5 rounded-full bg-accent shrink-0"></span>
+                                    <li class="{{ css({
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '2',
+                                        px: '3',
+                                        py: '3',
+                                        fontFamily: 'mono',
+                                        fontSize: 'xs',
+                                        lineHeight: 'xs',
+                                        color: 'ink.soft',
+                                        borderWidth: '1px',
+                                        borderColor: 'ink/15',
+                                        rounded: 'sm',
+                                    }) }}">
+                                        <span aria-hidden="true" class="{{ css({boxSize: '1.5', flexShrink: '0', rounded: 'full', bgColor: 'accent'}) }}"></span>
                                         {{- ('home.products.service.' ~ service.slug ~ '.bullet_' ~ i)|trans -}}
                                     </li>
                                 {% endfor %}

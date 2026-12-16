@@ -1,66 +1,133 @@
-<section aria-labelledby="kpi-heading" class="bg-paper pt-20 sm:pt-24">
-    <h2 id="kpi-heading" class="sr-only">{{ 'home.kpi.aria_label'|trans }}</h2>
-    <div data-controller="kpi-terminal" class="container max-w-screen-xl mx-auto px-4 sm:px-8 xl:px-4">
-        <div aria-hidden="true" class="bg-ink text-paper rounded-2xl overflow-hidden font-mono shadow-2xl">
-            <div class="flex items-center gap-2.5 px-5 py-4 border-b border-ink-soft bg-ink/50">
-                <span class="w-3 h-3 rounded-full bg-terminal-red"></span>
-                <span class="w-3 h-3 rounded-full bg-terminal-yellow"></span>
-                <span class="w-3 h-3 rounded-full bg-terminal-green"></span>
-                <span class="ml-4 text-terminal-mute text-sm">~/baksla.sh — 112×28</span>
+<section aria-labelledby="kpi-heading" class="{{ css({pt: {base: '20', sm: '24'}, bgColor: 'paper'}) }}">
+    <h2 id="kpi-heading" class="{{ css({srOnly: true}) }}">{{ 'home.kpi.aria_label'|trans }}</h2>
+    <div data-controller="kpi-terminal" class="{{ css({w: 'full', maxW: 'breakpoint-xl', mx: 'auto', px: {base: '4', sm: '8', xl: '4'}}) }}">
+        <div aria-hidden="true" class="{{ css({overflow: 'hidden', fontFamily: 'mono', color: 'paper', bgColor: 'ink', rounded: '2xl', shadow: '2xl'}) }}">
+            <div class="{{ css({
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2.5',
+                px: '5',
+                py: '4',
+                bgColor: 'ink/50',
+                borderBottomWidth: '1px',
+                borderColor: 'ink.soft',
+            }) }}">
+                <span class="{{ css({boxSize: '3', rounded: 'full', bgColor: 'terminal.red'}) }}"></span>
+                <span class="{{ css({boxSize: '3', rounded: 'full', bgColor: 'terminal.yellow'}) }}"></span>
+                <span class="{{ css({boxSize: '3', rounded: 'full', bgColor: 'terminal.green'}) }}"></span>
+                <span class="{{ css({ml: '4', fontSize: 'sm', lineHeight: 'sm', color: 'terminal.mute'}) }}">~/baksla.sh — 112×28</span>
             </div>
 
-            <div class="p-6 sm:p-8 text-base sm:text-xl leading-loose">
+            <div class="{{ css({p: {base: '6', sm: '8'}, fontSize: {base: 'md', sm: 'xl'}, lineHeight: 'loose'}) }}">
                 <div>
-                    <span class="text-terminal-prompt">$</span>
+                    <span class="{{ css({color: 'terminal.prompt'}) }}">$</span>
                     ./baksla.sh stats
-                    <span class="text-terminal-flag hidden md:inline-block">--year {{ 'now'|date('Y') }}</span>
+                    <span class="{{ css({display: {base: 'none', md: 'inline-block'}, color: 'terminal.flag'}) }}">--year {{ 'now'|date('Y') }}</span>
                     <span
                         data-kpi-terminal-target="promptCursor"
-                        class="inline-block w-2 h-5 sm:w-2.5 sm:h-6 bg-paper align-text-bottom animate-blink"
+                        class="{{ css({
+                            display: 'inline-block',
+                            w: {base: '2', sm: '2.5'},
+                            h: {base: '5', sm: '6'},
+                            verticalAlign: 'text-bottom',
+                            bgColor: 'paper',
+                            animation: 'blink',
+                        }) }}"
                     ></span>
                 </div>
 
                 {% for kpi in this.kpis %}
-                    <div data-kpi-terminal-target="line" class="hidden mt-2 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                        <twig:ux:icon name="mdi:check" aria-hidden="true" class="size-5 text-terminal-prompt self-center" />
+                    <div data-kpi-terminal-target="line" hidden class="{{ css({
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'baseline',
+                        columnGap: '3.5',
+                        rowGap: '1',
+                        mt: '2',
+                    }) }}">
+                        <twig:ux:icon name="mdi:check" aria-hidden="true" class="{{ css({alignSelf: 'center', boxSize: '5', color: 'terminal.prompt'}) }}" />
                         <span
                             data-kpi-terminal-target="number"
                             data-value="{{ kpi.value }}"
                             data-suffix="{{ kpi.suffix }}"
-                            class="min-w-12 md:min-w-20 text-terminal-number font-bold text-2xl sm:text-3xl tracking-tight"
+                            class="{{ css({
+                                minW: {base: '12', md: '20'},
+                                fontSize: {base: '2xl', sm: '3xl'},
+                                fontWeight: 'bold',
+                                lineHeight: {base: '2xl', sm: '3xl'},
+                                letterSpacing: 'tight',
+                                color: 'terminal.number',
+                            }) }}"
                         >{{ kpi.value }}{{ kpi.suffix }}</span>
-                        <span class="text-terminal-label font-medium">{{ kpi.label|trans }}</span>
-                        <span class="text-terminal-mute text-sm sm:text-base font-sans hidden md:block"># {{ kpi.hint|trans }}</span>
+                        <span class="{{ css({fontWeight: 'medium', color: 'terminal.label'}) }}">{{ kpi.label|trans }}</span>
+                        <span class="{{ css({
+                            display: {base: 'none', md: 'block'},
+                            fontFamily: 'sans',
+                            fontSize: {base: 'sm', sm: 'md'},
+                            lineHeight: {base: 'sm', sm: 'md'},
+                            color: 'terminal.mute',
+                        }) }}"># {{ kpi.hint|trans }}</span>
                     </div>
                 {% endfor %}
 
-                <div data-kpi-terminal-target="finale" class="hidden">
-                    <div class="mt-4 text-terminal-mute text-base">
+                <div data-kpi-terminal-target="finale" hidden>
+                    <div class="{{ css({mt: '4', fontSize: 'md', lineHeight: 'md', color: 'terminal.mute'}) }}">
                         {{ 'home.kpi.done'|trans }}.
                     </div>
                 </div>
             </div>
         </div>
 
-        <ul class="sr-only">
+        <ul class="{{ css({srOnly: true}) }}">
             {% for kpi in this.kpis %}
                 <li>{{ kpi.value }}{{ kpi.suffix }} {{ kpi.label|trans }} — {{ kpi.hint|trans }}</li>
             {% endfor %}
         </ul>
 
-        <div data-kpi-terminal-target="runArea" class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+        <div data-kpi-terminal-target="runArea" class="{{ css({
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: {base: 'center', lg: 'start'},
+            gap: '3',
+            mt: '8',
+        }) }}">
             <button
                 type="button"
                 data-action="kpi-terminal#run"
                 aria-label="{{ 'home.kpi.run_aria_label'|trans }}"
-                class="inline-flex items-center gap-2 bg-ink text-paper font-mono text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-accent transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper cursor-pointer"
+                class="{{ css({
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '2',
+                    px: '5',
+                    py: '2.5',
+                    fontFamily: 'mono',
+                    fontSize: 'sm',
+                    fontWeight: 'semibold',
+                    lineHeight: 'sm',
+                    color: 'paper',
+                    bgColor: {base: 'ink', _hover: 'accent'},
+                    rounded: 'full',
+                    cursor: 'pointer',
+                    transition: 'colors',
+                    transitionDuration: 'normal',
+                    _focus: {outline: 'none'},
+                    _focusVisible: {outline: '[2px solid token(colors.accent)]', outlineOffset: '[2px]'},
+                }) }}"
             >
-                <twig:ux:icon name="mdi:play" aria-hidden="true" class="size-4" />
+                <twig:ux:icon name="mdi:play" aria-hidden="true" class="{{ css({boxSize: '4'}) }}" />
                 {{ 'home.kpi.run'|trans }}
             </button>
-            <span data-kpi-terminal-target="runHint" class="hidden lg:inline text-ink-soft text-sm font-mono">
+            <span data-kpi-terminal-target="runHint" class="{{ css({
+                display: {base: 'none', lg: 'inline'},
+                fontFamily: 'mono',
+                fontSize: 'sm',
+                lineHeight: 'sm',
+                color: 'ink.soft',
+            }) }}">
                 {{ 'home.kpi.run_hint'|trans }}
-                <twig:ux:icon name="mdi:keyboard-return" aria-hidden="true" class="inline size-4 align-middle" />
+                <twig:ux:icon name="mdi:keyboard-return" aria-hidden="true" class="{{ css({display: 'inline', boxSize: '4', verticalAlign: 'middle'}) }}" />
             </span>
         </div>
     </div>

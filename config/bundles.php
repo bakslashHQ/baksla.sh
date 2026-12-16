@@ -14,4 +14,5 @@ return [
     Sensiolabs\MinifyBundle\SensiolabsMinifyBundle::class => ['all' => true],
     Symfony\Reprise\RepriseBundle::class => ['all' => true],
     Bakslash\StaticSiteBundle\BakslashStaticSiteBundle::class => ['all' => true],
+    Symfony\UX\Css\UXCssBundle::class => ['all' => true],
 ];

@@ -8361,6 +8361,162 @@
                     "aliases": []
                 }
             },
+            "ux_css": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "default_tokens": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    null,
+                                    "panda"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": null,
+                        "description": "\"panda\" adds the default tokens of Panda CSS under the tokens of the project."
+                    },
+                    "tokens": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable"
+                        },
+                        "description": "Raw values, grouped by category: colors, spacing, sizes, radii, fontSizes, fontWeights, lineHeights, letterSpacings, fonts, shadows, borders, borderWidths, blurs, zIndex, opacity, cursor, aspectRatios, gradients, assets, animations, containerNames, durations, easings."
+                    },
+                    "semantic_tokens": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable"
+                        },
+                        "description": "References to other tokens, like \"{colors.blue.500}\". A value with a \"base\" key changes with the conditions it lists."
+                    },
+                    "conditions": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable"
+                        },
+                        "description": "Added to Panda's default conditions, or replacing the one with the same name. A selector with \"&\", or an at-rule."
+                    },
+                    "breakpoints": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "Minimum widths, replacing Panda's default breakpoints."
+                    },
+                    "utilities": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/object_null",
+                            "properties": {
+                                "class_name": {
+                                    "$ref": "#/$defs/types/string_null",
+                                    "description": "The start of the class names, like \"stg\" for \"stg_auto\"."
+                                },
+                                "values": {
+                                    "$ref": "#/$defs/types/variable",
+                                    "description": "The values it accepts: a token category, like \"spacing\", a list of values, or a map of names to CSS values."
+                                }
+                            },
+                            "additionalProperties": false
+                        },
+                        "description": "Properties that css() does not know. One with the name of a default property is merged into it."
+                    },
+                    "strict_tokens": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Only accept tokens for properties bound to a token category; raw values must be written between brackets."
+                    },
+                    "strict_property_values": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": true,
+                        "description": "Only accept the keywords of a property whose grammar is made of keywords."
+                    },
+                    "preflight": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "scope": {
+                                        "$ref": "#/$defs/types/string_null",
+                                        "description": "A selector, like \".reset\": the reset only applies to what it matches."
+                                    },
+                                    "level": {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    "parent",
+                                                    "element"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ],
+                                        "description": "\"parent\" writes the reset for the elements inside the scope, \"element\" for the elements that have it. \"parent\" when not set."
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        },
+                        "description": "Write a CSS reset in the \"reset\" layer. Use \"scope\" to limit it to a part of the page, and \"level\" to choose between the parent of the elements (\"parent\") or the elements themselves (\"element\")."
+                    },
+                    "static_css": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "css": {
+                                "$ref": "#/$defs/types/array_null",
+                                "items": {
+                                    "$ref": "#/$defs/types/object_null",
+                                    "properties": {
+                                        "properties": {
+                                            "$ref": "#/$defs/types/object_null",
+                                            "additionalProperties": {
+                                                "$ref": "#/$defs/types/variable"
+                                            },
+                                            "description": "The values of each property, or \"*\" for every value it declares."
+                                        },
+                                        "conditions": {
+                                            "$ref": "#/$defs/types/array_null",
+                                            "items": {
+                                                "$ref": "#/$defs/types/scalar"
+                                            },
+                                            "description": "Conditions and breakpoints each value is also written for."
+                                        },
+                                        "responsive": {
+                                            "$ref": "#/$defs/types/boolean",
+                                            "default": false,
+                                            "description": "Also write each value for every breakpoint."
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                }
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "css": []
+                        },
+                        "description": "Values to write in the stylesheet even when no template uses them as is, for css() calls with dynamic values."
+                    }
+                },
+                "additionalProperties": false
+            },
             "ux_icons": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -8812,6 +8968,9 @@
         "type_info": {
             "$ref": "#/$defs/nodes/type_info"
         },
+        "ux_css": {
+            "$ref": "#/$defs/nodes/ux_css"
+        },
         "ux_icons": {
             "$ref": "#/$defs/nodes/ux_icons"
         },
@@ -8886,6 +9045,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "ux_css": {
+                    "$ref": "#/$defs/nodes/ux_css"
                 },
                 "ux_icons": {
                     "$ref": "#/$defs/nodes/ux_icons"
@@ -8962,6 +9124,9 @@
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
                 },
+                "ux_css": {
+                    "$ref": "#/$defs/nodes/ux_css"
+                },
                 "ux_icons": {
                     "$ref": "#/$defs/nodes/ux_icons"
                 },
@@ -9035,6 +9200,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "ux_css": {
+                    "$ref": "#/$defs/nodes/ux_css"
                 },
                 "ux_icons": {
                     "$ref": "#/$defs/nodes/ux_icons"
