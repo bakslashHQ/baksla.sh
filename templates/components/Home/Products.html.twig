@@ -62,30 +62,9 @@
                             <h3 class="font-sans font-medium text-2xl sm:text-3xl lg:text-4xl m-0 leading-tight">
                                 {{- ('home.products.service.' ~ service.value ~ '.title')|trans -}}
                             </h3>
-                            <p class="sm:mt-4 mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
-                                {{- ('home.products.service.' ~ service.value ~ '.summary')|trans -}}
+                            <p class="mt-6 sm:mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-ink-soft">
+                                {{- ('services.' ~ service.value ~ '.lead')|trans -}}
                             </p>
-                            {% if service.value == 'audit' %}
-                                <p class="sm:mt-2 mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
-                                    {{- ('home.products.service.audit.detail')|trans -}}
-                                </p>
-                                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    {% for case in ['new', 'existing'] %}
-                                        <div class="border border-ink/15 rounded-lg p-3 sm:p-5">
-                                            <div class="font-mono text-xs uppercase tracking-widest text-accent mb-2">
-                                                {{- ('home.products.service.audit.detail_' ~ case ~ '_label')|trans -}}
-                                            </div>
-                                            <p class="text-sm leading-relaxed text-ink-soft m-0">
-                                                {{- ('home.products.service.audit.detail_' ~ case)|trans -}}
-                                            </p>
-                                        </div>
-                                    {% endfor %}
-                                </div>
-                            {% else %}
-                                <p class="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ink-soft">
-                                    {{- ('home.products.service.' ~ service.value ~ '.detail')|trans -}}
-                                </p>
-                            {% endif %}
 
                             <ul role="list" class="mt-8 list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 {% for i in 1..3 %}
@@ -96,10 +75,10 @@
                                 {% endfor %}
                             </ul>
 
-                            <a href="{{ path(service.routeName) }}" data-test-service-link class="group mt-8 inline-flex items-center gap-2 font-mono text-sm text-accent no-underline hover:underline underline-offset-4">
+                            <a href="{{ path(service.routeName) }}" data-test-service-link class="group mt-10 inline-flex items-center gap-2.5 px-6 py-4 rounded-full border border-ink bg-ink text-paper font-mono text-sm sm:text-base font-medium no-underline transition duration-200 hover:bg-accent hover:border-accent hover:text-white hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
                                 {{- 'services.read_more'|trans -}}
                                 <span class="sr-only">: {{ ('home.products.service.' ~ service.value ~ '.title')|trans }}</span>
-                                <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 group-hover:translate-x-0.5 transition-transform" />
+                                <twig:ux:icon name="mdi:arrow-right" aria-hidden="true" class="size-4 sm:size-5 transition-transform duration-200 group-hover:translate-x-1" />
                             </a>
                         </div>
                     </div>
