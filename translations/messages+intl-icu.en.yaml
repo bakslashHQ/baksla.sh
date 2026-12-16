@@ -214,7 +214,7 @@ services.cto.lead: Senior technical judgment at your leadership table, without t
 services.cto.seo.title: Fractional CTO | Bakslash
 services.cto.seo.description: "Fractional CTO for startups and small companies: roadmap, hiring, technical choices and delivery quality, by PHP and Symfony experts."
 services.training.title: Symfony & PHP training
-services.training.lead: Workshops and tracks on your own code, led by Symfony Core Team members.
+services.training.lead: Workshops and tracks on your own code, led by a team that includes Symfony Core Team members.
 services.training.seo.title: Symfony & PHP training | Bakslash
 services.training.seo.description: Symfony, API Platform, Symfony UX, testing and modern PHP training, on-site or remote, by Symfony Core Team members.
 
@@ -224,7 +224,7 @@ services.audit.intro.title: Why a Symfony audit
 services.audit.intro.p1: "Your Symfony application is a few years old. It works, it makes money, but every new feature costs a bit more than the last one. Upgrades keep getting postponed, some pages slow down, and nobody dares to touch some services. Or you are starting a project and want to validate your choices before writing the first line."
 services.audit.intro.p2: "An audit answers a simple question: <b>what is slowing you down, and in which order should you deal with it?</b>"
 services.audit.scope.title: What we look at
-services.audit.scope.text: "We read your code line by line, with the eyes of the people who maintain the framework. We know how Symfony works internally, which APIs are deprecated or about to be, and which workarounds always end up costing a lot."
+services.audit.scope.text: "We review your code with the eyes of the people who maintain the framework. We know how Symfony works internally, which APIs are deprecated or about to be, and which workarounds always end up costing a lot."
 services.audit.scope.architecture.title: Architecture
 services.audit.scope.architecture.text: "Domain boundaries, dependencies between modules, where the business logic lives, how Doctrine, Messenger and API Platform are used."
 services.audit.scope.performance.title: Performance and scalability
@@ -247,11 +247,11 @@ services.audit.steps.outro: "The report is written for your developers, not for 
 services.audit.proof.text: "Our team includes Symfony Core Team and Symfony UX Core Team members. We fix bugs and security vulnerabilities in the framework itself: for instance, we told the story of <0>fixing a wave of Symfony UX vulnerabilities</0>. When a problem comes from Symfony rather than from your code, we see it, and we can fix it at the source."
 
 services.upgrade.intro.title: Why upgrade now
-services.upgrade.intro.p1: "Your application runs on a Symfony or PHP version that is no longer maintained, or soon won't be. As long as everything works, the upgrade gets postponed. But every month of delay makes the next one more expensive: deprecations pile up, dependencies stop following, and security fixes eventually stop coming."
+services.upgrade.intro.p1: "Your application runs on a Symfony or PHP version that is no longer maintained, or soon won't be. As long as everything works, the upgrade gets postponed. But every month of delay makes the upgrade more expensive: deprecations pile up, dependencies stop following, and security fixes eventually stop coming."
 services.upgrade.intro.p2: "A well-run upgrade is the opposite: <b>a controlled jump, shipped in steps, without freezing feature development.</b>"
 services.upgrade.scope.title: What we upgrade
 services.upgrade.scope.symfony.title: Symfony
-services.upgrade.scope.symfony.text: "From one LTS to the next or all the way to the latest version, including from old versions."
+services.upgrade.scope.symfony.text: "From one LTS to the next, or all the way to the latest version, even from a very old one."
 services.upgrade.scope.php.title: PHP
 services.upgrade.scope.php.text: "To benefit from the performance and features of recent versions."
 services.upgrade.scope.dependencies.title: Dependencies
@@ -277,7 +277,7 @@ services.development.intro.p2: "We start by understanding the domain before scaf
 services.development.scope.title: What we build
 services.development.scope.business.title: Business applications
 services.development.scope.business.text: "Split into bounded contexts, with a hexagonal architecture when the domain calls for it, and a plain service when that is enough."
-services.development.scope.api.title: REST and GraphQL APIs
+services.development.scope.api.title: REST APIs
 services.development.scope.api.text: "With API Platform, documented, versioned and tested."
 services.development.scope.async.title: Async processing
 services.development.scope.async.text: "With Symfony Messenger: imports, synchronizations, reliable message queues."
@@ -301,7 +301,7 @@ services.coaching.scope.pairing.text: "On hard problems, right in your code."
 services.coaching.scope.design.title: Design sessions
 services.coaching.scope.design.text: "To unblock a decision: modeling, boundaries, picking a component or a library."
 services.coaching.scope.reviews.title: Deep code reviews
-services.coaching.scope.reviews.text: "That explain the why, not only the what."
+services.coaching.scope.reviews.text: "They explain the why, not only the what."
 services.coaching.scope.writing.title: Specs and technical writing
 services.coaching.scope.writing.text: "ADRs, architecture docs, internal guides."
 services.coaching.scope.troubleshooting.title: Troubleshooting
@@ -313,7 +313,7 @@ services.coaching.method.p3: "Session after session, the goal is for your team t
 services.coaching.proof.text: "Think of it as direct access to the framework's maintainers. Our team includes Symfony Core Team and Symfony UX Core Team members, who shape the evolution of Symfony and have often met your exact problem upstream."
 services.coaching.proof.next: "We also share what we learn, on stage and on <0>our blog</0>. If your team needs more structured learning, have a look at our <1>training</1>."
 
-services.cto.intro.title: A fractional CTO, for whom
+services.cto.intro.title: Who is a fractional CTO for?
 services.cto.intro.p1: "You run a startup or a small company whose product relies on software, but you don't have a technical lead yet. Or your CTO left, and you have to make decisions that commit the company for years: hiring, picking a vendor, rewriting or not."
 services.cto.intro.p2: "A fractional CTO brings you <b>senior technical judgment, without the full-time hire.</b>"
 services.cto.scope.title: What we take care of
@@ -330,7 +330,7 @@ services.cto.scope.conversations.text: "Saying when a project drifts, when an es
 services.cto.method.title: How we work
 services.cto.method.p1: "We join your leadership every week, at a pace that fits your needs. Our involvement goes up during a fundraise or a hiring push, and down once the team is autonomous."
 services.cto.method.p2: "We don't aim to stay. The goal is to pass on the playbook and help you hire the person who will take over, when the time is right."
-services.cto.proof.text: "Our members have been designing large software systems and guiding technical teams of all sizes for more than a decade. We know the PHP and Symfony ecosystem from the inside, its strengths and its limits, and we favor proven technologies over novelty."
+services.cto.proof.text: "We have been designing large software systems and guiding technical teams of all sizes for more than a decade. We know the PHP and Symfony ecosystem from the inside, its strengths and its limits, and we favor proven technologies over novelty."
 services.cto.proof.next: "Before committing, an <0>audit</0> of your existing application is often a good starting point."
 
 services.training.intro.title: Symfony training on your own code
@@ -358,7 +358,7 @@ services.training.formats.multi_day.text: "To upskill a team on a whole subject.
 services.training.formats.location.title: On-site or remote
 services.training.formats.location.text: "For groups of three to thirty people."
 services.training.formats.outro: "Before the training, we talk with you to understand the team's level and your goals, and we tailor the program to your code."
-services.training.proof.text: "Our trainers are Symfony Core Team and Symfony UX Core Team members, certified developers, and regular speakers at meetups and conferences. We teach Symfony the way it is designed, because we take part in its design."
+services.training.proof.text: "Our trainers include Symfony Core Team and Symfony UX Core Team members, certified developers, and regular speakers at meetups and conferences. We teach Symfony the way it is designed, because we take part in its design."
 services.training.proof.next: "Your team needs ongoing support rather than a one-off training? Have a look at our <0>consulting</0>."
 
 blog.seo.title: 'Blog | Bakslash'
